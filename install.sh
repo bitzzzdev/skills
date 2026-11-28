@@ -182,9 +182,9 @@ printf '\nSkills found: %d\n' "${#SKILL_FILES[@]}"
 printf 'Links created: %d\n' "$INSTALLED"
 printf 'Links already correct: %d\n' "$UNCHANGED"
 printf 'Existing paths backed up: %d\n' "$BACKED_UP"
-intf 'Errors: %d\n' "$WARNINGS"
+printf 'Errors: %d\n' "$WARNINGS"
 
-if ((WARNINGS); then
+if ((WARNINGS)); then
     echo "Some skills could not be linked. Check the errors above." >&2
     exit 1
 fi

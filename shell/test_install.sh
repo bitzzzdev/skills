@@ -28,13 +28,45 @@ ln -s "$TMP/all/wrong-target" "$TMP/all/.claude/skills/$first_skill"
 
 HOME="$TMP/all" "$INSTALL" > "$TMP/install.log"
 for target in "$TMP/all/.agents/skills" "$TMP/all/.claude/skills" "$TMP/all/.kiro/skills"; do
-    for skill_file in "${SKILL_QSTÖÐ_HÈÂÚÚ[Ù\H
-\[YHÚÚ[Ù[HHÚÚ[Û[YOH
-\Ù[[YHÚÚ[Ù\H[ÏH\Ù]ÉÚÚ[Û[YHÖÈS[È	[ÈYYÚÚ[Ù\WHZ[[ÛÜXÝ[Î	[ÈÛBÛBXÚÝ\Ù\JTØ[ËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[XÚÝ\B
-	ÈØXÚÝ\Ù\Ð_H
-JHZ[^\Ý[È\XÝÜHØ\ÈÝXÚÙY\ÖÈYØXÚÝ\Ù\Ì_HWHZ[\XÝÜHXÚÝ\\ÈZ\ÜÚ[ÈÖÈ
-Ø]ØXÚÝ\Ù\Ì_KÛX\Ù\HOHÙY\YHWHZ[XÚÝ\ÛÛ[Ø\ÈÝ\Ù\YXÚÝ\Û[ÏJTØ[ËÛ]YKÜÚÚ[ËÉ\ÝÜÚÚ[XÚÝ\B
-	ÈØXÚÝ\Û[ÖÐ_H
-JHZ[ÛÞ[[[ÈØ\ÈÝXÚÙY\ÖÈSØXÚÝ\Û[ÖÌ_HWHZ[ÛÞ[[[ÈXÚÝ\\ÈZ\ÜÚ[ÈÓQOHTØ[SÕSTÜ\X]ÙÈÜ\\H	Ó[ÜÈÜX]Y	ÈTÜ\X]ÙÈZ[\X][Ý[ÜX]Y[ÜÈÜ\\H	Ñ^\Ý[È]ÈXÚÙY\	ÈTÜ\X]ÙÈZ[\X][Ý[XYH[XÙ\ÜØ\HXÚÝ\ÈZÙ\\TÙKXÛÛXÝËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[[	Ü\Ù\WÈTÙKXÛÛXÝËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[ÛX\Ù\ÓQOHTÙKXÛÛXÝSÕSKYK\[TÙKXÛÛXÝÙÈÖÈYTÙKXÛÛXÝËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[WHZ[K\[Ú[ÙY^\Ý[È\XÝÜHÖÈ
-Ø]TÙKXÛÛXÝËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[ÛX\Ù\HOH\Ù\HWHZ[K\[Ú[ÙY^\Ý[ÈÛÛ[Ü\\H	ÝÛÝ[XÚÈ\	ÈTÙKXÛÛXÝÙÈZ[K\[YÝ\ØÜXHXÚÝ\ÓQOHTÜÚ\YSÕSKXYÙ[Ü[ÛÙHKXYÙ[ÛÙ^Ù]Û[ÖÈSTÜÚ\YËYÙ[ËÜÚÚ[ËÉ\ÝÜÚÚ[WHZ[Ú\YYÙ[]Z\ÜÚ[ÈÖÈHYHTÜÚ\YËÛ]YKÜÚÚ[ÈWHZ[[Ù[XÝYÛ]YH]ÜX]YÖÈHYHTÜÚ\YËÚ\ËÜÚÚ[ÈWHZ[[Ù[XÝYÚ\È]ÜX]YYÓQOHTÚ[[YSÕSKXYÙ[[ÛÝÛÙ]Û[NÈ[Z[[ÛÝÛYÙ[Ø\ÈXØÙ\YBÓQOHTÛ\ÝSÕSK[\ÝXYÙ[ÈTØYÙ[ËÙÈÜ\\H	ÛÜ[ÛÙKÛÙ^Ý\ÛÜÙ[Z[KÛÜ[Ý	ÈTØYÙ[ËÙÈZ[Ú\YYÙ[\ÝZ\ÜÚ[È\Ú[SÕSÓÕÑTÜÚ[Ý\ÝÚ[Ý[ÚXÚÈ[[Ý[\\ÝÈ\ÜÙY
-	VPÕQÈÚÚ[ÊH
+    for skill_file in "${SKILL_FILES[@]}"; do
+        skill_dir="$(dirname "$skill_file")"
+        skill_name="$(basename "$skill_dir")"
+        link="$target/$skill_name"
+        [[ -L "$link" && "$link" -ef "$skill_dir" ]] || fail "incorrect link: $link"
+    done
+done
+
+backup_dir=("$TMP/all/.agents/skills/$first_skill".backup.*)
+((${#backup_dir[@]} > 0)) || fail "existing directory was not backed up"
+[[ -d "${backup_dir[0]}" ]] || fail "directory backup is missing"
+[[ "$(cat "${backup_dir[0]}/marker")" == "keep me" ]] || fail "backup content was not preserved"
+
+backup_link=("$TMP/all/.claude/skills/$first_skill".backup.*)
+((${#backup_link[@]} > 0)) || fail "old symlink was not backed up"
+[[ -L "${backup_link[0]}" ]] || fail "old symlink backup is missing"
+
+HOME="$TMP/all" "$INSTALL" > "$TMP/repeat.log"
+grep -q 'Links created: 0' "$TMP/repeat.log" || fail "repeat install created links"
+grep -q 'Existing paths backed up: 0' "$TMP/repeat.log" || fail "repeat install made unnecessary backups"
+
+mkdir -p "$TMP/dry-conflict/.agents/skills/$first_skill"
+printf 'preserve\n' > "$TMP/dry-conflict/.agents/skills/$first_skill/marker"
+HOME="$TMP/dry-conflict" "$INSTALL" --dry-run > "$TMP/dry-conflict.log"
+[[ -d "$TMP/dry-conflict/.agents/skills/$first_skill" ]] || fail "dry-run changed existing directory"
+[[ "$(cat "$TMP/dry-conflict/.agents/skills/$first_skill/marker")" == "preserve" ]] || fail "dry-run changed existing content"
+grep -q 'would back up' "$TMP/dry-conflict.log" || fail "dry-run did not describe backup"
+
+HOME="$TMP/shared" "$INSTALL" --agent opencode --agent codex > /dev/null
+[[ -L "$TMP/shared/.agents/skills/$first_skill" ]] || fail "shared agent path missing"
+[[ ! -e "$TMP/shared/.claude/skills" ]] || fail "unselected Claude path created"
+[[ ! -e "$TMP/shared/.kiro/skills" ]] || fail "unselected Kiro path created"
+
+if HOME="$TMP/invalid" "$INSTALL" --agent unknown > /dev/null 2>&1; then
+    fail "unknown agent was accepted"
+fi
+
+HOME="$TMP/list" "$INSTALL" --list-agents > "$TMP/agents.log"
+grep -q 'opencode, codex, cursor, gemini, copilot' "$TMP/agents.log" || fail "shared agent list missing"
+
+bash -n "$INSTALL" "$ROOT_DIR/shell/test_install.sh"
+echo "all installer tests passed ($EXPECTED skills)"
