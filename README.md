@@ -164,8 +164,14 @@ Creates a persistent multi-agent workspace inside an SSH TTY using tmux, Zellij,
 **Level:** Coding behavior
 
 Applies upstream guidance for thinking before coding, simplicity, surgical
-changes, and goal-driven execution. The original `CLAUDE.md` is retained
-verbatim in the skill directory with source attribution.
+changes, and goal-driven execution. The complete upstream repository snapshot
+is preserved under `andrej-karpathy-guidelines/upstream/`, including the
+Claude Code instructions, Cursor rule and setup guide, portable skill,
+examples, English and Chinese READMEs, and Claude plugin manifests. The
+original `CLAUDE.md` is also retained at the skill root for direct use.
+
+Source: [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
+revision `2c606141936f1eeef17fa3043a72095b4765b9c2`.
 
 The six skills are imported from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) under MIT. See `ponytail/UPSTREAM.md` and `ponytail/LICENSE` for the source revision and license.
 

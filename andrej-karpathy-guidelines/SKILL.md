@@ -13,6 +13,17 @@ general guideline.
 Read `CLAUDE.md` for the complete upstream guidelines. They cover thinking
 before coding, simplicity, surgical changes, and goal-driven execution.
 
+The complete upstream repository snapshot is preserved under `upstream/`:
+- `upstream/skills/karpathy-guidelines/SKILL.md`: canonical portable skill.
+- `upstream/.cursor/rules/karpathy-guidelines.mdc` and `upstream/CURSOR.md`:
+  Cursor project rule and setup instructions.
+- `upstream/.claude-plugin/`: Claude Code plugin and marketplace manifests.
+- `upstream/EXAMPLES.md`: worked examples for all four principles.
+- `upstream/README.md` and `upstream/README.zh.md`: original bilingual
+  documentation.
+- `upstream/CLAUDE.md`: upstream source copy. The root `CLAUDE.md` is also
+  retained for direct use.
+
 ## Check for skill folder updates
 
 Before applying this skill, identify its installed directory. Run

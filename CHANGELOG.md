@@ -7,7 +7,7 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
 
 ### Added
 
-- Added `andrej-karpathy-guidelines` with the upstream `CLAUDE.md` preserved verbatim and a skill entry point for coding behavior.
+- Added `andrej-karpathy-guidelines` with the complete tracked upstream repository snapshot, including Claude Code instructions, Cursor rules, plugin manifests, portable skill, examples, and bilingual documentation.
 
 - Added `bento-terminal-orchestration` with tmux bento layouts, per-worker TTY panes, Bash and Fish background job tracking, VPS resource guidance, and plain-TTY fallback rules.
 
