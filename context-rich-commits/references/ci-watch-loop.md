@@ -38,6 +38,21 @@ Use this after every push that can trigger CI/CD. A successful push is not a suc
 - Do not repeatedly retry the same deterministic failure. If the repair needs a secret, permission, identity verification, runner, external service, or human approval that is unavailable, record the blocker and the exact action needed.
 - Preserve user changes and branch policy. Do not force-push, rewrite pushed history, bypass required checks, disable failing tests, or push to a protected production branch to evade CI.
 
+## Authoritative CI for the shared skills repository
+
+For this repository, use GitHub Actions in
+`https://github.com/bitzzzdev/skills` as the authoritative CI system.
+
+- After every push to GitHub `dev`, locate the GitHub Actions run for the exact
+  pushed SHA. Inspect the run, every required job, and failed job logs.
+- Continue watching queued and running GitHub Actions jobs until they finish.
+- If a required job fails, fix the root cause, push the repair to `dev`, and
+  watch the new SHA from the beginning.
+- The GitLab repository is a synchronized mirror. Its pipeline status is not
+  validation evidence for this repository and must not replace GitHub Actions.
+- If GitHub Actions cannot be queried or does not create a run, report the
+  exact blocker. Do not substitute a GitLab pipeline or claim CI passed.
+
 ## Provider and command guidance
 
 - **GitLab:** identify the pipeline by project, ref, and commit SHA. Inspect pipeline status, jobs, and each failed job trace. Continue polling while the status is non-terminal. If a pipeline has no jobs or never starts, investigate trigger rules, account restrictions, and runner availability; do not claim tests ran.

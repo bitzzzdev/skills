@@ -9,9 +9,15 @@ Write as the person responsible for the project. Keep the wording natural, speci
 
 This applies on every branch and in every environment, including dev, preview, release, production, and local branches. It also applies to every .progress.md and handoff file.
 
-## Check for skill updates
+## Check for skill folder updates
 
-Before applying this skill, check the installed copy and read its current instructions. If it is in a Git repository, inspect its status and check for upstream changes when network access is available.
+Before applying this skill, identify its installed directory and read its
+current instructions. Run `git status --short --branch` from that directory,
+or run `git -C <skill-folder> status --short --branch` from elsewhere. When
+network access is available, run `git -C <skill-folder> fetch --dry-run`.
+Pull available updates before proceeding. If the skill is not installed from
+a Git repository, use the current installed files and report that no upstream
+check was available.
 
 ## Rules
 

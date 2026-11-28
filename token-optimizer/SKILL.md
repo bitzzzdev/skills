@@ -5,6 +5,17 @@ description: Applies conservative token-saving settings to detected coding agent
 
 # Token Optimizer
 
+
+## Check for skill folder updates
+
+Before applying this skill, identify its installed directory. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When network
+access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
+available updates before proceeding. If the skill is not installed from a Git
+repository, use the current installed files and report that no upstream check
+was available.
+
 This skill reduces avoidable reasoning-token use while preserving code quality. It changes local agent configuration only where a supported setting is known. It cannot change the model or reasoning policy of a hosted ChatGPT session unless that host exposes a writable setting.
 
 ## Mandatory execution
