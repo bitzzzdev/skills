@@ -5,6 +5,17 @@ description: Splits independent work across subagents and background processes.
 
 # Parallel Agent Orchestration
 
+
+## Check for skill folder updates
+
+Before applying this skill, identify its installed directory. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When network
+access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
+available updates before proceeding. If the skill is not installed from a Git
+repository, use the current installed files and report that no upstream check
+was available.
+
 Complete the user's objective in the shortest safe elapsed time by running independent work concurrently. Use subagents for isolated research or implementation and background processes for long-running commands. Keep one coordinator responsible for scope, integration, verification, and the final result.
 
 Optimize the critical path, not the number of agents or commands. Parallelism is useful only when it reduces elapsed time without creating conflicting edits, duplicated work, hidden failures, or excessive coordination.

@@ -5,6 +5,17 @@ description: Runs multiple coding agents in one remote terminal.
 
 # Bento Terminal Orchestration
 
+
+## Check for skill folder updates
+
+Before applying this skill, identify its installed directory. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When network
+access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
+available updates before proceeding. If the skill is not installed from a Git
+repository, use the current installed files and report that no upstream check
+was available.
+
 Build a compact, persistent multi-agent workspace inside one terminal. Use terminal panes as a bento layout: one coordinator pane and separate worker panes, with optional background jobs for non-interactive commands. The workflow must work over SSH on a VPS with a plain TTY and either Bash or Fish.
 
 This skill complements `parallel-agent-orchestration`. That skill decides what can run concurrently and how to integrate the work. This skill provides the terminal layout and process-control mechanics.

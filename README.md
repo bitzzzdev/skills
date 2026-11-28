@@ -158,6 +158,15 @@ Splits independent work across subagents and background processes. Defines task 
 
 Creates a persistent multi-agent workspace inside an SSH TTY using tmux, Zellij, or GNU Screen. Covers Bash and Fish background jobs, pane ownership, VPS resource limits, and plain-TTY fallbacks.
 
+
+### 23. Andrej Karpathy Coding Guidelines
+**ID:** `andrej-karpathy-guidelines`
+**Level:** Coding behavior
+
+Applies upstream guidance for thinking before coding, simplicity, surgical
+changes, and goal-driven execution. The original `CLAUDE.md` is retained
+verbatim in the skill directory with source attribution.
+
 The six skills are imported from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) under MIT. See `ponytail/UPSTREAM.md` and `ponytail/LICENSE` for the source revision and license.
 
 ## Repository standards

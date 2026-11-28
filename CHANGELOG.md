@@ -7,6 +7,8 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
 
 ### Added
 
+- Added `andrej-karpathy-guidelines` with the upstream `CLAUDE.md` preserved verbatim and a skill entry point for coding behavior.
+
 - Added `bento-terminal-orchestration` with tmux bento layouts, per-worker TTY panes, Bash and Fish background job tracking, VPS resource guidance, and plain-TTY fallback rules.
 
 - Added `parallel-agent-orchestration` with delegation contracts, task dependency planning, isolated concurrent writes, and tracked background command workflows.
@@ -71,6 +73,9 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
   helpers on `dev` and `main`.
 
 ### Changed
+
+- Made GitHub Actions in `bitzzzdev/skills` the authoritative CI source for this shared skills repository. GitLab remains a synchronization mirror and is not used as CI validation evidence.
+- Added missing skill-folder update checks and repaired the invalid `base-package-tracker` skill metadata and content so GitHub validation can pass.
 
 - Changed `install.sh` to back up existing skill paths and replace them with symlinks. Added coverage for directory and stale-symlink replacement, backup preservation, dry-run safety, and repeat installation.
 
