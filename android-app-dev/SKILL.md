@@ -1,6 +1,6 @@
 ---
 name: android-app-dev
-description: Use whenever the user asks to build, scaffold, edit, or debug a native Android app written in Kotlin or Java, using Jetpack Compose or the legacy View/XML system, Gradle, and Android Studio project conventions. Trigger on phrases like "make an android app", "build an app for android", "add a screen/activity/fragment", "fix my build.gradle", "add a Room database", or requests touching AndroidManifest.xml, build.gradle(.kts), libs.versions.toml, or files under app/src/main/java or app/src/main/kotlin. Always use when the user names a specific recent Android API level, Kotlin version, Compose version, or AGP version, since these change frequently and memorized defaults may be stale; verify current versions and patterns via web search before writing version-sensitive Gradle config. Requires every project to build exclusively through a GitHub Actions CI workflow rather than local Gradle, since local builds in this environment can't be reliably verified.
+description: Use whenever the user asks to build, scaffold, edit, or debug a native Android app written in Kotlin or Java, using Jetpack Compose or the legacy View/XML system, Gradle, and Android Studio project conventions. Trigger on phrases like "make an android app", "build an app for android", "add a screen/activity/fragment", "fix my build.gradle", "add a Room database", or requests touching AndroidManifest.xml, build.gradle(.kts), libs.versions.toml, or files under app/src/main/java or app/src/main/kotlin. Always use when the user names a specific recent Android API level, Kotlin version, Compose version, or AGP version, since these change frequently and memorized defaults may be stale; verify current versions and patterns via web search before writing version-sensitive Gradle config. Requires every project to uses GitHub Actions for remote verification and permits local Gradle checks when the required toolchain is available.
 ---
 
 # Android App Development
@@ -154,13 +154,9 @@ pitfalls, Room migration mistakes, ProGuard/R8 issues, wrong Compose compiler co
 Read `references/github-actions-workflow.md` now as well (not just at Step 4) so the CI workflow
 file is scaffolded alongside the rest of the project in one pass, rather than as an afterthought.
 
-## Step 4: Verify via GitHub Actions CI, never locally
+## Step 4: Verify locally when available and through GitHub Actions
 
-**This project never runs `./gradlew` (build, assembleDebug, tasks, or any other Gradle command)
-locally, in the sandbox, or as a substitute for real verification.** All builds happen through a
-GitHub Actions workflow. This isn't only a fallback for when the Android SDK isn't available
-locally: it's the required build path for this skill, always, even in an environment where
-Gradle happens to be present.
+Run focused local Gradle checks when the JDK, Android SDK, and Gradle wrapper are already available. Local checks provide fast feedback, not proof that the remote workflow passed. Do not install a large toolchain solely for one check without user approval. GitHub Actions remains the required remote integration check when the project has a configured workflow.
 
 Every scaffolded (or newly-versioned) app project must include a working CI workflow at
 `.github/workflows/build.yml`. Read `references/github-actions-workflow.md` for the annotated
@@ -174,7 +170,7 @@ secrets in their repo.
 After scaffolding/editing the project:
 1. Make sure `.github/workflows/build.yml` exists and is current (create it if missing, update it
    if the Kotlin/AGP/JDK version requirements changed in Step 1/2).
-2. Commit and push the changes so the workflow actually runs:
+2. Run local checks when the toolchain is available. Commit and push only when the user or repository policy authorizes the push. Do not push merely to trigger CI:
 
 ```bash
 git add .
@@ -190,10 +186,7 @@ git push
    catch and fix a failed build automatically rather than leaving it for the user to discover: iterate (fix, commit, push, recheck) until the workflow succeeds or you've exhausted
    reasonable attempts, then report the final state honestly.
 
-Never tell the user their app "builds fine" based on local/static inspection alone, and never
-attempt to install or invoke a local JDK, Android SDK, or Gradle installation in the sandbox to
-self-verify: the CI workflow is the single source of truth for whether the project actually
-compiles.
+Never claim that remote CI passed based only on local/static inspection. Report local and remote results separately. If the local toolchain is missing, do not install it without approval; use the configured CI workflow when an authorized push is available.
 
 ## When editing an existing app rather than starting fresh
 
@@ -205,7 +198,10 @@ migrate or upgrade something, in which case do the full research step for the ne
 project scaffolded before this workflow was standard), add it now. Still push changes and let CI
 verify: don't run Gradle locally for a small addition either.
 
-## Reminder: no local Gradle, ever
+## Verification boundary
+
+Local Gradle checks are valid feedback when the toolchain is available. They do not replace the remote Actions result. If no authorized push has triggered CI, state that remote verification is pending.
+
 
 Don't run `./gradlew`, install the Android SDK, or otherwise attempt to build/compile the app
 inside this sandbox or on the user's local machine as a substitute for CI. If the user asks "does

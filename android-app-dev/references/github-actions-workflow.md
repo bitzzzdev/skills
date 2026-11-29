@@ -1,7 +1,6 @@
 # GitHub Actions CI build workflow
 
-This project builds exclusively through GitHub Actions: never locally, never in the sandbox.
-Every scaffolded app must include a debug-build workflow at `.github/workflows/build.yml`.
+Every scaffolded app should include a debug-build workflow at .github/workflows/build.yml. Run local Gradle checks when the toolchain is available; use this workflow for remote CI verification.
 Release-signing is a separate, opt-in workflow: only add it if the user actually asks for signed
 release builds, since it requires them to configure signing secrets in their own repo.
 

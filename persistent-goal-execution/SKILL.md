@@ -42,9 +42,7 @@ Before applying this skill, check whether the skill folder has updates:
 - If a `dev` branch exists, push the completed changes to `dev` first.
 - Treat the production branch as the repository's default branch unless the
   user specifies another branch.
-- After the `dev` push succeeds, ask the user for explicit confirmation before
-  pushing to the production branch. Do not infer confirmation from a prior
-  request to implement, commit, or push.
+- After the dev push succeeds, promote only when the user explicitly authorized the production target. A conditional instruction such as "merge to main only if the exact dev commit passes CI" is explicit authorization for that condition. Do not infer approval from a generic request to implement, finish, ship, commit, or push.
 - If no `dev` branch exists, ask for explicit confirmation before pushing
   directly to the production branch.
 - Verify the target remote, branch, pushed commit, and worktree after every

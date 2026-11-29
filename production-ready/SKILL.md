@@ -1,6 +1,6 @@
 ---
 name: production-ready
-description: Orchestrates a complete production-level finish by directing the agent to use all other relevant skills in its toolkit (agent-self-awareness, token-optimizer, context-search, parallel-agent-orchestration, persistent-goal-execution, credential-safety, deep-research, debug-and-fix, error-docs-lookup, human-writing, context-rich-commits, andrej-karpathy-guidelines, Ponytail review and audit skills, google-seo-skill, and domain-specific skills), auditing the repository, updating changelogs, READMEs, documentation, legal files, and community standards. Use whenever the user asks to get a project production-ready, ship it, prepare a release, finish up, or review what is missing before launch. Always begins with a mandatory skill relevance check, so no relevant skill in the toolkit is skipped, and always runs with thinking turned off and a live todo list (token-optimizer).
+description: Orchestrates release readiness when the user requests productionization, a release audit, or launch preparation. Uses skill-router to select relevant skills, audits code and release documentation, verifies CI, and prepares a safe release. It is not the universal skill router for ordinary tasks.
 ---
 
 # Production Ready
@@ -24,77 +24,45 @@ Before applying this skill, check whether the skill folder has updates:
    ```
 4. If updates are available, pull them before proceeding so you use the latest instructions. If the folder is not a git repository, proceed with the installed files.
 
-## Mandatory skill relevance check
+## Skill routing
 
-Self-awareness is not optional, and neither is this check. Before any substantive work, and again whenever the task changes scope, the agent decides for itself which skills in its toolkit apply. It does not wait for the user to name them, and it does not rely on the lists in this file, which go stale as skills are added.
+Use skill-router for the universal task inventory and USE/SKIP tags. Do not duplicate its inventory or make this release skill the selector for ordinary coding, debugging, research, or writing tasks.
 
-1. **Inventory.** List every skill available: the harness skill listing, installed skill folders (`~/.copilot/skills/`, `~/.gemini/antigravity-cli/skills/`, `~/.claude/skills/`, `~/.agents/skills/`), and the skills repository. Read each skill's name and frontmatter description. The `dev` branch of the skills repository holds the current set.
-2. **Always on.** `agent-self-awareness` and `token-optimizer` run every time, and so does this check. `credential-safety` and `context-rich-commits` apply whenever anything is committed or pushed. `human-writing` is mandatory for every task and every user-facing or project-facing sentence, including chat replies, plans, code, comments, logs, documentation, legal text, commit messages, and handoffs. Load its full SKILL.md before work. Apply its no-emoji and human-writing rules throughout the session, not only when editing prose. `context-search` applies on a new session in an existing codebase.
-3. **Match.** Compare each remaining skill's description against the task, the project type, and the files being touched. Mark it USE or SKIP and write a one-line reason. When unsure, read the skill's `SKILL.md` before deciding. Do not skip a skill only because it is missing from the lists in this file.
-4. **Load.** Read the full `SKILL.md` of every USE skill, plus any reference file or script it tells you to read, before acting. Naming a skill without reading it does not count as using it.
-5. **Repeat.** Run the check again when the work shifts: a new file type or framework, a failure, a deployment step, a second repeated error, or a model or harness switch.
-6. **Overlap and conflict.** Apply compatible instructions from several skills together. If two skills conflict, the user's current instruction wins, then the more specific skill. Say which won in the report.
-7. **Not installed.** If a needed skill is missing, do its checks from the matching reference file, note the gap, and never claim to have run it.
+For a production-readiness request:
+1. Run skill-router and load every relevant skill.
+2. Confirm that production-ready is itself relevant because the user requested a release or readiness audit.
+3. Read the complete instructions for each USE skill and the references they require.
+4. Record material USE/SKIP decisions in the final report.
+5. Repeat routing when the release scope, project type, or discovered failures change.
 
-Record the outcome as a short table of skill, USE or SKIP, and reason. It goes in the final report.
+Always apply agent-self-awareness at task start. Use context-rich-commits for repository history, commits, checkpoints, CI monitoring, and handoffs. Use human-writing for project writing. Use credential-safety before remote writes. None of these require disabling model reasoning or modifying local agent settings.
 
-## Mandatory token-optimizer mode
+## Release orchestration
 
-`token-optimizer` is always on, like `agent-self-awareness`. Every agent working under this skill runs with thinking off and works from a live todo list instead of reasoning its way through the task.
+This skill coordinates a release. It does not replace the specialized instructions of other skills.
 
-1. **Turn thinking off first.** Before the first substantive step, follow `token-optimizer/SKILL.md` and `token-optimizer/references/agents.md`: detect the active agent, read its config, back it up, and disable reasoning and thinking (extended thinking, reasoning effort, thinking budget). Record the agent, the config path, and the before and after values in `.progress.md`. If a harness or model cannot go fully off, clamp it to the lowest setting and record that. Never claim thinking is off without reading the setting back. Change only the config files `token-optimizer` lists, and keep the backup.
-2. **Do not think, follow the list.** Do not spend tokens on extended deliberation, long plans, or narrated reasoning. Pick the next action by reading the next open item in `.progress.md`, do it, and update the file. Keep any text between tool calls to a line.
-3. **One interactive todo list.** `.progress.md` in the project root is the single source of truth for what is done, in progress, and pending. If the project already has a tracking file or handoff note, use that instead and do not start a second list.
-   - Break the objective and its acceptance criteria into items before starting. One item is one verifiable action.
-   - Re-read the file before each item, after each context compaction, and when resuming a session.
-   - Mark an item in progress before starting it. Mark it done only after its check passed.
-   - Add items the moment work turns them up: a failing test, a bug, a skill from the relevance check, a doc gap, a blocker. Do not hold them in memory.
-   - The user can edit the file at any time to add, reorder, or remove items. Re-read before acting and treat their edits as instructions.
-   - Other agents read and update the same file. Preserve their entries and never rewrite the whole list.
-4. **Plain markers.** Use `[ ]` pending, `[~]` in progress, `[x]` done, `[!]` blocked. No emoji, since `human-writing` forbids them in project files. Keep secrets out of the file.
-5. **Evidence still required.** Thinking off does not lower the bar. The research-first mode from `agent-self-awareness`, official documentation lookup, tests, and diff review still happen, but as tool calls and todo items, not as reasoning. Each research step is an item with its result noted beside it. When the two skills seem to conflict, the evidence requirements stay and only the form changes.
-6. **Cannot disable.** If the config cannot be edited or the model has a reasoning floor, say so in the file and the report, keep the list discipline, and continue.
-7. **Final state.** Leave `.progress.md` current: nothing marked done without evidence, and open items with the next action at the top of pending. It is the handoff for the next agent.
+- agent-self-awareness: identify the active model and harness. Use the matching research protocol.
+- skill-router: inventory skills and tag every skill USE or SKIP. Load all relevant skills.
+- context-search: recover prior agent work when resuming an existing project.
+- parallel-agent-orchestration: use only when independent work can be safely separated.
+- persistent-goal-execution: preserve the complete release objective and verify every acceptance criterion.
+- credential-safety: inspect worktree, staged changes, and commit range before remote writes.
+- deep-research: inspect source and target behavior, integration, and licensing when porting functionality.
+- issue-research, debug-and-fix, and error-docs-lookup: investigate defects and failed checks at their root cause.
+- systematic-issue-sweep: search for related occurrences after identifying a repeatable defect pattern.
+- human-writing: review all project-facing text and run the scanner on changed files.
+- context-rich-commits: record decisions, changes, verification, and handoffs, then monitor CI for the exact pushed SHA.
+- ponytail and ponytail-review: keep implementation simple without reducing behavior, then review the final diff.
+- Domain skills: use only when the project and changed files match their domain.
+- google-seo-skill: use only for public web pages that should rank in search. For private or internal sites, verify noindex and access controls.
 
-## Multi-Skill Orchestration
-
-When finishing a project, you act as the orchestrator across your entire skill ecosystem. Do not treat production readiness as simply editing markdown files. Proactively invoke and apply the other skills available in your environment when their criteria are met:
-
-0. **Skill folder update check**: Inspect git status in active skill folders (such as `~/.copilot/skills/`, `~/.gemini/antigravity-cli/skills/`, `~/.claude/skills/`, or the project skills directory) with `git -C <skill-folder> status --short --branch` or `python scripts/check_skill_update.py`. Pull pending updates before running release audits.
-
-0a. **token-optimizer**: Disable thinking and reasoning in the active agent, then plan and track every step in `.progress.md` instead of reasoning. Always on.
-
-1. **agent-self-awareness**: Detect the active harness and model, classify its capability tier, and switch to a research-first protocol when it is not a frontier coding model. Unknown models are treated as non-frontier. The tier raises the evidence bar; it never lowers the requested outcome.
-2. **context-search**: On a new session in an existing codebase, discover installed agents, find project-matched session transcripts or databases, extract a bounded brief, and verify it against git and the live worktree. Prior transcripts are clues, never authority.
-2b. **parallel-agent-orchestration**: When two or more work streams are independent, delegate bounded tasks to available subagents and run safe long commands in the background. Track process handles and worker results, avoid shared-file write conflicts, and verify the integrated result.
-2c. **bento-terminal-orchestration**: When the user works over SSH or a terminal-only VPS and needs several interactive agents visible at once, create a persistent tmux bento with a coordinator pane and dedicated worker panes. Use Zellij or Screen only when installed. Apply Bash or Fish job-control patterns for non-interactive tasks, and explain the single-foreground-process limit when no multiplexer is available.
-3. **persistent-goal-execution**: Keep the complete release objective, acceptance criteria, current plan, authoritative evidence, and completion state active across context compaction, retries, waits, and failures. Do not declare the release complete until every requirement is verified.
-4. **credential-safety**: Check worktree files, staged changes, pushed commit ranges, ignore rules, and available secret-scanner results before committing or pushing. Stop, rotate, and remediate any exposed credential without printing its value.
-5. **deep-research and third-party attribution**: When a release includes a feature copied, ported, or adapted from another repository, inspect the source and target context, verify licensing, trace behavior, and document intentional differences before implementation. Audit third-party packages, bundled code, fonts, and assets to provide licensing attribution in `CREDITS.md` or `NOTICE`.
-6. **debug-and-fix**: Run the project build, tests, and linters. Fix any failures at their root cause. A release with a red build is not production ready.
-7. **systematic-issue-sweep**: Whenever an issue, bug, typo, anti-pattern, or user-pointed inconvenience is identified during testing, audit, or review, sweep the entire codespace to locate and resolve all related occurrences. Abstract the underlying mistake pattern and eradicate it across code, tests, docs, and configs so the defect is never repeated elsewhere in the project.
-8. **error-docs-lookup**: When encountering library deprecations, build tool warnings, or version migrations, search and read current official documentation before applying fixes.
-9. **google-seo-skill**:
-   - **Pull updates first**: If any update to `google-seo-skill` is available in git (upstream `https://github.com/mikezupper/google-seo-skill`), pull it first using `python scripts/update_seo_skill.py`. Verify clean frontmatter and human writing, then push updates to the skills repo.
-   - **Use when**: Working on a public web project where search ranking and public search engine visibility are needed. Use it to audit crawlability, metadata, structured data, canonical URLs, and Core Web Vitals.
-   - **Avoid when**: Working on a personal project, private repository, internal dashboard, staging site, or any project where search indexing is not desired. In those cases, skip SEO ranking checks entirely and verify that `noindex` meta tags, `X-Robots-Tag: noindex` headers, or robots disallow rules are present to prevent indexing.
-10. **human-writing**: Mandatory on every task, including tasks that do not modify project files. Load the complete skill before responding or writing. Apply it to all assistant communication and every project artifact. Scan every changed text file with `human-writing/scripts/scan.py`. Enforce zero hard hits: no emoji or emoji-like symbols, no em dashes, no en dashes used as punctuation, and no horizontal bars. Rewrite stock AI phrasing into specific, natural language.
-11. **context-rich-commits**: Record the release work using structured git commits (separating doc updates from legal text and code changes), followed by a project checkpoint commit. Push committed releases to the repo when instructed.
-11a. **andrej-karpathy-guidelines**: Before implementation, surface material assumptions, choose the smallest sufficient change, keep edits surgical, and verify explicit acceptance criteria. Read its root `SKILL.md` and `CLAUDE.md`; consult the imported Cursor rule, setup guide, and examples when working with those agent formats. The full upstream snapshot and plugin manifests are under `andrej-karpathy-guidelines/upstream/`.
-12. **Domain-specific skills**:
-   - `android-app-dev`: Use for Android apps to verify the CI workflow, Gradle version catalog, and Compose configuration.
-   - `minecraft-fabric-mod`: Use for Minecraft Fabric mods to verify Loom, Fabric API, and CI build workflows.
-   - `iris-shaderpack-dev`: Use for shaderpacks to verify program names and shaders.properties.
-   - `threejs-awwwards-site`: Use for WebGL and 3D websites to verify performance budgets and mobile fallbacks.
-   - Google Cloud skills (such as `gcloud`, `google-cloud-recipe-onboarding`, `google-cloud-recipe-auth`): Use when configuring or deploying services to Google Cloud Platform.
+Do not run unrelated skills merely to fill a checklist. The router records why each skill applies or does not apply.
 
 ## Workflow
 
-### Step 0. Skill relevance check (mandatory, always first)
-Before the audit, run the check from "Mandatory skill relevance check" above: inventory the available skills, mark each USE or SKIP with a reason, and read the full `SKILL.md` of every USE skill. This step never gets skipped, including for small tasks and for sessions that resume earlier work. Repeat it when the task shifts.
+### Step 0. Route skills
 
-### Step 0b. Token optimizer mode (mandatory, always)
-Right after the relevance check, apply "Mandatory token-optimizer mode" above: turn thinking off, read the setting back, create or open the todo list in `.progress.md`, and load every later step as an item. From here on, work the list: re-read it before each item and update it after each one.
+Run skill-router before the release audit. Inventory the available skills, tag every skill USE or SKIP with a reason, and read the complete SKILL.md of every USE skill plus its required references. Repeat routing when the project type, files, or release scope changes.
 
 ### 0. Recover context and set the execution mode
 Run self-awareness and context recovery before the audit. They are independent and can run in parallel:
@@ -182,52 +150,21 @@ Read `references/skill-selection.md` and confirm the project type from the audit
 - **Domain skills**: If `android-app-dev`, `minecraft-fabric-mod`, `iris-shaderpack-dev`, or `threejs-awwwards-site` apply and are installed, invoke them for domain-specific checks and verification.
 - **Ponytail skills**: Follow `references/skill-selection.md`. Use `ponytail` to keep implementation to the smallest complete change, `ponytail-review` to review the resulting diff, and `ponytail-audit` for a whole-repository code audit. Use `ponytail-debt` when the repository contains `shortcut:` or legacy `ponytail:` comments. Use `ponytail-gain` only when upstream benchmark results are relevant, and `ponytail-help` only when Ponytail commands or levels need explanation.
 
-### 6. Multi-skill refresh pass
-Run the applicable skills in this sequence:
+### 6. Multi-skill release pass
 
-0. **Skill folder update check**: Inspect git status in the skills folder (`python scripts/check_skill_update.py` or `git -C <skill-folder> status --short --branch`) to verify installed skills are up to date before running the refresh pass.
-0b. **token-optimizer**: Confirm thinking is still off and `.progress.md` matches the real state before each stage. Update it after each stage.
-1. **agent-self-awareness**: Detect the active model and tier. If it is not frontier class, enforce research-first mode for the refresh pass: official docs, code inspection, tests, and diff review before any fix. Report the execution mode.
-2. **context-search**: Recover prior agent context on a new session in an existing codebase. Run `context-search/scripts/find_agent_sessions.py --brief`, build the short brief, and verify it against the current worktree, git history, and tests before relying on it.
-3. **persistent-goal-execution**: Preserve the full production objective through the refresh pass and verify every requirement before reporting completion.
-4. **credential-safety**: Check for credentials before committing or pushing. Stop and remediate findings, rotate exposed values, and do not expose secret contents in reports.
-5. **deep-research and attribution**: If the release includes copied or ported functionality, verify source behavior, licensing, target integration, and intentional differences before accepting the implementation. Verify that `CREDITS.md` or `NOTICE` documents all third-party dependencies and asset licenses.
-6. **debug-and-fix and systematic-issue-sweep**: Run the project's build, test, and lint commands. Fix any failures at their root cause. When fixing any error, bug, typo, or user-pointed issue, invoke `systematic-issue-sweep` to abstract the pattern and eradicate all identical or related occurrences across the entire workspace.
-7. **error-docs-lookup**: For any warning, deprecation, or error involving a library or toolchain, look up official documentation for the installed version.
-8. **Domain skill checks**: Run specific checks (for example, verifying CI workflows in `android-app-dev` or `minecraft-fabric-mod`).
-8a. **Ponytail implementation and review**: Apply `ponytail` when making code changes, then run `ponytail-review` against the completed diff. Use `ponytail-audit` when the release task includes a repository-wide code-quality audit. Run `ponytail-debt` only when shortcut markers exist or the user requests the debt ledger. These reports complement the production documentation audit; they do not replace builds, tests, security checks, or `scripts/audit.py`.
-9. **Search indexing and SEO check**:
-   - If using `google-seo-skill`, first check if any update is available in git (`python scripts/update_seo_skill.py`) and pull it.
-   - For public websites where ranking is needed: run `google-seo-skill` (or `references/seo.md`).
-   - For personal or internal projects: verify that `noindex` headers or meta tags and robots rules are correctly in place.
-10. **human-writing**: Run `human-writing/scripts/scan.py` on every touched file (README, changelog, docs, terms, comments). Eliminate all hard hits (no em dashes, no emoji).
-11. **Audit rerun**: Rerun `scripts/audit.py`. Confirm zero remaining MISSING or STALE items.
-12. **context-rich-commits and push**: Commit the changes using structured commit messages:
-   - One commit for docs and changelog.
-   - One commit for legal and community files.
-   - A final checkpoint commit capturing the current state of the repository.
-   - Always create or use a `dev` branch and push the current work there
-     without waiting for user confirmation, whether the implementation is
-     incomplete or complete. Verify the remote state and report what remains
-     unfinished when applicable.
-   - After every push, follow `references/ci-watch-loop.md` from
-     `context-rich-commits`. Watch every required CI/CD workflow for the exact
-     pushed SHA until it reaches a terminal state. A push is not complete while
-     checks are queued, running, waiting for runners, or unresolved.
-   - If any required check fails, inspect job logs, fix the root cause, run
-     relevant local checks, commit and push the fix to the same intended
-     branch, then watch the new SHA from the beginning. Repeat until all
-     required checks pass or a genuine external blocker prevents progress.
-   - If CI/CD is unavailable, never starts, is blocked, or does not cover the
-     full change, do not promote to production or claim success. Record the
-     exact blocker and required human action. A pipeline with no started jobs
-     means no CI tests ran.
-   - Only after the exact `dev` SHA has all required checks passing may that
-     same verified commit be promoted under the repository's branch policy.
-   - If no `dev` branch exists, create it before waiting for CI/CD. A
-     production push is never allowed without a successful `dev` check for
-     the exact commit.
-   - A final checkpoint commit capturing the current state of the repository.
+1. **Skill inventory**: run skill-router, record the USE/SKIP matrix, and load the complete instructions for every relevant skill.
+2. **Skill update check**: inspect the installed skills checkout and pull updates only when the user's repository policy permits it.
+3. **Model and context**: run agent-self-awareness; use context-search when resuming prior work. Verify recovered facts against the current worktree and Git history.
+4. **Objective and parallel work**: use persistent-goal-execution; use parallel-agent-orchestration only for independent work with exclusive file ownership.
+5. **Security**: run credential-safety before commits or pushes. Check secrets in changed files and the complete commit range.
+6. **Research and implementation**: use deep-research for copied or ported functionality. Use issue-research, debug-and-fix, and error-docs-lookup for defects and failed checks. Use systematic-issue-sweep when the issue pattern can recur.
+7. **Domain checks**: invoke only the domain skills matching the actual project and changed files.
+8. **Implementation review**: use ponytail for behavior-preserving simplicity and ponytail-review after the final code change. Use ponytail-audit only for a repository-wide code-quality audit.
+9. **Search visibility**: use google-seo-skill for public sites intended to rank. For personal or internal sites, verify noindex directives and authenticated access.
+10. **Writing**: run human-writing/scripts/scan.py on every changed text file. Fix hard findings and review soft warnings manually.
+11. **Release audit**: rerun scripts/audit.py. Resolve required and stale items or document genuine blockers.
+12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA. Repair failures and repeat. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
+13. **Checkpoint**: record the final repository state, verified commands, CI run, production promotion state, and remaining work in a checkpoint and progress handoff.
 
 ### 7. Report
 Provide a concise, factual summary:
@@ -247,7 +184,6 @@ Provide a concise, factual summary:
 ## Rules that keep this honest
 
 - Check which skills are relevant every time, the same way `agent-self-awareness` runs every time. Do not rely on memory of the skill list, and do not stop at the skills named in this file. Read the full `SKILL.md` of each relevant skill before using it, and report the USE and SKIP decisions.
-- Run `token-optimizer` every time, the same way `agent-self-awareness` runs every time. Thinking stays off, no extended deliberation, and every step comes from the todo list in `.progress.md`, which is re-read before each item and updated after it. Verification and research still happen as tool calls and list items.
 - The current worktree, git history, and test output outrank every recovered transcript. Use `context-search` to find prior work, then verify each claim against the repository before acting on it.
 - When the model is capable, efficient, or unknown, research comes before implementation. Use `agent-self-awareness` to set the mode, then read official docs and inspect the code instead of guessing. A lower tier raises the evidence bar; it never lowers the deliverable.
 - Eradicate issues workspace-wide: When any bug, typo, anti-pattern, or inconvenience is pointed out by the user or identified during tests, sweep the entire codespace using `systematic-issue-sweep` to ensure the issue pattern is not repeated anywhere else.

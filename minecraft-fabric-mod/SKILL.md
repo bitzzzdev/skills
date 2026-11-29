@@ -1,6 +1,6 @@
 ---
 name: minecraft-fabric-mod
-description: Use whenever the user asks to build, scaffold, create, or update a Minecraft Java Edition mod using Fabric (Gradle, Fabric Loom, Fabric API, Yarn mappings). Always use if the user names a Minecraft version, especially a recent one released after training data cutoff; do not rely on memorized version numbers, mappings, or loader/API versions, since these are frequently wrong for anything released recently. Trigger on phrases like "make a minecraft mod", "fabric mod for 1.X", "build a mod for the new version", "add an item/block/command to my mod", or requests touching build.gradle, fabric.mod.json, gradle.properties, or src/main/java mod entrypoints in a Fabric project. Enforces mandatory web-research before writing Gradle/version config, and requires every project to build exclusively through a GitHub Actions CI workflow rather than local Gradle, since guessing versions or relying on local builds produces mods that fail silently or can't be verified.
+description: Use whenever the user asks to build, scaffold, create, or update a Minecraft Java Edition mod using Fabric (Gradle, Fabric Loom, Fabric API, Yarn mappings). Always use if the user names a Minecraft version, especially a recent one released after training data cutoff; do not rely on memorized version numbers, mappings, or loader/API versions, since these are frequently wrong for anything released recently. Trigger on phrases like "make a minecraft mod", "fabric mod for 1.X", "build a mod for the new version", "add an item/block/command to my mod", or requests touching build.gradle, fabric.mod.json, gradle.properties, or src/main/java mod entrypoints in a Fabric project. Enforces mandatory web-research before writing Gradle/version config, and requires every project to uses GitHub Actions for remote verification and permits local Gradle checks when the required toolchain is available.
 ---
 
 # Minecraft Fabric Mod Builder
@@ -109,12 +109,9 @@ Read `references/common-pitfalls.md` before finishing: it covers the mistakes th
 
 Read `references/github-actions-workflow.md` now as well (not just at Step 4) so the workflow file is scaffolded alongside the rest of the project in one pass, rather than as an afterthought.
 
-## Step 4: Verify via GitHub Actions CI, never locally
+## Step 4: Verify locally when available and through GitHub Actions
 
-**This project never runs `./gradlew build` (or any Gradle command) locally, on the sandbox, or
-on the user's own machine as the verification method.** All builds happen through a GitHub
-Actions workflow. This isn't just a fallback for when local Gradle is unavailable: it's the
-required build path for this skill, always.
+Run ./gradlew build locally when the JDK and required toolchain are already available. Local results provide fast feedback but do not prove remote CI passed. Do not install a toolchain solely for one check without user approval. Use the GitHub Actions workflow for remote integration verification.
 
 Every scaffolded (or newly-versioned) mod project must include a working CI workflow at
 `.github/workflows/build.yml`. Read `references/github-actions-workflow.md` for the annotated
@@ -124,7 +121,7 @@ Gradle caching, running the build, and uploading the built mod jar as a workflow
 After scaffolding/editing the project:
 1. Make sure `.github/workflows/build.yml` exists and is current (create it if missing, update it
    if the Java/Gradle version requirements changed in Step 1/2).
-2. Commit and push the changes so the workflow actually runs:
+2. Commit and push only when the user or repository policy authorizes the push. Do not push merely to trigger CI:
 
 ```bash
 git add .
@@ -141,14 +138,15 @@ git push
    push, recheck) until the workflow succeeds or you've exhausted reasonable attempts, then report
    the final state honestly.
 
-Never tell the user their mod "builds fine" based on local inspection alone, and never attempt to
-install/invoke a local JDK or Gradle installation in the sandbox to self-verify: the CI workflow
-is the single source of truth for whether the project actually compiles.
+Never claim remote CI passed based only on local inspection. Report local and remote results separately. If the local toolchain is missing, do not install it without approval; use the configured CI workflow when an authorized push is available.
 
 ## When just adding content to an existing mod
 
 If the user says "add an item/block/command" etc. to an already-scaffolded mod rather than "build a new mod," you usually don't need to redo Step 1: check the existing `gradle.properties` for the versions already in use and match them, unless the user is also asking to upgrade to a new MC version (in which case do the full research step for the new target version). Confirm `.github/workflows/build.yml` already exists in the project; if it's missing (e.g. an older project scaffolded before this workflow was standard), add it now. Still push changes and let CI verify: don't run Gradle locally for a small addition either.
 
-## Reminder: no local Gradle, ever
+## Verification boundary
+
+Local Gradle checks are valid feedback when the toolchain is available. They do not replace the remote Actions result. If no authorized push has triggered CI, state that remote verification is pending.
+
 
 Don't run `./gradlew`, install a JDK, or otherwise attempt to build/compile the mod inside this sandbox or on the user's local machine as a substitute for CI. If the user asks "does it build?", the honest answer is "the CI workflow will tell us once it's pushed": check the Actions run, don't guess from local static inspection alone.

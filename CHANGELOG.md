@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added skill-router as the universal task-level skill inventory and USE/SKIP selector.
+- Added issue-research for version-aware GitHub and GitLab issue, pull request, discussion, and maintainer-fix research.
+
+### Changed
+- Made model and harness awareness a default at the start of every substantive task.
+- Clarified that minimal implementation means the least complex complete fix, not deleting broken features or integration points.
+- Updated Karpathy and Ponytail guidance to require root-cause research, behavior preservation, and regression verification.
+- Updated Android and Fabric workflows to allow local builds when toolchains are available while retaining GitHub Actions as remote CI verification.
+- Restricted production-ready to release readiness instead of universal skill routing.
+
+### Removed
+- Removed token-optimizer and its configuration-mutating scripts, references, and CI tests. Agent reasoning and provider settings are no longer changed by this repository.
+
 All notable changes to this project are listed here.
 The format follows Keep a Changelog and the project uses Semantic Versioning.
 

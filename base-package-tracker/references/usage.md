@@ -163,33 +163,33 @@ Keep base tracking synced across GitHub and GitLab:
 
 ```bash
 # After commit, push to both
-git push origin main
-git push git@gitlab.com:your-org/browser.git main
+git push origin dev
+git push git@gitlab.com:your-org/browser.git dev
 
 # Sync progress file
-base-package-tracker push --repo github --branch main
-base-package-tracker push --repo gitlab --branch main
+base-package-tracker push --repo github --branch dev
+base-package-tracker push --repo gitlab --branch dev
 ```
 
 ### Prioritization System
 
 The skill provides three priorities for UI impact items:
 
-**🔴 Blocking (Priority 1):**
+**Blocking (Priority 1):**
 - UI doesn't work at all
 - Data pipelines break
 - Authentication fails
 
 These items should be addressed immediately and have test commands ready.
 
-**🟡 Warning (Priority 2):**
+**Warning (Priority 2):**
 - UI looks off but works
 - Minor UX regressions
 - Deprecated warnings
 
 Add to your backlog to be fixed in the next sprint.
 
-**🟢 Info (Priority 3):**
+**Info (Priority 3):**
 - Documentation changes needed
 - Cosmetic layout changes
 - Optional enhancements
@@ -303,7 +303,7 @@ Security issues require fast triage:
 base-package-tracker detect --label="Security Update: CVE-2026-4721"
 # Output shows the vulnerability and UI impact
 
-if [[ "$(cat ./base-progress.md | grep -c '🔴 Blocking')" -gt 0 ]]; then
+if [[ "$(cat ./base-progress.md | grep -c 'Blocking')" -gt 0 ]]; then
   base-package-tracker open --issue=Bad --title="Critical: Disable insecure polyfill"
   base-package-tracker push --repo github
 fi
@@ -325,20 +325,20 @@ base-package-tracker
 base-package-tracker --change=react19_dc --label="React 19 coding"
 
 # Step 4: Merge into main
-base-package-tracker push --repo github --branch main
+base-package-tracker push --repo github --branch dev
 ```
 
 ## Integration with Other Skills
 
-### With Token Optimizer
+### With Skill Router and Issue Research
 
-For token efficiency, run both in sequence:
+Use skill-router at task start to select the relevant package, debugging, research, and Git skills. When an upstream update breaks behavior, use issue-research to inspect the upstream issue tracker and maintainer fixes, then use debug-and-fix to repair the cause.
 
-```bash
-token-optimizer                           # Disable thinking globally
-base-package-tracker detect --label="Base update"  # Track base changes
-debug-and-fix                             # Fix any UI issues discovered
-```
+    skill-router
+    issue-research
+    base-package-tracker detect --label="Base update"
+    debug-and-fix
+    context-rich-commits
 
 ### With Production-Ready
 
