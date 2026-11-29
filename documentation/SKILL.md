@@ -1,0 +1,63 @@
+---
+name: documentation
+description: Writes and maintains technical documentation. Use for "write docs for", "document this", "create a README", "write a runbook", "onboarding guide", API docs, architecture docs, or any technical writing for a project. Always pair with human-writing.
+---
+
+## Check for skill folder updates
+
+Before applying this skill, identify its installed directory. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When network
+access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
+available updates before proceeding. If the skill is not installed from a Git
+repository, use the current installed files and report that no upstream check
+was available.
+
+# Technical Documentation
+
+Write clear, maintainable technical documentation for different audiences and purposes. Read `human-writing/SKILL.md` first and follow the repository voice and punctuation rules in everything you write.
+
+Adapted from the Anthropic engineering plugin (version 1.2.0), skill `documentation`.
+
+## Document types
+
+### README
+- What this is and why it exists
+- Quick start (under 5 minutes to first success)
+- Configuration and usage
+- Contributing guide
+
+### API documentation
+- Endpoint reference with request and response examples
+- Authentication and error codes
+- Rate limits and pagination
+- SDK examples
+
+### Runbook
+- When to use this runbook
+- Prerequisites and access needed
+- Step-by-step procedure
+- Rollback steps
+- Escalation path
+
+### Architecture doc
+- Context and goals
+- High-level design with diagrams
+- Key decisions and trade-offs
+- Data flow and integration points
+
+### Onboarding guide
+- Environment setup
+- Key systems and how they connect
+- Common tasks with walkthroughs
+- Who to ask for what
+
+## Principles
+
+1. Write for the reader. Decide who is reading this and what they need.
+2. Start with the most useful information. Do not bury the lede.
+3. Show, do not tell. Use code examples, commands, and screenshots.
+4. Keep it current. Outdated docs are worse than no docs.
+5. Link, do not duplicate. Reference other docs instead of copying them.
+6. Document real behavior only. Run or read the code before describing a command, flag, endpoint, or limit. Never invent support channels, legal facts, or known issues.
+7. When documenting a release, also apply `production-ready` for the required public documents.

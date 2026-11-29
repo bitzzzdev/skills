@@ -5,6 +5,7 @@
 ### Added
 - Added skill-router as the universal task-level skill inventory and USE/SKIP selector.
 - Added issue-research for version-aware GitHub and GitLab issue, pull request, discussion, and maintainer-fix research.
+- Added code-review, debug, documentation, and system-design, adapted from the Anthropic engineering plugin version 1.2.0. debug defers to debug-and-fix and code-review flags deleted features and registrations.
 
 ### Changed
 - Made model and harness awareness a default at the start of every substantive task.
