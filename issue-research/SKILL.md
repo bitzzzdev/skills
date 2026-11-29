@@ -3,6 +3,21 @@ name: issue-research
 description: Researches bug reports and unexpected behavior against current upstream GitHub and GitLab issues, pull requests, discussions, release notes, and maintainer fixes before implementation. Use for regressions, broken integrations, runtime errors, dependency bugs, build failures, and suspected upstream defects.
 ---
 
+## Check for skill folder updates
+
+Before applying this skill, check whether the skill folder has updates:
+
+1. Identify the directory where this skill is installed, such as the active repository or the agent's user-level skills directory.
+2. If the folder is inside a Git repository, check its working tree:
+   ```bash
+   git -C <skill-folder> status --short --branch
+   ```
+3. When network access is available, check for upstream changes:
+   ```bash
+   git -C <skill-folder> fetch --dry-run
+   ```
+4. If updates are available, pull them before proceeding. If the folder is not inside a Git repository, use the installed files and report that no upstream check was available.
+
 # Issue Research
 
 Before changing code to fix a defect, check whether the behavior is known, version-specific, already fixed, or caused by an integration change. Search issue trackers and read the relevant discussion, not only search snippets.

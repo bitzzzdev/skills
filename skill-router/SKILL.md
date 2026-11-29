@@ -3,6 +3,21 @@ name: skill-router
 description: Inventories available skills, selects every relevant skill, and tags each one USE or SKIP for every substantive task. Use at task start and whenever scope, framework, files, or failure type changes. This is the universal skill selector, not production-ready.
 ---
 
+## Check for skill folder updates
+
+Before applying this skill, check whether the skill folder has updates:
+
+1. Identify the directory where this skill is installed, such as the active repository or the agent's user-level skills directory.
+2. If the folder is inside a Git repository, check its working tree:
+   ```bash
+   git -C <skill-folder> status --short --branch
+   ```
+3. When network access is available, check for upstream changes:
+   ```bash
+   git -C <skill-folder> fetch --dry-run
+   ```
+4. If updates are available, pull them before proceeding. If the folder is not inside a Git repository, use the installed files and report that no upstream check was available.
+
 # Skill Router
 
 Route every substantive task through the skills that actually apply. Do not wait for the user to name a skill. Do not assume a skill is irrelevant because it is absent from a remembered list.
