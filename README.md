@@ -49,6 +49,10 @@ Model reasoning and provider settings are not modified by the skills.
 | ponytail-help | Explains Ponytail levels and companion skills. |
 | ponytail-review | Reviews a change for correctness, security, load, tests, performance, and unnecessary code. |
 | production-ready | Coordinates release readiness, documentation, legal review, audits, and CI. |
+| code-review | Reviews changes for security, performance, correctness, and accidentally deleted behavior. |
+| debug | Runs a structured reproduce, isolate, diagnose, and fix session that never fixes by deleting the feature. |
+| documentation | Writes READMEs, API docs, runbooks, architecture docs, and onboarding guides. |
+| system-design | Designs systems, APIs, data models, and service boundaries with explicit trade-offs. |
 | systematic-issue-sweep | Finds related instances of a defect pattern and adds recurrence guards. |
 | threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
 | website-layout-replicator | Recreates a reference layout using the project's own content and assets. |

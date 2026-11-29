@@ -83,6 +83,8 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
 - Shader packs: iris-shaderpack-dev. Android apps: android-app-dev. Three.js or award-style sites: threejs-awwwards-site. Copying a site layout: website-layout-replicator. Search ranking work: google-seo-skill.
 - Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
+- Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug together with debug-and-fix.
+- Writing READMEs, API docs, runbooks, or guides: documentation with human-writing. Designing a new system, API, or data model: system-design.
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing.
 - Release readiness or a release audit, only when the user asks: production-ready.
