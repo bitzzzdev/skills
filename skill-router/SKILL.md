@@ -1,6 +1,6 @@
 ---
 name: skill-router
-description: Inventories available skills, selects every relevant skill, and tags each one USE or SKIP for every substantive task. Use at task start and whenever scope, framework, files, or failure type changes. This is the universal skill selector, not production-ready.
+description: Selects and loads the right skills for a task automatically. Run it by default at the start of every non-trivial task, whenever the user tags or mentions skill-router, and whenever scope, framework, files, or failure type changes. It inventories every available skill, marks the relevant ones USE, and loads them without the user naming any skill. This is the universal skill selector, not production-ready.
 ---
 
 ## Check for skill folder updates
@@ -26,6 +26,10 @@ Route every substantive task through the skills that actually apply. Do not wait
 
 Run this skill at the start of every substantive task, whenever scope or technology changes, when a new failure or security concern appears, and after a model or harness switch.
 
+When the user tags or mentions skill-router with no task text, take the task from the current conversation, attached files, and repository state, then route it. Ask one short question only when no task can be inferred.
+
+Fast path: for a trivial request such as a one-line factual question or a small wording change, skip the inventory and apply only the baseline skills that obviously apply. Run the full routing as soon as the work grows past that.
+
 ## Inventory
 
 1. Identify the active agent harness and its skill discovery mechanism.
@@ -47,6 +51,8 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
 | credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
 | issue-research | Conditional | Bugs, regressions, errors, unexpected behavior, or suspected upstream defects. |
+| error-docs-lookup | Conditional | Any failed build, compile, type-check, lint, install, test, or CI command. Read it before changing code. |
+| systematic-issue-sweep | Conditional | After a defect fix, when the same design or error pattern may occur elsewhere. |
 | debug-and-fix | Conditional | Whenever diagnosing or fixing a defect. |
 | production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
 
@@ -54,19 +60,32 @@ Do not disable model reasoning or alter agent settings as a token-saving measure
 
 ## Tag every skill
 
-Create a concise table in the task plan or response:
+Decide USE or SKIP for every skill, then show a concise table of the USE skills in the task plan or response, followed by one line counting the skipped skills. Show the full USE and SKIP table only when the user asks for it or a SKIP decision is not obvious. The table format is:
 
 | Skill | Tag | Reason |
 |---|---|---|
 | skill name | USE or SKIP | One concrete reason tied to the task |
 
-- Tag every skill in the inventory, not only skills named here.
+- Decide a tag for every skill in the inventory, not only skills named here. Display only the USE rows by default.
 - Use USE when the task matches the skill's trigger or a required workflow depends on it.
 - Use SKIP when the skill does not match the project, task, files, or current stage.
 - If uncertain, inspect the skill before deciding.
 - If a needed skill is unavailable, tag it BLOCKED or SKIP with the reason. Never claim to have used a missing skill.
 - Re-run the matrix when new work changes which skills apply.
 - Keep the matrix short.
+
+## Routing hints
+
+Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
+
+- Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
+- Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
+- Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
+- Shader packs: iris-shaderpack-dev. Android apps: android-app-dev. Three.js or award-style sites: threejs-awwwards-site. Copying a site layout: website-layout-replicator. Search ranking work: google-seo-skill.
+- Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
+- Dependency or package release impact: base-package-tracker.
+- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing.
+- Release readiness or a release audit, only when the user asks: production-ready.
 
 ## Load and combine
 
@@ -87,4 +106,4 @@ Create a concise table in the task plan or response:
 
 ## Report
 
-For substantive work, report the inventory source and USE/SKIP decisions. Keep the matrix concise.
+For substantive work, report the inventory source, the USE skills with one reason each, and the count of skipped skills. Keep it to a few lines.
