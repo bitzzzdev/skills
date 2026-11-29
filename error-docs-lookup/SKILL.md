@@ -5,7 +5,7 @@ description: Makes the agent search the web and read current official docs, chan
 
 # Error Docs Lookup
 
-When a build or run fails, fix it from current, verifiable sources instead of memory. Training knowledge is frozen in time, while frameworks, build tools, and APIs keep shipping breaking changes. A fix recalled from memory is often right for a version the project no longer uses, and an invented flag or API wastes several rebuild cycles. Looking it up costs a minute; guessing wrong costs far more.
+When a build or run fails, fix it from current, verifiable sources instead of memory. Pair defect investigation with issue-research so known upstream reports and maintainer fixes are checked before implementation. Training knowledge is frozen in time, while frameworks, build tools, and APIs keep shipping breaking changes. A fix recalled from memory is often right for a version the project no longer uses, and an invented flag or API wastes several rebuild cycles. Looking it up costs a minute; guessing wrong costs far more.
 
 Work autonomously: do not ask the user for permission to search, fetch, edit, or re-run. Only stop and report when the failure rules below say to.
 

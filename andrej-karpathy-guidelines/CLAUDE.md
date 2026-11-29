@@ -1,65 +1,42 @@
-# CLAUDE.md
+# Andrej Karpathy Coding Guidelines
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
-
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+This file adapts the upstream guidelines for this shared skills repository. The original upstream version remains unchanged at upstream/CLAUDE.md.
 
 ## 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+Do not assume. Inspect the code, project architecture, version constraints, callers, configuration, tests, and relevant history. State material assumptions. Ask only when missing information blocks a safe or correct implementation.
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+For a bug, research the project's issue tracker and the upstream issue tracker before choosing a fix. Read maintainer responses, linked pull requests, release notes, and exact-version documentation. See issue-research, debug-and-fix, and error-docs-lookup.
 
 ## 2. Simplicity First
 
-**Minimum code that solves the problem. Nothing speculative.**
+Choose the least complex implementation that fully satisfies the request and preserves required behavior.
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+- Avoid speculative features and abstractions.
+- Reuse existing project helpers and conventions.
+- Do not add configurability without a requirement.
+- Do not remove validation, error handling, security, accessibility, or compatibility behavior to reduce code.
+- A larger fix is correct when the root cause or architecture requires it.
 
 ## 3. Surgical Changes
 
-**Touch only what you must. Clean up only your own mess.**
+Touch only the code and integration surfaces required by the task. Keep unrelated cleanup out of the diff.
 
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
+A bug fix must repair the cause, not erase the symptom:
+- Do not delete the file that fails.
+- Do not remove a registration from a mixin JSON, plugin manifest, module list, route table, build file, or dependency graph to make an error disappear.
+- Do not skip or weaken the test that exposes the defect.
+- Do not suppress an exception or disable the feature as a workaround.
+- Trace all callers and dynamic/configuration-based references before any intentional removal.
 
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
+Deletion is appropriate only when the user requests removal or evidence proves the behavior is obsolete and every relevant reference has been checked.
 
 ## 4. Goal-Driven Execution
 
-**Define success criteria. Loop until verified.**
+Define observable acceptance criteria. For bug fixes, add or identify a regression test that demonstrates the original failure, implement the behavior-preserving repair, then verify both the test and the feature's integration.
 
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
+For multi-step work, keep a concise plan with the check that proves each step. Continue until the requested behavior is verified or a genuine external blocker remains.
 
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
+## 5. Completion
 
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+Review the complete diff. Confirm that the feature remains registered and reachable, the root cause is fixed, regression coverage exists, and unrelated behavior was not removed. A smaller diff is not success if the bug remains or the feature has been disabled.

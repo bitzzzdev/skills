@@ -65,7 +65,7 @@ Group the findings:
 
 ### 4. Apply systematic remediation
 Fix every valid occurrence:
-- If many files duplicate the same manual logic, extract a single robust helper function and route all call sites through it.
+- If many files duplicate the same invariant, consider a shared helper only when the call sites truly have the same behavior and the helper reduces complexity. Preserve legitimate differences and do not centralize code merely to reduce line count.
 - If an identifier or term was misspelled, update all declarations, usages, docs, and tests together.
 - If a security check or tenant filter was bypassed, centralize the check in middleware or shared query builders.
 

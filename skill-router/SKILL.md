@@ -1,0 +1,75 @@
+---
+name: skill-router
+description: Inventories available skills, selects every relevant skill, and tags each one USE or SKIP for every substantive task. Use at task start and whenever scope, framework, files, or failure type changes. This is the universal skill selector, not production-ready.
+---
+
+# Skill Router
+
+Route every substantive task through the skills that actually apply. Do not wait for the user to name a skill. Do not assume a skill is irrelevant because it is absent from a remembered list.
+
+## When to run
+
+Run this skill at the start of every substantive task, whenever scope or technology changes, when a new failure or security concern appears, and after a model or harness switch.
+
+## Inventory
+
+1. Identify the active agent harness and its skill discovery mechanism.
+2. Inspect the shared skills repository and installed skill directories when accessible.
+3. Read the name and full frontmatter description of every available skill.
+4. Include skills supplied by the active harness, project, and user.
+5. Read the complete SKILL.md for every skill tagged USE, plus all references and scripts those skills require. Do not load every skill body by default.
+
+New top-level skills become candidates automatically. Do not rely on a fixed allowlist.
+
+## Always-on baseline
+
+| Skill | Default | When it applies |
+|---|---|---|
+| agent-self-awareness | USE | Every substantive task. Identify the active model and harness. |
+| skill-router | USE | Every substantive task and material scope change. |
+| human-writing | USE | Every task and all project or user-facing writing. |
+| context-rich-commits | USE | Start of work in an existing Git repository, and whenever committing, pushing, checkpointing, or handing off. |
+| context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
+| credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
+| issue-research | Conditional | Bugs, regressions, errors, unexpected behavior, or suspected upstream defects. |
+| debug-and-fix | Conditional | Whenever diagnosing or fixing a defect. |
+| production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
+
+Do not disable model reasoning or alter agent settings as a token-saving measure. Change model, thinking, reasoning, or provider settings only when the user explicitly requests that separate task.
+
+## Tag every skill
+
+Create a concise table in the task plan or response:
+
+| Skill | Tag | Reason |
+|---|---|---|
+| skill name | USE or SKIP | One concrete reason tied to the task |
+
+- Tag every skill in the inventory, not only skills named here.
+- Use USE when the task matches the skill's trigger or a required workflow depends on it.
+- Use SKIP when the skill does not match the project, task, files, or current stage.
+- If uncertain, inspect the skill before deciding.
+- If a needed skill is unavailable, tag it BLOCKED or SKIP with the reason. Never claim to have used a missing skill.
+- Re-run the matrix when new work changes which skills apply.
+- Keep the matrix short.
+
+## Load and combine
+
+1. Read every USE skill's complete SKILL.md.
+2. Read references, templates, scripts, and examples explicitly required by those skills.
+3. Apply compatible rules together. A domain skill does not replace debugging, research, security, or repository instructions.
+4. Resolve conflicts in this order: user's current explicit requirements, repository instructions, specific domain requirements, then general skills. Record material conflicts.
+5. Prefer the most specific skill for implementation details and the universal baseline for task discipline.
+
+## Protect the actual objective
+
+- Do not shrink the user's requested outcome to make a task easier or a diff smaller.
+- Do not use production-ready as the default orchestrator for ordinary coding, debugging, research, or writing.
+- Do not remove a feature, registration, module, test, or integration merely to make an error disappear.
+- Minimal implementation means the least complex implementation that fully preserves required behavior and passes verification.
+- A deletion requires evidence that removal is requested or that code is genuinely obsolete, including dynamic and configuration-based references.
+- For defects, route through issue-research and debug-and-fix. Use systematic-issue-sweep when the defect pattern may recur.
+
+## Report
+
+For substantive work, report the inventory source and USE/SKIP decisions. Keep the matrix concise.
