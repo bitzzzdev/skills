@@ -211,8 +211,14 @@ SPECIFIC = {
 
 
 def report_skills(types, root, skills_dir, is_personal=False, no_indexing=False):
-    use = ["debug-and-fix (build, tests, lint)", "error-docs-lookup (warnings and deprecations)",
-           "human-writing (scan docs)", "context-rich-commits (commit)"]
+    use = ["debug-and-fix (build, tests, lint)", "systematic-issue-sweep (sweep workspace for defect recurrences)",
+           "error-docs-lookup (warnings and deprecations)", "human-writing (scan docs)", "context-rich-commits (commit)"]
+    priority = []
+    if is_skill_installed("agent-self-awareness", root, skills_dir):
+        priority.append("agent-self-awareness (set execution mode and research gate from the active model tier)")
+    if is_skill_installed("context-search", root, skills_dir):
+        priority.append("context-search (recover prior agent sessions and verify them against git)")
+    use = priority + use
     skip = []
 
     # Check 3D / WebGL for website
@@ -314,7 +320,18 @@ def check_files(root, types, is_personal=False, force_release=False, user_exclus
         found[label] = hit
 
         if hit:
-            add("OK", label, hit)
+            content = read(os.path.join(root, hit))
+            meta_m = re.search(
+                r"\b(choose (one|a license) before (publishing|releasing)|"
+                r"license (is )?not selected yet|"
+                r"the license has not been (selected|chosen))\b",
+                content,
+                re.I,
+            )
+            if meta_m:
+                add("STALE", label, "%s contains assistant meta-instruction ('%s'). Write as project owner." % (hit, meta_m.group(0)))
+            else:
+                add("OK", label, hit)
             continue
 
         # Item is not present on disk. Determine classification:
@@ -418,6 +435,17 @@ def check_readme(root, name):
     text = read(os.path.join(root, name))
     if len(text.strip()) < 200:
         add("STALE", "README length", "very short")
+    meta_m = re.search(
+        r"\b(choose (one|a license) before (publishing|releasing)|"
+        r"license (is )?not selected yet|"
+        r"the license has not been (selected|chosen)|"
+        r"replace (this|these) with your|"
+        r"note to (the )?(developer|maintainer|user|author))\b",
+        text,
+        re.I,
+    )
+    if meta_m:
+        add("STALE", "README assistant meta-instruction", "contains '%s'. Write as project owner." % meta_m.group(0))
     for heading, rx in (("install", r"install|getting started|setup"), ("usage", r"usage|run|quick ?start|example")):
         if not re.search(rx, text, re.I):
             add("STALE", "README section", "missing " + heading)

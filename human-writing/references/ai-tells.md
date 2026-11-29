@@ -1,158 +1,101 @@
-# AI Writing Tells: Full Reference
+# AI writing tells
 
-Read this when drafting anything longer than a few lines, or when cleaning up existing text. Nothing here is banned by itself except punctuation and emoji (see the hard rules in SKILL.md). The vocabulary and structure items are tells because of how often and how densely AI text uses them. One "robust" in a long document is fine. Three in a page is a signal. When in doubt, use the plain word.
+Use this reference when drafting or revising longer text. A phrase is not automatically wrong because it appears on this list. Look at its purpose and context. The main problem is generic, polished wording that could be pasted into any project without changing a word.
 
-Contents:
-1. Punctuation and symbols
-2. Vocabulary
-3. Phrases
-4. Sentence and paragraph structure
-5. Formatting
-6. Openers and closers
-7. Code and technical text
-8. Replacement guide
+## Punctuation and symbols
 
-## 1. Punctuation and symbols
+Do not use em dashes, en dashes as punctuation, horizontal bars, emoji, or decorative symbols. Use ordinary punctuation and formatting.
 
-Hard bans:
-- Em dash. Replace with a comma, period, colon, parentheses, or restructure.
-- En dash used as punctuation. For ranges use a hyphen or "to".
-- Horizontal bar, and a spaced double hyphen used as a dash.
-- Emoji and emoji-like symbols: checkmark and cross marks, sparkles, rocket, stars, warning sign, light bulb, target, fire, party popper, pointing hands, colored circles used as status dots.
+## Generic standards language
 
-Soft signals:
-- Curly quotes in code or config (they're also a bug risk). Use straight quotes.
-- Arrow symbols used as connectors in prose. Write "then" or restructure.
-- Exclamation marks used for enthusiasm. One in a friendly message is fine, several is a tell.
-- Semicolons used to join clauses in casual text. Most people use a period.
-- Colon reveals: "The result? Faster builds." Rhetorical question followed by an answer.
+This is a common source of AI-sounding project text. It announces rules instead of telling the reader something about the actual project.
 
-## 2. Vocabulary
+Avoid headings and declarations such as:
+- "Engineering and Writing Standards"
+- "Documentation and Quality Standards"
+- "Every paper documents observed behavior, verified endpoints, and architectural mechanisms."
+- "All prose follows strict human writing standards."
+- "Configurations must include exact file locations, parameter types, and rollback steps."
+- "All implementations follow best practices and production standards."
+- "The documentation provides a comprehensive overview of the system."
 
-Verbs: delve, leverage, utilize, harness, unlock, unleash, elevate, empower, foster, streamline, supercharge, navigate (figurative), embark, showcase, underscore, highlight (as a lazy verb), resonate, revolutionize, transform (figurative), enhance, facilitate, bolster, spearhead, cultivate.
+Do not replace these with slightly different policy slogans. Apply the requirement and write the relevant facts:
+- Instead of saying every paper documents endpoints, name the endpoints you tested and report their actual responses.
+- Instead of announcing that prose follows writing rules, remove the sentence.
+- Instead of saying configurations must include exact details, give the actual configuration path, parameter name, type, default, and recovery steps when the reader needs them.
+- Instead of claiming the documentation is comprehensive, tell the reader what is covered or link to the specific guide.
 
-Adjectives: seamless, robust, comprehensive, crucial, pivotal, vital, paramount, cutting-edge, state-of-the-art, innovative, dynamic, vibrant, bustling, meticulous, intricate, nuanced, multifaceted, holistic, transformative, groundbreaking, game-changing, tailored, bespoke, effortless, intuitive, user-centric, scalable (when meaningless), blazing-fast, feature-rich, best-in-class, next-generation.
+Use a standards section only when the document is actually about a named standard, specification, or contributor policy. Explain the real scope and source. Do not add one as decorative structure.
 
-Nouns: tapestry, testament, landscape (figurative), realm, journey, ecosystem (figurative), synergy, beacon, cornerstone, plethora, myriad, paradigm, game-changer, deep dive, takeaway, pain points, stakeholders (in casual text), solutions (as a vague noun).
+## Vocabulary that often sounds generic
 
-Adverbs: seamlessly, effortlessly, meticulously, ultimately, essentially, fundamentally, significantly (without a number), notably, importantly, crucially.
+Use a simpler word when it says the same thing.
 
-## 3. Phrases
+Verbs: delve, leverage, utilize, harness, unlock, unleash, elevate, empower, foster, streamline, supercharge, embark, showcase, underscore, resonate, revolutionize, enhance, facilitate, bolster, spearhead, cultivate.
 
-- it's important to note that / it's worth noting that / it's worth mentioning
-- in today's fast-paced world / in the ever-evolving landscape of / in the digital age
-- plays a crucial (or pivotal, vital) role
-- a testament to
-- at the end of the day
-- when it comes to
-- in the realm of
-- dive into / deep dive / let's explore / let's unpack / let's break this down
-- whether you're a beginner or an expert
-- look no further
-- take it to the next level
-- the key takeaway is
-- by leveraging
-- ensuring that
-- in order to (just write "to")
-- due to the fact that (write "because")
-- a wide range of / a variety of / a plethora of
-- not only ... but also
-- navigate the complexities of
+Adjectives: seamless, robust, comprehensive, crucial, pivotal, vital, paramount, cutting-edge, state-of-the-art, innovative, dynamic, meticulous, intricate, nuanced, multifaceted, holistic, transformative, groundbreaking, game-changing, tailored, bespoke, effortless, intuitive, user-centric, feature-rich, best-in-class.
 
-## 4. Sentence and paragraph structure
+Nouns: tapestry, testament, realm, journey, synergy, beacon, cornerstone, plethora, myriad, paradigm, game-changer, deep dive, takeaway, pain points.
 
-- **Contrast framing.** "It's not just X, it's Y." "This isn't about A. It's about B." "More than just a tool." One use is fine, a document full of them is a tell.
-- **Rule of three.** Three adjectives, three bullets, three examples, always three. Real lists vary: two items, four items, one.
-- **Uniform rhythm.** Every sentence 15 to 22 words, every paragraph 3 to 4 sentences. Mix it up.
-- **Tidy paragraph endings.** Each paragraph closing on a neat one-line moral.
-- **Mirror structure.** Section openers and closers that restate each other.
-- **Throat-clearing.** A sentence that announces what the next sentence will say.
-- **Hedge stacks.** "May potentially help to somewhat improve."
-- **False balance.** "There are pros and cons to both" with no recommendation.
-- **Vague attribution.** "Experts say", "studies show", "many developers find" with no source.
-- **Abstract nouns where a person or action belongs.** "The implementation of authentication facilitates secure access" instead of "Login uses JWT."
-- **Inflated significance.** Treating a small utility or a routine change as a milestone.
-- **Present-participle tails.** "..., ensuring a smooth experience", "..., highlighting the importance of..."
+Adverbs: seamlessly, effortlessly, meticulously, ultimately, essentially, fundamentally, notably, importantly, crucially.
 
-## 5. Formatting
+These words are fine when they have a precise meaning. Avoid stacking them or using them to inflate a routine feature.
 
-- Headings on short content. If it fits in a few paragraphs, skip headings.
-- A bullet list where a sentence would do.
-- Bold lead-in on every bullet: "**Performance:** ...", "**Security:** ...".
-- Bold sprinkled on random phrases for emphasis.
-- Title Case On Every Heading. Use sentence case.
-- Numbered steps for things that aren't sequential.
-- A table for two or three data points.
-- Horizontal rules between every section.
-- A "Summary", "Conclusion", "TL;DR" or "Key Takeaways" section that repeats the content above it.
-- Perfectly parallel bullets, all starting with the same verb form and ending the same way.
+## Stock phrases
 
-## 6. Openers and closers
+Avoid:
+- "It's important to note that" and "it's worth noting".
+- "In today's fast-paced world" and "in the ever-evolving landscape".
+- "Plays a crucial role" and "a testament to".
+- "At the end of the day" and "when it comes to".
+- "Dive into", "deep dive", and "let's unpack".
+- "Whether you're a beginner or an expert".
+- "Look no further" and "take it to the next level".
+- "The key takeaway is".
+- "By leveraging" and "ensuring that".
+- "In order to" when "to" works.
+- "Due to the fact that" when "because" works.
+- "A wide range of" and "a plethora of".
+- Artificial contrast framing such as "not only X but also Y".
+- "Choose one before publishing", "replace this with your", and "note to developer".
 
-Openers to cut:
-- "Great question!" / "That's a great point!" / "Excellent choice!"
-- "Certainly!" / "Absolutely!" / "Of course!" / "Sure thing!"
-- "I'd be happy to help with that."
-- "I hope this email finds you well."
-- Restating the question back before answering.
-- "In this article/guide, we will explore..."
+## Sentence and paragraph patterns
 
-Closers to cut:
-- "I hope this helps!"
-- "Feel free to reach out if you have any questions."
-- "Let me know if you'd like me to elaborate."
-- "In conclusion," / "In summary," / "Overall," / "Ultimately,"
-- A final paragraph that restates the whole answer.
-- Offering a menu of follow-ups at the end of every reply.
+Watch for repeated structures that make text feel generated:
+- Every section starts with a summary sentence.
+- Every list has exactly three items.
+- Every paragraph ends with a neat conclusion.
+- The introduction and conclusion repeat each other.
+- Every heading uses a broad abstract noun followed by "and" or "standards".
+- Several sections repeat the same point with slightly different wording.
+- A document has a formal standards section that says nothing about the subject itself.
+- Perfectly parallel bullets where natural variation would be clearer.
+- A conclusion that restates the whole document.
 
-A natural ending is the last useful thing. If a next step genuinely exists, name it once, specifically ("Send me the staging URL and I'll check it").
+## Owner voice
 
-## 7. Code and technical text
+Use first person for the maintainer's own work, choices, intent, experience, recommendations, and progress. Use "I" for a solo maintainer and "we" only for a real team.
 
-Comments:
-- Comments that restate the line below them ("Initialize variable", "Loop through array", "Return the result").
-- Banner comments and ASCII section dividers.
-- "Helper function to..." and "This function..." openers.
-- Full JSDoc or docstring blocks on trivial functions, with every param described by its own name.
-- Comments in perfect grammar on every block while the code around them has none.
-- TODOs and placeholder comments ("add error handling here") left in finished code.
+Avoid:
+- "The developer created this project..."
+- "The maintainer decided..."
+- "The author recommends..."
+- "The next agent should..."
+- "The assistant could not verify..."
+- "As an AI language model..."
 
-Names and structure:
-- Very long descriptive names (`handleUserAuthenticationDataSubmission`).
-- A try/catch around everything that just logs the error generically.
-- Defensive checks for cases that can't happen.
-- Wrapper functions and abstraction layers for a single use.
+Prefer:
+- "I built this project..."
+- "I chose this approach..."
+- "I recommend..."
+- "I could not verify..."
+- "Next, run..."
+- Direct facts such as "The CLI reads the config file."
 
-Output text:
-- Emoji in console.log, logger calls, CLI output, test names, commit messages and README headings.
-- "Successfully" in every success message.
-- "Oops!" and "Something went wrong" error text with no detail.
-- Over-friendly CLI banners.
+Do not force first person into API definitions, product behavior, commands, legal text, or third-party attribution. Never claim another contributor's work or an unrun test as your own.
 
-Commits, PRs, docs:
-- Emoji or gitmoji prefixes.
-- "feat: implement robust ... leveraging ... to ensure ..."
-- PR bodies with Summary / Changes / Testing sections when the change is three lines.
-- READMEs with emoji section titles, badge walls, a "Features" list of adjectives, and a table of contents on a short file.
+## Formatting and technical text
 
-## 8. Replacement guide
+Use headings only when they help readers find information. Prefer sentence case. Avoid bold lead-ins on every bullet, badge walls, decorative separators, unnecessary tables, and formal structure on short content.
 
-| Instead of | Write |
-|---|---|
-| utilize, leverage | use |
-| facilitate | help, let |
-| in order to | to |
-| due to the fact that | because |
-| a plethora of, a myriad of | many, a lot of, or a number |
-| showcase | show |
-| embark on | start |
-| delve into | look at |
-| seamless | (say what actually works: "no manual steps") |
-| robust | (say what it handles: "retries on timeout") |
-| comprehensive | (say what's covered) |
-| it's worth noting that X | X |
-| plays a crucial role in | (say what it does) |
-| not just X but Y | Y |
-| ensuring a smooth experience | (cut, or state the concrete effect) |
-| Successfully saved! | Saved |
-| Oops! Something went wrong | (say what failed) |
+Comments should explain why a choice exists, not restate the code. Error messages should say what failed and what the user can do next. Documentation should describe actual behavior, not claim to be comprehensive or production-ready.
