@@ -1,107 +1,99 @@
-# skills
+# Shared AI Agent Skills
 
-A collection of agent skills for Antigravity, Gemini CLI, Claude Code, OpenCode, and Claude.ai. Each skill is a self-contained folder with a `SKILL.md` and reference files that load only when the agent needs them.
+A collection of reusable skills, references, and scripts for coding agents. GitLab dev is the source of truth. GitHub bitzzzdev/skills mirrors the same content and runs the authoritative GitHub Actions checks.
 
-## Skills
+## Default task behavior
 
-| Skill | What it does |
+Every substantive task starts with two skills:
+
+- **agent-self-awareness** identifies the active model and harness. The model tier may increase research depth, but never lowers the correctness bar or the requested outcome.
+- **skill-router** inventories all available skills and tags each one USE or SKIP with a reason. It reads the complete instructions for every relevant skill. It is the universal skill selector. **production-ready** is reserved for release readiness and production audits.
+
+Other defaults are conditional:
+
+- **human-writing** applies to all communication and project artifacts.
+- **context-rich-commits** is used when starting work in an existing Git repository, committing, pushing, checkpointing, or handing off.
+- **context-search** is used when resuming work or recovering prior agent decisions.
+- **issue-research** and **debug-and-fix** are used for bugs, regressions, and unexpected behavior. **error-docs-lookup** is also used for build, toolchain, API, and runtime failures.
+- **credential-safety** is used before commits, pushes, and releases.
+
+Model reasoning and provider settings are not modified by the skills.
+
+## Skill inventory
+
+| Skill | Purpose |
 |---|---|
-| [`android-app-dev`](android-app-dev) | Builds, edits, and debugs native Android apps in Kotlin or Java, with Jetpack Compose or XML views, Gradle setup, and GitHub Actions CI builds. |
-| [`context-rich-commits`](context-rich-commits) | Turns git history into project memory. Commit messages record why, what changed, decisions, and gotchas; checkpoint commits snapshot the repository state. Includes a commit linter and history reader. |
-| [`credential-safety`](credential-safety) | Checks worktree files, commit ranges, ignore rules, and scanner results so credentials do not reach remote repositories. |
-| [`deep-research`](deep-research) | Investigates source and target repositories before copying or porting a feature, tracing behavior, integration points, licensing, and validation. |
-| [`debug-and-fix`](debug-and-fix) | Finds and fixes bugs end-to-end. Reproduces the error, searches affected files, checks full logs, reads official documentation, fixes root causes, and verifies. Includes error context extraction scripts. |
-| [`error-docs-lookup`](error-docs-lookup) | Directs the agent to read current official documentation, changelogs, and GitHub issues before fixing build, type, lint, install, or runtime errors instead of guessing from memory. |
-| [`google-seo-skill`](google-seo-skill) | Applies official Google SEO and generative AI search (AEO/GEO) guidance when writing, reviewing, or auditing web pages. Used for public web projects needing search ranking; avoided for personal or internal projects where indexing is not needed. |
-| [`human-writing`](human-writing) | Keeps written output sounding human. Bans em dashes and emoji, eliminates stock AI phrasing, and covers code comments, commit messages, READMEs, UI copy, and technical social posts on X and Reddit. Includes a scanner script. |
-| [`iris-shaderpack-dev`](iris-shaderpack-dev) | Creates and debugs Minecraft shaderpacks for Iris and OptiFine, including `shaders.properties`, program files, and common shader effects. |
-| [`minecraft-fabric-mod`](minecraft-fabric-mod) | Scaffolds and updates Fabric mods for Minecraft Java Edition, with version-sensitive Gradle, Loom, mapping guidance, and CI workflows. |
-| [`persistent-goal-execution`](persistent-goal-execution) | Keeps agents focused on the complete requested outcome across long tasks, retries, waiting, context compaction, and failures. |
-| [`production-ready`](production-ready) | Takes a project to a production release. Directs the agent to orchestrate all other relevant skills in its toolkit, audits the repository, generates changelogs and docs, drafts legal files, and conducts a multi-skill refresh pass. Includes an audit script. |
-| [`threejs-awwwards-site`](threejs-awwwards-site) | Builds Three.js and WebGL websites with scroll-driven motion, smooth scrolling, and cinematic transitions. |
+| agent-self-awareness | Detects the active model and harness, then sets an evidence-based research protocol. |
+| skill-router | Inventories all skills and tags each USE or SKIP for every task. |
+| issue-research | Searches project and upstream issue trackers, pull requests, discussions, and maintainer fixes. |
+| andrej-karpathy-guidelines | Applies simplicity and surgical changes with an explicit behavior-preservation rule. |
+| android-app-dev | Native Android development with Kotlin/Java, Compose, Gradle, and CI guidance. |
+| base-package-tracker | Tracks upstream package releases and downstream integration impact. |
+| bento-terminal-orchestration | Coordinates interactive agents in SSH terminals using tmux, Zellij, or Screen. |
+| context-rich-commits | Preserves project context in commits, checkpoints, CI monitoring, and handoffs. |
+| context-search | Recovers prior agent work and verifies it against the live repository. |
+| credential-safety | Prevents credentials from entering commits and remote repositories. |
+| debug-and-fix | Reproduces defects, finds root causes, fixes behavior, and verifies regression tests. |
+| deep-research | Reconstructs feature behavior and integration context when porting or adapting code. |
+| error-docs-lookup | Checks current official documentation and release information before fixing toolchain and API failures. |
+| google-seo-skill | Applies Google's official SEO guidance to public websites intended to rank. |
+| human-writing | Keeps communication and project writing factual and natural. |
+| iris-shaderpack-dev | Develops and debugs Iris and OptiFine-compatible Minecraft shaderpacks. |
+| minecraft-fabric-mod | Develops Minecraft Java mods using Fabric and Loom. |
+| parallel-agent-orchestration | Splits independent work across subagents and background processes safely. |
+| persistent-goal-execution | Preserves the complete objective through retries, waits, and context changes. |
+| ponytail | Keeps implementation simple without dropping required behavior or verification. |
+| ponytail-audit | Audits a repository for bugs, security, scaling, tests, performance, and verified dead code. |
+| ponytail-debt | Tracks deliberate shortcuts and their revisit conditions. |
+| ponytail-gain | Displays published Ponytail benchmark results without inventing project savings. |
+| ponytail-help | Explains Ponytail levels and companion skills. |
+| ponytail-review | Reviews a change for correctness, security, load, tests, performance, and unnecessary code. |
+| production-ready | Coordinates release readiness, documentation, legal review, audits, and CI. |
+| systematic-issue-sweep | Finds related instances of a defect pattern and adds recurrence guards. |
+| threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
+| website-layout-replicator | Recreates a reference layout using the project's own content and assets. |
 
-## Skill Orchestration
+The original upstream Karpathy and Ponytail source files are retained with their attribution and license details. Local adaptations are documented separately from the upstream snapshots.
 
-The skills work together as an interconnected toolkit:
-- When preparing a release, invoke `production-ready`. It acts as the orchestrator, detecting the project type and running `persistent-goal-execution`, `debug-and-fix`, `error-docs-lookup`, `google-seo-skill` (if a public website needing search ranking), `human-writing`, and `context-rich-commits`.
-- Before committing or pushing a release, `production-ready` runs
-  `credential-safety` to check for exposed credentials and stop unsafe pushes.
-- When a release includes a feature copied or ported from another repository,
-  `production-ready` runs `deep-research` before accepting the implementation.
-- `production-ready` pushes every release to `dev` first and promotes the
-  exact commit to production only after its `dev` CI/CD check passes.
-- For personal or internal projects where search indexing is not desired, `production-ready` automatically avoids SEO ranking checks and ensures `noindex` or authentication guards are in place.
-- `production-ready` verifies the corporate release document suite (terms, privacy, licenses, third-party attribution, security policies, and community standards) while properly handling private projects, user exclusions, and release overrides.
-- When an error occurs during any build or test, `debug-and-fix` automatically pairs with `error-docs-lookup` to consult official live documentation before making changes.
-- For difficult or multi-step work, `persistent-goal-execution` keeps the full objective, acceptance criteria, current plan, authoritative evidence, and completion state active until the requested end state is proven.
-- Every skill includes an update check directing agents to inspect git status in the skill directory (such as `~/.copilot/skills/` or `~/.gemini/antigravity-cli/skills/`) before running, so instructions stay current.
+## Install
 
-## Installation
+Clone the development branch and run the installer:
 
-**GitHub Copilot**
+    git clone --branch dev https://gitlab.com/bitzzdev/skills.git
+    cd skills
+    ./install.sh --dry-run
+    ./install.sh
 
-Copy the skill folder into your personal Copilot skills directory:
+The installer links each top-level skill directory into supported agent skill roots. It backs up conflicting paths instead of deleting user data.
 
-```bash
-git clone https://github.com/bitzzdev/skills.git
-cp -r skills/google-seo-skill ~/.copilot/skills/
-```
+| Agents | User skill directory |
+|---|---|
+| OpenCode, Codex, Cursor, Gemini CLI, GitHub Copilot CLI | ~/.agents/skills/ |
+| Claude Code | ~/.claude/skills/ |
+| Kiro | ~/.kiro/skills/ |
 
-Or clone the entire repository directly into `~/.copilot/skills/`.
+Useful options:
 
-**Antigravity and Gemini CLI**
+    ./install.sh --dry-run
+    ./install.sh --list-agents
+    ./install.sh --agent shared
+    ./install.sh --agent claude
+    ./install.sh --agent kiro
 
-Copy the skill folder into your personal skills directory:
+## Repository workflow
 
-```bash
-git clone https://github.com/bitzzdev/skills.git
-cp -r skills/google-seo-skill ~/.gemini/antigravity-cli/skills/
-```
+- Work on dev or a feature branch.
+- Read the current checkpoint and Git history before editing.
+- Use skill-router for USE/SKIP selection. Do not use production-ready as a universal router.
+- For defects, research issue trackers and maintainer fixes before implementing a behavior-preserving repair.
+- Keep the complete feature and its registration points. Never delete a failing component merely to make a build pass.
+- Run local checks when the toolchain is available and monitor GitHub Actions for the exact pushed SHA.
+- Promote to the production branch only after required CI passes and the user has explicitly authorized that target.
 
-For project-specific skills, place them in `.gemini/skills/` within your project root.
+## Validation
 
-**Claude Code**
-
-Copy the skill folder into your personal skills directory, or into a project:
-
-```bash
-cp -r skills/google-seo-skill ~/.claude/skills/
-```
-
-For a single project, use `.claude/skills/` inside that project instead.
-
-**OpenCode**
-
-Copy the skill folder into your OpenCode skills directory (such as `~/.config/opencode/skills/`).
-
-**Claude.ai**
-
-Zip the skill folder so `SKILL.md` sits inside a top-level folder named after the skill, rename the archive to `<skill-name>.skill`, and upload it from the skills section of your Claude.ai settings.
-
-## Layout
-
-```
-skill-name/
-  SKILL.md          required, YAML frontmatter plus instructions
-  references/       optional, loaded when the skill points to them
-  scripts/          optional, helpers the skill can run
-```
-
-The `name` in the frontmatter must match the folder name. A GitHub Action checks this on every push and pull request. You can run the same check locally:
-
-```bash
-pip install pyyaml
-python scripts/validate_skills.py
-```
-
-## Contributing
-
-Fixes and new skills are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+The GitHub Actions workflow validates skill frontmatter and tests the shell installer. Run the repository validator and installer tests locally when a checkout is available.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-## Support
-
-If these are useful to you, you can support the work on [Ko-fi](https://ko-fi.com/bitzdev).
+See LICENSE.
