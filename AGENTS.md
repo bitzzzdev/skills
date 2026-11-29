@@ -34,6 +34,10 @@ Every substantive task must begin with agent-self-awareness and skill-router.
 6. Use credential-safety before commits, pushes, or releases. Use context-rich-commits for commit messages, checkpoints, CI monitoring, and handoffs.
 7. Use production-ready only when the user asks for production readiness, release preparation, or a release audit. Ordinary tasks use skill-router, not production-ready.
 
+Keep documentation, debug, and code-review always on for every substantive task. Use documentation to keep docs, changelog, and handoff accurate for each change. Keep debug armed so any failure or surprise starts a reproduce, isolate, diagnose, and fix cycle together with debug-and-fix. Run code-review on your own diff before reporting completion. Never fix a defect by deleting the broken feature, file, registration, route, or test.
+
+Run skill-recall after skill-router. Save the selected skills to its state file and re-read it at the checkpoints it defines, including after context compaction, before commits, and before reporting completion. Include the always-on skills and the state file path in every delegated task. A background timer or watcher only flags that a reminder is due. It cannot interrupt a running agent, so the checkpoint rule is what keeps skills in force.
+
 Do not force a todo file for trivial work. For substantial work, maintain the repository's existing progress or handoff file and update it with verified state.
 
 ## Universal build-failure documentation gate
