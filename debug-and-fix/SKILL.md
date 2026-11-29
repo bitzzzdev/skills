@@ -29,7 +29,7 @@ For every failed build, compile, type-check, lint, install, test, or CI command,
 3. Invoke `issue-research` for bug reports, regressions, and unexpected behavior. Invoke `error-docs-lookup` for build, toolchain, API, configuration, and runtime failures. Read official documentation, changelogs, migration guides, upstream issues, and maintainer fixes for the exact installed version.
 4. Search the repository for the same symbol, setting, and failure pattern. Use `find_error_context.py` when available.
 5. State the evidence-supported root cause before editing. If the cause is not established, run a minimal reproduction instead of guessing.
-6. Make the smallest fix supported by the evidence.
+6. Make the smallest complete fix supported by the evidence. It must keep the feature, its registrations, and its integrations working.
 7. Run the original failing command and focused tests. If a new error appears, start a new documentation lookup cycle.
 8. Use `systematic-issue-sweep` to check for recurrences.
 9. Review the diff and report the source URLs actually read and the commands actually run.

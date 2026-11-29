@@ -90,7 +90,7 @@ Preserve existing public fragment identifiers where possible. If an identifier m
 For each increment:
 
 1. State which impact-map entries it addresses.
-2. Make the smallest change that satisfies those entries.
+2. Make the smallest change that satisfies those entries without removing required behavior.
 3. Run focused tests or checks immediately.
 4. Inspect the result in its actual context.
 5. Add newly discovered effects to the impact map before continuing.
