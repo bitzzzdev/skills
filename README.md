@@ -53,6 +53,7 @@ Model reasoning and provider settings are not modified by the skills.
 | debug | Runs a structured reproduce, isolate, diagnose, and fix session that never fixes by deleting the feature. |
 | documentation | Writes READMEs, API docs, runbooks, architecture docs, and onboarding guides. |
 | system-design | Designs systems, APIs, data models, and service boundaries with explicit trade-offs. |
+| skill-recall | Keeps the selected skills in force mid session with a state file, checkpoints, and an optional background timer or watcher. |
 | systematic-issue-sweep | Finds related instances of a defect pattern and adds recurrence guards. |
 | threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
 | website-layout-replicator | Recreates a reference layout using the project's own content and assets. |
