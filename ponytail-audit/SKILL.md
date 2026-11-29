@@ -47,7 +47,7 @@ tested and fixed later. This is a report the user asked for, so give it in full.
 5. **Speed:** big slowdowns are problems. Small wins (work repeated in a hot
    loop) are suggestions; some software counts every millisecond.
 6. **Lean:** code that should not exist or should be smaller.
-   - delete: dead code, unused options, flags and config, speculative features
+   - delete: code, options, flags, or config proven unused after checking static, dynamic, test, and configuration references
    - reuse: two helpers doing the same thing (keep one, name the path)
    - stdlib / native: the standard library or platform already does it;
      a dependency doing what a few lines or the platform can do

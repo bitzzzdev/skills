@@ -1,6 +1,6 @@
 ---
 name: agent-self-awareness
-description: Makes an agent identify its own harness and model, classify its coding capability, and switch into a mandatory research-first protocol when it is not running on a frontier coding model. Use at session start, after a model switch, before version-sensitive or high-risk implementation, and whenever code quality matters more than speed. Requires official documentation, codebase inspection, upstream evidence, tests, and diff review before implementation so weaker models do not guess APIs or invent patterns.
+description: Makes an agent identify its own harness and model, classify its coding capability, and switch into a mandatory research-first protocol when it is not running on a frontier coding model. Use at the start of every substantive task, after a model or harness switch, before version-sensitive or high-risk implementation, and whenever code quality matters more than speed. Requires official documentation, codebase inspection, upstream evidence, tests, and diff review before implementation so weaker models do not guess APIs or invent patterns.
 ---
 
 # Agent Self Awareness
@@ -38,7 +38,7 @@ Before applying this skill, check whether the skill folder has updates:
 
 Run the detection at these moments:
 
-- At the start of a session in an existing codebase.
+- At the start of every substantive task, including a small task. Identify the active harness and model from direct evidence.\n- At the start of a session in an existing codebase.
 - After the user switches model, provider, or agent harness.
 - Before touching a framework, SDK, build tool, or API whose version you have
   not verified in this session.

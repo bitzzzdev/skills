@@ -22,9 +22,19 @@ Before calling a project production-ready, apply `production-ready/SKILL.md` and
 
 Document real behavior only. Verify commands, links, integrations, data collection, dependencies, licenses, and known issues against the repository. Never invent legal facts, support channels, bug reports, or integration details. Link the documentation from the README.
 
-## Mandatory token settings execution
+## Universal task startup
 
-Every agent must run `python token-optimizer/scripts/optimize_agents.py` at the start of every coding task and after an agent, model, provider, or harness switch. Run the apply mode, not only `--dry-run`. Read the output and report the exact files changed. The script is idempotent and backs up each modified config. Do not claim that it changed a hosted session's reasoning policy.
+Every substantive task must begin with agent-self-awareness and skill-router.
+
+1. Run agent-self-awareness to identify the active harness and model from direct evidence. The model tier may increase research depth. It must never lower the requested outcome, tests, or correctness bar. Do not alter thinking, reasoning, provider, or model settings as a token-saving measure.
+2. Run skill-router to inventory available skills and tag every skill USE or SKIP with a task-specific reason. Read the complete SKILL.md and required references for every USE skill. Repeat when the task changes.
+3. In an existing Git repository, load context-rich-commits at task start and inspect the latest checkpoint, recent history, branch, and worktree. Use context-search when resuming work or when prior agent decisions may matter.
+4. Use human-writing for all communication and project artifacts.
+5. For bugs and unexpected behavior, use issue-research and debug-and-fix. For command failures, also use error-docs-lookup. Search the project's and upstream issue trackers before implementing a non-trivial fix.
+6. Use credential-safety before commits, pushes, or releases. Use context-rich-commits for commit messages, checkpoints, CI monitoring, and handoffs.
+7. Use production-ready only when the user asks for production readiness, release preparation, or a release audit. Ordinary tasks use skill-router, not production-ready.
+
+Do not force a todo file for trivial work. For substantial work, maintain the repository's existing progress or handoff file and update it with verified state.
 
 ## Universal build-failure documentation gate
 

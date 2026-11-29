@@ -1,54 +1,48 @@
 ---
 name: andrej-karpathy-guidelines
-description: Applies Andrej Karpathy's coding behavior guidelines.
+description: Applies Andrej Karpathy's coding principles with a behavior-preservation and research-first fix rule. Use when implementing, reviewing, or refactoring code. Minimal changes must fully fix the root cause and preserve the requested feature, integrations, and regression coverage.
 ---
 
 # Andrej Karpathy Coding Guidelines
 
-Apply the source guidelines before and during coding work. Use them alongside
-project-specific instructions. Project requirements, safety constraints, and
-the user's explicit instructions take precedence when they conflict with a
-general guideline.
+The upstream source is preserved verbatim under upstream/. The root CLAUDE.md is the local adaptation for this repository. Read it before implementation.
 
-Read `CLAUDE.md` for the complete upstream guidelines. They cover thinking
-before coding, simplicity, surgical changes, and goal-driven execution.
+The principles are:
+- Think before coding. Surface material assumptions and verify the architecture.
+- Prefer simple implementations over speculative abstractions.
+- Keep changes scoped to the task.
+- Define observable success criteria and verify them.
 
-The complete upstream repository snapshot is preserved under `upstream/`:
-- `upstream/skills/karpathy-guidelines/SKILL.md`: canonical portable skill.
-- `upstream/.cursor/rules/karpathy-guidelines.mdc` and `upstream/CURSOR.md`:
-  Cursor project rule and setup instructions.
-- `upstream/.claude-plugin/`: Claude Code plugin and marketplace manifests.
-- `upstream/EXAMPLES.md`: worked examples for all four principles.
-- `upstream/README.md` and `upstream/README.zh.md`: original bilingual
-  documentation.
-- `upstream/CLAUDE.md`: upstream source copy. The root `CLAUDE.md` is also
-  retained for direct use.
+## Critical interpretation: minimum implementation, not minimum behavior
 
-## Check for skill folder updates
+"Do the least" means the least complex change that completely fixes the problem while preserving all required behavior. It does not mean removing the failing feature, bypassing the broken path, or deleting code until the error disappears.
 
-Before applying this skill, identify its installed directory. Run
-`git status --short --branch` from that directory, or run
-`git -C <skill-folder> status --short --branch` from elsewhere. When network
-access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
-available updates before proceeding. If the skill is not installed from a Git
-repository, use the current installed files and report that no upstream check
-was available.
+For a bug fix:
+1. Reproduce the defect or capture the exact failure.
+2. Inspect the complete execution path, callers, registration points, configuration, manifests, tests, and related history.
+3. Use issue-research to search the project's and upstream issue trackers, maintainer discussions, fixes, and release notes. Use error-docs-lookup for current version-specific documentation.
+4. Identify and state the root cause before editing.
+5. Repair the cause at the correct layer. Preserve the intended feature and all required integration points.
+6. Add a regression test that fails before the fix and passes after it.
+7. Verify that the feature remains registered, reachable, and active, then run the original failing check and relevant regression suite.
+8. Use systematic-issue-sweep when the same design or error pattern may occur elsewhere.
 
-## Apply the guidelines
+Never remove a Java file from a mixin configuration, delete the file, disable a module, remove a route, drop a dependency, skip a failing test, or suppress an exception merely to get a green build. Such a change is valid only when the user requested removal or evidence proves that the behavior is obsolete and all static, dynamic, configuration, and registration references have been checked.
 
-1. Before editing, state assumptions and identify material ambiguity. Ask only
-   when the missing information blocks a safe or correct implementation.
-2. Prefer the smallest implementation that satisfies the request. Avoid
-   speculative features, abstractions, and configurability.
-3. Limit edits to files and behavior required by the request. Preserve existing
-   style and avoid unrelated cleanup.
-4. Define concrete acceptance criteria for multi-step work. Verify each one,
-   and continue correcting failures until the criteria pass or a genuine
-   external blocker remains.
+## Simplicity and scope
 
-## Upstream source
+- Avoid speculative features, unnecessary abstractions, and unrelated refactors.
+- Reuse the target project's established architecture and helpers.
+- Keep existing validation, error handling, security, accessibility, and compatibility behavior.
+- Remove only dead code created by the change, or code proven obsolete through a complete reference check.
+- If the correct fix requires a larger refactor, do the required work and explain the reason. Do not force an incorrect one-line workaround.
+- A shorter diff is not automatically a better diff. Correctness and preserved behavior come first.
 
-- Repository: https://github.com/multica-ai/andrej-karpathy-skills
-- File: `CLAUDE.md`
-- Branch: `main`
-- Source file is retained verbatim in this skill folder.
+## Required review
+
+Before reporting completion, compare the final diff with the acceptance criteria. Confirm that the intended feature still works, all affected call sites and registrations remain correct, regression tests cover the defect, and no unrelated behavior was removed.
+
+The upstream files remain available at:
+- upstream/CLAUDE.md
+- upstream/skills/karpathy-guidelines/SKILL.md
+- upstream/EXAMPLES.md
