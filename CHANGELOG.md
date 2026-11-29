@@ -6,6 +6,10 @@
 - Added skill-router as the universal task-level skill inventory and USE/SKIP selector.
 - Added issue-research for version-aware GitHub and GitLab issue, pull request, discussion, and maintainer-fix research.
 - Added code-review, debug, documentation, and system-design, adapted from the Anthropic engineering plugin version 1.2.0. debug defers to debug-and-fix and code-review flags deleted features and registrations.
+- Added skill-recall, which saves the skill-router decision to a state file, defines re-read checkpoints, and offers an optional background timer and watcher subagent that flag when a reminder is due.
+
+### Changed in this release
+- Made documentation, debug, code-review, and skill-recall part of the always-on baseline in skill-router and AGENTS.md.
 
 ### Changed
 - Made model and harness awareness a default at the start of every substantive task.
