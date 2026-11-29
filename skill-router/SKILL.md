@@ -8,7 +8,7 @@ description: Inventories available skills, selects every relevant skill, and tag
 Before applying this skill, check whether the skill folder has updates:
 
 1. Identify the directory where this skill is installed, such as the active repository or the agent's user-level skills directory.
-2. If the folder is inside a Git repository, check its working tree:
+2. If the folder is inside a Git repository, run `git status --short --branch` from that directory, or run `git -C <skill-folder> status --short --branch` from elsewhere:
    ```bash
    git -C <skill-folder> status --short --branch
    ```

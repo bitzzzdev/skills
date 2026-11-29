@@ -12,7 +12,7 @@
 - Updated Karpathy and Ponytail guidance to require root-cause research, behavior preservation, and regression verification.
 - Updated Android and Fabric workflows to allow local builds when toolchains are available while retaining GitHub Actions as remote CI verification.
 - Restricted production-ready to release readiness instead of universal skill routing.
-- Added the required skill-folder update and Git status checks to three skill entry points after GitHub Actions validation identified the omissions.
+- Added the required skill-folder update and Git status checks to three skill entry points after GitHub Actions validation identified the omissions. The instructions now include the exact `git status` phrase required by the validator.
 
 ### Removed
 - Removed token-optimizer and its configuration-mutating scripts, references, and CI tests. Agent reasoning and provider settings are no longer changed by this repository.
