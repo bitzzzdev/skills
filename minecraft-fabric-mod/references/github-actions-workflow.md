@@ -1,7 +1,6 @@
 # GitHub Actions CI build workflow
 
-This project builds exclusively through GitHub Actions: never locally, never in the sandbox.
-Every scaffolded mod must include this workflow at `.github/workflows/build.yml`.
+Every scaffolded mod should include this workflow at .github/workflows/build.yml. Run local Gradle checks when the JDK and toolchain are available; use this workflow for remote CI verification.
 
 ## Base workflow
 
