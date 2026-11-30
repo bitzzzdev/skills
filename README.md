@@ -16,6 +16,7 @@ Other defaults are conditional:
 - **context-search** is used when resuming work or recovering prior agent decisions.
 - **issue-research** and **debug-and-fix** are used for bugs, regressions, and unexpected behavior. **error-docs-lookup** is also used for build, toolchain, API, and runtime failures.
 - **credential-safety** is used before commits, pushes, and releases.
+- **deploy-checklist** is used before any deploy or promotion to a production branch. **testing-strategy** is used for tests and regression tests, **architecture** for decision records, **tech-debt** for refactoring priorities, **incident-response** for outages and postmortems, **standup** for progress summaries, and **skill-creator** when creating or changing a skill.
 
 Model reasoning and provider settings are not modified by the skills.
 
@@ -53,6 +54,13 @@ Model reasoning and provider settings are not modified by the skills.
 | debug | Runs a structured reproduce, isolate, diagnose, and fix session that never fixes by deleting the feature. |
 | documentation | Writes READMEs, API docs, runbooks, architecture docs, and onboarding guides. |
 | system-design | Designs systems, APIs, data models, and service boundaries with explicit trade-offs. |
+| architecture | Creates and evaluates architecture decision records with explicit options and consequences. |
+| deploy-checklist | Verifies release readiness for the exact commit, with rollback triggers decided in advance. |
+| incident-response | Runs triage, status updates, mitigation, and a blameless postmortem. |
+| skill-creator | Creates, tests, improves, and packages skills, and tunes skill descriptions. |
+| standup | Builds a standup update from real activity without inventing work. |
+| tech-debt | Finds, scores, and plans the repayment of technical debt without deleting live behavior. |
+| testing-strategy | Designs test plans and regression tests and reports the real results. |
 | skill-recall | Keeps the selected skills in force mid session with a state file, checkpoints, and an optional background timer or watcher. |
 | systematic-issue-sweep | Finds related instances of a defect pattern and adds recurrence guards. |
 | threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
@@ -93,7 +101,7 @@ Useful options:
 - For defects, research issue trackers and maintainer fixes before implementing a behavior-preserving repair.
 - Keep the complete feature and its registration points. Never delete a failing component merely to make a build pass.
 - Run local checks when the toolchain is available and monitor GitHub Actions for the exact pushed SHA.
-- Promote to the production branch only after required CI passes and the user has explicitly authorized that target.
+- Walk deploy-checklist, then promote to the production branch only after required CI passes and the user has explicitly authorized that target.
 
 ## Validation
 

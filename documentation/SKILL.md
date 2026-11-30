@@ -52,6 +52,26 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `documentat
 - Common tasks with walkthroughs
 - Who to ask for what
 
+### Decision record (ADR)
+- Use `architecture` for the format, numbering, and status rules
+- Keep superseded records and link them to the new one
+
+### Postmortem and incident update
+- Use `incident-response` for the severity table, update format, and blameless postmortem
+- Every action item has an owner and a date
+
+### Test plan
+- Use `testing-strategy` for what to test, the test type for each area, and coverage gaps
+
+### Deploy checklist and release notes
+- Use `deploy-checklist` before a deploy or promotion, and keep the changelog matching what ships
+
+### Tech debt report
+- Use `tech-debt` for the categories, the scoring formula, and the phased plan
+
+### Standup and progress update
+- Use `standup` for yesterday, today, and blockers drawn from real activity
+
 ## Principles
 
 1. Write for the reader. Decide who is reading this and what they need.
@@ -61,3 +81,4 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `documentat
 5. Link, do not duplicate. Reference other docs instead of copying them.
 6. Document real behavior only. Run or read the code before describing a command, flag, endpoint, or limit. Never invent support channels, legal facts, or known issues.
 7. When documenting a release, also apply `production-ready` for the required public documents.
+8. When a skill is added or its behavior changes, follow `skill-creator`, then update the README catalog, the changelog, `skill-router`, and `skill-recall`.

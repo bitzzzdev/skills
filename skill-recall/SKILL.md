@@ -25,7 +25,7 @@ Right after skill-router picks skills, write a short state file outside the repo
 
 - Path: `${TMPDIR:-/tmp}/skill-recall/<project>-<session>.md`. Create the folder first.
 - Contents, kept under 40 lines: the date and time, the task in one line, the always-on skills, each USE skill with one reason, the non-negotiable rules, and the paths of the SKILL.md files to re-read.
-- Non-negotiable rules to copy in: fix the root cause and never delete the broken feature, file, registration, route, or test to silence an error; read error-docs-lookup before fixing a failed command; no dashes or emoji in written text; run credential-safety before commit or push.
+- Non-negotiable rules to copy in: fix the root cause and never delete the broken feature, file, registration, route, or test to silence an error; read error-docs-lookup before fixing a failed command; no dashes or emoji in written text; run credential-safety before commit or push; walk deploy-checklist before any promotion; add a regression test with every defect fix.
 - Store no secrets, tokens, or private data in it.
 
 Update the file whenever skill-router re-runs because scope changed.
@@ -39,6 +39,7 @@ Re-read the state file, and the SKILL.md of any skill you are about to rely on, 
 - After any failed command, test, or build
 - Before writing or editing documentation, a commit message, or a handoff
 - Before committing, pushing, or declaring the work done
+- Before promoting a branch to production: re-read deploy-checklist and confirm every item has evidence for the exact commit
 - After a context compaction, a resume, or a model or harness switch
 - Whenever the `due` marker described below exists
 

@@ -81,6 +81,10 @@ Any of these help:
 - Source control: find recent commits and pull requests that touched the affected code paths.
 - Project tracker: search for related bug reports, and create a ticket once the fix is identified.
 
+## Production impact
+
+When users are affected right now, run `incident-response` alongside this skill. Mitigate first, then find the root cause here and record both. Add the regression test with `testing-strategy`.
+
 ## Tips
 
 1. Share error messages exactly. The exact text matters.
