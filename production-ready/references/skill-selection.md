@@ -59,16 +59,6 @@ Before evaluating SEO or ranking skills, determine if the site should be public 
 | issue-research | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur | when bugs or errors occur |
 | human-writing | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | context-rich-commits | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-
-## Engineering skills
-
-| Skill | Use it for |
-|---|---|
-| deploy-checklist | Every promotion from dev to a production branch. Evidence for the exact commit is required. |
-| testing-strategy | The release test plan, regression tests, and coverage gaps. |
-| tech-debt | Ranking the maintenance backlog found during a release review. |
-| incident-response | An outage caused by a release, and the postmortem afterward. |
-| architecture | Recording a design decision made while preparing the release. |
 | andrej-karpathy-guidelines | yes | yes | yes | yes | yes | yes | yes | yes | yes |
 | CI/CD watch loop (via context-rich-commits) | when CI runs | when CI runs | when CI runs | when CI runs | when CI runs | when CI runs | when CI runs | when CI runs | when CI runs |
 | project-specific skill | threejs-awwwards-site if 3D | threejs-awwwards-site if 3D | android-app-dev for Android | none | minecraft-fabric-mod | iris-shaderpack-dev | none | none | cloud skills if deployed |
@@ -114,3 +104,13 @@ When productionizing a project, orchestrate all relevant skills in sequence:
 ## Missing skills
 
 If a skill the project calls for is not installed in the environment, perform its checks from the matching reference file (`references/seo.md`, `references/docs.md`, `references/legal-and-rules.md`, `context-search/references/agent-stores.md`, or `agent-self-awareness/references/quality-gates.md`) and note this in the final report. Never claim to have run a skill that was not executed.
+
+## Engineering skills
+
+| Skill | Use it for |
+|---|---|
+| deploy-checklist | Every promotion from dev to a production branch. Evidence for the exact commit is required. |
+| testing-strategy | The release test plan, regression tests, and coverage gaps. |
+| tech-debt | Ranking the maintenance backlog found during a release review. |
+| incident-response | An outage caused by a release, and the postmortem afterward. |
+| architecture | Recording a design decision made while preparing the release. |
