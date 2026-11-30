@@ -85,6 +85,12 @@ Review the provided PR URL, diff, or file path. If none is provided, ask what to
 [Approve / Request Changes / Needs Discussion]
 ```
 
+## Related skills
+
+- Missing or weak tests: use `testing-strategy` to plan the coverage and the regression test.
+- Repeated maintainability problems: record and rank them with `tech-debt`.
+- Before merging to a production branch: walk `deploy-checklist` for the exact commit.
+
 ## Tips
 
 1. Provide context such as "this is a hot path" or "this handles PII".
