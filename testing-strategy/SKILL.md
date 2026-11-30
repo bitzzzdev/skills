@@ -1,0 +1,62 @@
+---
+name: testing-strategy
+description: Designs test strategies and test plans. Use for "how should we test", "test strategy for", "write tests for", "test plan", "what tests do we need", or help with testing approaches, coverage, regression tests, or test architecture.
+---
+
+## Check for skill folder updates
+
+Before applying this skill, identify its installed directory. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When network
+access is available, run `git -C <skill-folder> fetch --dry-run`. Pull
+available updates before proceeding. If the skill is not installed from a Git
+repository, use the current installed files and report that no upstream check
+was available.
+
+# Testing Strategy
+
+Design effective testing that balances coverage, speed, and maintenance. Base the plan on the code and tooling the project already uses.
+
+Adapted from the Anthropic engineering plugin (version 1.2.0), skill `testing-strategy`.
+
+## Testing pyramid
+
+```
+        /  E2E  \          Few, slow, high confidence
+       / Integration \      Some, medium speed
+      /   Unit tests   \    Many, fast, focused
+```
+
+## Strategy by component
+
+- API endpoints: unit tests for business logic, integration tests for the HTTP layer, contract tests for consumers.
+- Data pipelines: input validation, transformation correctness, idempotency.
+- Frontend: component tests, interaction tests, visual regression, accessibility.
+- Infrastructure: smoke tests, chaos tests, load tests.
+- Installers and scripts: run them in an isolated directory with a dry run and a real run.
+
+## What to cover
+
+Business-critical paths, error handling, edge cases, security boundaries, and data integrity.
+
+Skip trivial getters and setters, framework code, and one-off scripts.
+
+## Process
+
+1. Find the existing test framework, commands, and CI jobs. Match them. Do not add a second framework without a reason.
+2. List the behavior that must be preserved. Include registrations, configuration, and integration points, not only functions.
+3. Pick the test type for each area, and set coverage targets that the project can sustain.
+4. Write example cases: the normal path, the edge cases, and the failure path.
+5. Identify gaps in the current coverage.
+
+## Rules
+
+- Every defect fix gets a regression test that fails before the fix and passes after it. Use `debug-and-fix` for the fix.
+- Run the tests you write and the existing suite. Report the real command and result. Never claim a test passed without running it.
+- Never delete, skip, or weaken a failing test to get a green build. A failing test means the code or the test has a defect: find which.
+- Keep tests deterministic. Control time, randomness, network, and ordering, and treat a flaky test as debt for `tech-debt`.
+- Use `code-review` to check that the change and its tests match the stated requirements.
+
+## Output
+
+A test plan with what to test, the test type for each area, coverage targets, example cases, and the gaps found in current coverage.
