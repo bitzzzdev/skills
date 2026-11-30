@@ -8,7 +8,12 @@
 - Added code-review, debug, documentation, and system-design, adapted from the Anthropic engineering plugin version 1.2.0. debug defers to debug-and-fix and code-review flags deleted features and registrations.
 - Added skill-recall, which saves the skill-router decision to a state file, defines re-read checkpoints, and offers an optional background timer and watcher subagent that flag when a reminder is due.
 
+- Added architecture, deploy-checklist, incident-response, standup, tech-debt, and testing-strategy, adapted from the Anthropic engineering plugin version 1.2.0. They complete the engineering set alongside code-review, debug, documentation, and system-design.
+- Added skill-creator, adapted from the Anthropic skill-creator example under Apache License 2.0. The license and source are kept in the skill folder. It adds this repository's validator, catalog, router, and promotion steps.
+
 ### Changed in this release
+- Updated skill-router with routing hints and baseline rows for the new skills, skill-recall with a promotion checkpoint, documentation with the matching document types, and system-design, code-review, and debug with cross references.
+- Connected deploy-checklist to production-ready and AGENTS.md, and fixed a literal line break that merged two rows in the production-ready skill selection matrix.
 - Made documentation, debug, code-review, and skill-recall part of the always-on baseline in skill-router and AGENTS.md.
 
 ### Changed

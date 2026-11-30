@@ -58,6 +58,13 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | error-docs-lookup | Conditional | Any failed build, compile, type-check, lint, install, test, or CI command. Read it before changing code. |
 | systematic-issue-sweep | Conditional | After a defect fix, when the same design or error pattern may occur elsewhere. |
 | debug-and-fix | Conditional | Whenever diagnosing or fixing a defect. |
+| testing-strategy | Conditional | Writing or changing tests, planning coverage, and every defect fix that needs a regression test. |
+| architecture | Conditional | Choosing between technologies, or recording a design decision as an ADR. |
+| tech-debt | Conditional | Refactoring priorities, code health reviews, and maintenance backlogs. |
+| deploy-checklist | Conditional | Before any deploy, release, or promotion from dev to a production branch. |
+| incident-response | Conditional | Production outages, urgent alerts, status updates during an incident, and postmortems. |
+| standup | Conditional | Daily standup or progress summaries built from recent activity. |
+| skill-creator | Conditional | Creating, editing, testing, or packaging a skill, and improving a skill description. |
 | production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
 
 Do not disable model reasoning or alter agent settings as a token-saving measure. Change model, thinking, reasoning, or provider settings only when the user explicitly requests that separate task.
@@ -89,9 +96,13 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
 - Always on, even when not named: documentation, debug, code-review, and skill-recall. Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug together with debug-and-fix.
 - Long sessions, resumed or compacted work, or many agents: skill-recall.
-- Writing READMEs, API docs, runbooks, or guides: documentation with human-writing. Designing a new system, API, or data model: system-design.
+- Writing READMEs, API docs, runbooks, or guides: documentation with human-writing. Designing a new system, API, or data model: system-design, then architecture to record the decision as an ADR.
+- Writing or changing tests, or fixing a defect: testing-strategy for the plan and the regression test, with debug-and-fix for the fix.
+- Refactoring priorities, code health, or a maintenance backlog: tech-debt, with ponytail-debt for recorded shortcuts and ponytail-audit for a repository audit.
+- Production outage, urgent alert, or postmortem: incident-response, with debug and debug-and-fix for the root cause. Stand-up or progress summary: standup.
+- Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
-- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing.
+- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
 - Release readiness or a release audit, only when the user asks: production-ready.
 
 ## Load and combine

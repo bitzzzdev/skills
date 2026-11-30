@@ -54,7 +54,8 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `system-des
 - Reuse the project's established architecture and helpers before introducing a new pattern.
 - Check current, version-specific documentation for every framework or service the design depends on. Use `error-docs-lookup` and `deep-research` when the facts are not in the repository.
 - Keep the design as simple as the requirements allow, but do not drop a stated requirement to make the design smaller.
-- For a decision record that others must sign off, write it with `documentation`.
+- For a decision record that others must sign off, write it with `architecture` and `documentation`.
+- Plan verification for the design with `testing-strategy`, and walk `deploy-checklist` before the first release.
 
 ## Output
 
