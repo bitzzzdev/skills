@@ -36,6 +36,8 @@ Every substantive task must begin with agent-self-awareness and skill-router.
 
 Keep documentation, debug, and code-review always on for every substantive task. Use documentation to keep docs, changelog, and handoff accurate for each change. Keep debug armed so any failure or surprise starts a reproduce, isolate, diagnose, and fix cycle together with debug-and-fix. Run code-review on your own diff before reporting completion. Never fix a defect by deleting the broken feature, file, registration, route, or test.
 
+Use the engineering skills when the task calls for them: testing-strategy for tests and regression tests, architecture for decision records, tech-debt for refactoring priorities, deploy-checklist before any deploy or promotion, incident-response for outages and postmortems, standup for progress summaries, and skill-creator when creating or changing a skill.
+
 Run skill-recall after skill-router. Save the selected skills to its state file and re-read it at the checkpoints it defines, including after context compaction, before commits, and before reporting completion. Include the always-on skills and the state file path in every delegated task. A background timer or watcher only flags that a reminder is due. It cannot interrupt a running agent, so the checkpoint rule is what keeps skills in force.
 
 Do not force a todo file for trivial work. For substantial work, maintain the repository's existing progress or handoff file and update it with verified state.

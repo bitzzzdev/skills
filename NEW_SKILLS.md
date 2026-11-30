@@ -21,3 +21,11 @@ context-rich-commits is used when starting work in an existing Git repository an
 The local Karpathy and Ponytail guidance now defines minimalism as the least complex implementation that fully fixes the root cause and preserves required behavior. Removing a broken file, registration, module, route, dependency, test, or CI step to silence an error is not a valid fix.
 
 The original upstream Karpathy snapshot remains unchanged under andrej-karpathy-guidelines/upstream/. The root skill and CLAUDE.md contain the local adaptation.
+
+## Engineering skills
+
+architecture, deploy-checklist, incident-response, standup, tech-debt, and testing-strategy complete the engineering set. skill-router loads each one when the task matches. deploy-checklist applies before every promotion to a production branch and requires evidence for the exact commit. testing-strategy applies to every defect fix that needs a regression test.
+
+## Creating and changing skills
+
+skill-creator guides creating, testing, improving, and packaging a skill. It adds the repository rules: the update check, no dashes or emoji, the validator, the README catalog, the changelog, and updates to skill-router and skill-recall.

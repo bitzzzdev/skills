@@ -148,6 +148,7 @@ Read `references/skill-selection.md` and confirm the project type from the audit
 - **Personal web project, internal tool, staging site, or no indexing desired**: SKIP `google-seo-skill`. Verify that `noindex` tags or robots disallow rules protect the site from search crawlers.
 - **Native mobile, desktop, mod, shaderpack, bot, or library**: SKIP SEO skills. Prepare store listing copy, mod registry text, or package metadata instead.
 - **Domain skills**: If `android-app-dev`, `minecraft-fabric-mod`, `iris-shaderpack-dev`, or `threejs-awwwards-site` apply and are installed, invoke them for domain-specific checks and verification.
+- **Engineering skills**: Use `deploy-checklist` before promotion, `testing-strategy` for the release test plan and regression coverage, `tech-debt` when the release review needs a maintenance backlog, and `incident-response` if a release causes an outage. Follow `references/skill-selection.md`.
 - **Ponytail skills**: Follow `references/skill-selection.md`. Use `ponytail` to keep implementation to the smallest complete change, `ponytail-review` to review the resulting diff, and `ponytail-audit` for a whole-repository code audit. Use `ponytail-debt` when the repository contains `shortcut:` or legacy `ponytail:` comments. Use `ponytail-gain` only when upstream benchmark results are relevant, and `ponytail-help` only when Ponytail commands or levels need explanation.
 
 ### 6. Multi-skill release pass
@@ -163,7 +164,7 @@ Read `references/skill-selection.md` and confirm the project type from the audit
 9. **Search visibility**: use google-seo-skill for public sites intended to rank. For personal or internal sites, verify noindex directives and authenticated access.
 10. **Writing**: run human-writing/scripts/scan.py on every changed text file. Fix hard findings and review soft warnings manually.
 11. **Release audit**: rerun scripts/audit.py. Resolve required and stale items or document genuine blockers.
-12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA. Repair failures and repeat. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
+12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA. Repair failures and repeat. Walk deploy-checklist before promoting. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
 13. **Checkpoint**: record the final repository state, verified commands, CI run, production promotion state, and remaining work in a checkpoint and progress handoff.
 
 ### 7. Report
