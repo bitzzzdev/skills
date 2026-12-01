@@ -33,3 +33,10 @@ skill-creator guides creating, testing, improving, and packaging a skill. It add
 ## Workspace rules
 
 workspace-rules guides an agent to create, read, and commit a workspace-specific rules file named RULES.md at the repository root. It covers reading the rules before work, saving conventions and decisions to RULES.md, and committing and pushing the file to git.
+
+## Modrinth rules
+
+modrinth-rules guides an agent to check a Minecraft mod project against
+Modrinth's Content Rules and Terms of Use before publishing, with a focus on
+generative AI usage. It covers Section 6 AI disclosure and prohibited-content
+rules, content disclosures, and a go/no-go recommendation for public publishing.

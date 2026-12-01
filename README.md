@@ -66,6 +66,7 @@ Model reasoning and provider settings are not modified by the skills.
 | threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
 | website-layout-replicator | Recreates a reference layout using the project's own content and assets. |
 | workspace-rules | Guides an agent to create, read, and commit a workspace-specific rules file named RULES.md at the repository root. |
+| modrinth-rules | Guides an agent to check a Minecraft mod project against Modrinth's Content Rules and Terms of Use before publishing, with a focus on generative AI usage. |
 
 The original upstream Karpathy and Ponytail source files are retained with their attribution and license details. Local adaptations are documented separately from the upstream snapshots.
 
