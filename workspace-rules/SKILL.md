@@ -55,6 +55,27 @@ When a session produces a decision, convention, or constraint that should
 apply to this workspace, add it to `RULES.md`. Create the file if it does not
 exist.
 
+### Detect rule-sounding language
+
+Treat any user statement as a candidate rule when it uses rule-sounding words
+such as:
+
+- should, must, shall
+- always, never
+- require, required
+- rule, convention, standard, policy, guideline
+- only, never, forbid, prohibit
+
+Examples of rule-sounding statements:
+
+- "You should run tests before every commit."
+- "Commits must go to dev first."
+- "Never push secrets to this repo."
+- "This workspace requires pytest for all new code."
+
+When you hear these words, treat the point as a rule and save it to
+`RULES.md` in the same session, before committing the work it describes.
+
 Keep `RULES.md` short and focused. Each entry should state the rule, where it
 applies, and why it exists. Avoid restating code or repeating general advice.
 
@@ -114,6 +135,12 @@ Read the rules before starting:
 Save a decision:
 
 - "Record that this workspace runs tests with pytest and commits to dev first."
+
+Save a rule from rule-sounding language:
+
+- "You should run tests before every commit."  -> add a Tests rule to RULES.md
+- "Commits must go to dev first."              -> add a Branch and push rule to RULES.md
+- "Never push secrets to this repo."           -> add a Safety rule to RULES.md
 
 Push the rules:
 
