@@ -103,6 +103,7 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
+- Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Release readiness or a release audit, only when the user asks: production-ready.
 
 ## Load and combine

@@ -65,6 +65,7 @@ Model reasoning and provider settings are not modified by the skills.
 | systematic-issue-sweep | Finds related instances of a defect pattern and adds recurrence guards. |
 | threejs-awwwards-site | Builds Three.js and WebGL sites with scroll choreography and performance fallbacks. |
 | website-layout-replicator | Recreates a reference layout using the project's own content and assets. |
+| workspace-rules | Guides an agent to create, read, and commit a workspace-specific rules file named RULES.md at the repository root. |
 
 The original upstream Karpathy and Ponytail source files are retained with their attribution and license details. Local adaptations are documented separately from the upstream snapshots.
 
