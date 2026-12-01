@@ -29,3 +29,7 @@ architecture, deploy-checklist, incident-response, standup, tech-debt, and testi
 ## Creating and changing skills
 
 skill-creator guides creating, testing, improving, and packaging a skill. It adds the repository rules: the update check, no dashes or emoji, the validator, the README catalog, the changelog, and updates to skill-router and skill-recall.
+
+## Workspace rules
+
+workspace-rules guides an agent to create, read, and commit a workspace-specific rules file named RULES.md at the repository root. It covers reading the rules before work, saving conventions and decisions to RULES.md, and committing and pushing the file to git.

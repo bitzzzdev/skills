@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Added workspace-rules, a skill that guides an agent to create, read, and commit a workspace-specific rules file named RULES.md at the repository root. It covers reading the rules before work, saving conventions and decisions to RULES.md, and committing and pushing the file to git.
 - Added skill-router as the universal task-level skill inventory and USE/SKIP selector.
 - Added issue-research for version-aware GitHub and GitLab issue, pull request, discussion, and maintainer-fix research.
 - Added code-review, debug, documentation, and system-design, adapted from the Anthropic engineering plugin version 1.2.0. debug defers to debug-and-fix and code-review flags deleted features and registrations.
