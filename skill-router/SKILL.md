@@ -105,6 +105,7 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
+- Monitor CI/CD after every push and fix failures immediately: ci-watch.
 - Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
