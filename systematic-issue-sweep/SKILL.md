@@ -113,3 +113,7 @@ Adds `where tenant_id = current_tenant` inside `get_invoices` only. Five other b
 
 After (systematic sweep):
 Identifies the core invariant: every database query in the billing service must enforce tenant boundaries. Sweeps all repository methods in the billing module, finds 4 other queries missing tenant constraints, updates all of them to use a scoped query helper, and adds integration tests asserting tenant isolation across all endpoints.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

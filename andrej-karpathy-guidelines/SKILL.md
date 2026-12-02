@@ -61,3 +61,7 @@ The upstream files remain available at:
 - upstream/CLAUDE.md
 - upstream/skills/karpathy-guidelines/SKILL.md
 - upstream/EXAMPLES.md
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

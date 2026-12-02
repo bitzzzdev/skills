@@ -150,3 +150,7 @@ Local Gradle checks are valid feedback when the toolchain is available. They do 
 
 
 Don't run `./gradlew`, install a JDK, or otherwise attempt to build/compile the mod inside this sandbox or on the user's local machine as a substitute for CI. If the user asks "does it build?", the honest answer is "the CI workflow will tell us once it's pushed": check the Actions run, don't guess from local static inspection alone.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
