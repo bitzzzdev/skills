@@ -23,9 +23,18 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `documentat
 
 ### README
 - What this is and why it exists
+- Installation (how to install the package or tool, not build from source)
 - Quick start (under 5 minutes to first success)
 - Configuration and usage
+- Link to dedicated build-from-source documentation (do not put build steps here)
 - Contributing guide
+
+### Build-from-source documentation
+- What build tools and versions are required
+- Step-by-step commands to build from source
+- How to verify the build succeeded
+- Where to report build failures
+- Link back to the README for installation and usage
 
 ### API documentation
 - Endpoint reference with request and response examples
@@ -80,5 +89,6 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `documentat
 4. Keep it current. Outdated docs are worse than no docs.
 5. Link, do not duplicate. Reference other docs instead of copying them.
 6. Document real behavior only. Run or read the code before describing a command, flag, endpoint, or limit. Never invent support channels, legal facts, or known issues.
-7. When documenting a release, also apply `production-ready` for the required public documents.
-8. When a skill is added or its behavior changes, follow `skill-creator`, then update the README catalog, the changelog, `skill-router`, and `skill-recall`.
+7. Keep the README free of build-from-source steps. The README explains what the project is and how to install and use it. Build-from-source instructions belong in dedicated documentation (such as `docs/build-from-source.md` or `BUILD.md`), and the README only links to them.
+8. When documenting a release, also apply `production-ready` for the required public documents.
+9. When a skill is added or its behavior changes, follow `skill-creator`, then update the README catalog, the changelog, `skill-router`, and `skill-recall`.
