@@ -79,3 +79,7 @@ as an unresolved blocker.
 Report the files and commit range checked, the scanner or searches used, the
 result, any finding and rotation status without revealing secret values, and
 whether the push is safe, blocked, or not yet checked.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

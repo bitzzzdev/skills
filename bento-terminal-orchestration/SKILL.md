@@ -189,4 +189,8 @@ Before reporting completion:
 7. Record the session name, worker roles, pane or process IDs, logs, exit codes, and unresolved items in the project handoff.
 8. Leave the tmux session running if the user may want to resume it. Otherwise close it only after confirming all work is saved.
 
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
+
 A pane being visible, an agent appearing active, or a command returning no output is not evidence of success.

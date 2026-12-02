@@ -69,3 +69,7 @@ If web or tracker access is unavailable, state that issue research could not be 
 ## Required result
 
 Record exact project and dependency versions, search terms and tracker sources, relevant issue or PR links (or no matches), maintainer-confirmed fixes and affected versions, root-cause evidence, the behavior-preserving repair, regression tests, and unresolved evidence gaps.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

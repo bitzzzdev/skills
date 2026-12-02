@@ -339,3 +339,7 @@ For capable, efficient, and unknown models, read `references/code-search.md` whe
 ## Change-impact completion gate
 
 The actual diff may expose new dependencies or side effects that were not visible in the initial plan. Re-run the impact analysis against the final diff, search for all affected references, and update dependent code, tests, docs, anchors, configuration, and generated outputs. Continue until the impact map reaches a stable state: a full pass finds no new affected surface, all acceptance criteria are verified, and every known regression is fixed or clearly recorded as unresolved. This gate applies to every model tier.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

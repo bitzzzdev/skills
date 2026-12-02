@@ -47,3 +47,7 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `standup`.
 - Write in first person for the person's own work, matching the repository voice in `human-writing`. Use no emoji.
 - Mark a blocker only when something outside the person's control stops the work, and name who can unblock it.
 - Offer to reformat for Slack, email, or the team's standup tool.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

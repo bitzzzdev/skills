@@ -57,3 +57,7 @@ Priority = (Impact + Risk) x (6 - Effort)
 ## Output
 
 A prioritized list with estimated effort, the business justification for each item, and a phased remediation plan. Record the plan with `documentation`.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

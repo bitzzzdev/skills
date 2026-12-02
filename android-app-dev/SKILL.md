@@ -214,3 +214,7 @@ Default to Kotlin for any new code. If the user's existing project is Java-based
 explicitly ask for Java, write idiomatic modern Java instead rather than pushing an
 unrequested migration: but mention that Kotlin is Google's recommended default for new Android
 development if it seems relevant.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

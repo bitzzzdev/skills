@@ -90,6 +90,7 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
 
 - Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, progress files, and UI copy. No assistant voice, no coaching, no checklist prose.
+- Code quality and production: code-review, testing-strategy, systematic-issue-sweep, ponytail-review, deploy-checklist, error-docs-lookup, issue-research, debug-and-fix. Apply these before any push to make sure the change is correct, tested, and safe.
 - Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
 - Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.

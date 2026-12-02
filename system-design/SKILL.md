@@ -60,3 +60,7 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `system-des
 ## Output
 
 Produce a clear, structured design document with diagrams (ASCII or described), explicit assumptions, and trade-off analysis. Always identify what you would revisit as the system grows.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

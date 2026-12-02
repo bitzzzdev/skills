@@ -53,3 +53,7 @@ Read the task, target code, callers, configuration, registration points, tests, 
 | lite | Implement the requested behavior and name any genuinely optional follow-up. |
 | full | Apply the rules above. Default. |
 | ultra | Also challenge assumptions and explain tradeoffs before implementation when they materially affect the result. |
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
