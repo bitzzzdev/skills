@@ -91,3 +91,7 @@ Adapted from the Anthropic engineering plugin (version 1.2.0), skill `architectu
 1. State constraints early. "Ship in two weeks" or "handle 10,000 requests per second" changes the answer.
 2. Name the options even when you lean one way, so the comparison stays balanced.
 3. Include non-functional requirements such as latency, cost, and maintenance burden.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

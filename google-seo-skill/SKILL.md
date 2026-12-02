@@ -219,3 +219,7 @@ method). Use these when a task needs more depth than the summaries above.
 | [do-i-need-seo.md](references/do-i-need-seo.md) | Whether/when to hire an SEO, how to vet one, red flags of a bad one |
 
 See the [README](README.md) for how these were collected, why, and how this skill is kept current.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

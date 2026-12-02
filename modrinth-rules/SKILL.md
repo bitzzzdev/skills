@@ -203,3 +203,7 @@ page or in this skill. Commit messages are permanent and public in most
 repositories. Apply credential-safety before committing or pushing. This skill
 summarizes public Modrinth policy; always verify against the live Modrinth
 Content Rules and Terms of Use before publishing, as they may change.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

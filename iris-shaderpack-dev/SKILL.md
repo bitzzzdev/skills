@@ -148,3 +148,7 @@ If the user has an existing pack and wants a change/fix, read the actual files t
 provided/uploaded rather than assuming their structure: real packs vary a lot in how they
 organize composite passes and buffers. Match their existing conventions (naming, indentation,
 existing uniform usage) rather than imposing a different style.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

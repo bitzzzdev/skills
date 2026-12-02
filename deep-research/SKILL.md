@@ -84,3 +84,7 @@ Report the source repository and revision researched, the behavior and
 integration points understood, the target files changed, the authoritative
 checks performed, any intentional differences or license constraints, and
 whether the requested feature is complete, still active, paused, or blocked.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

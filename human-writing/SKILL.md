@@ -122,3 +122,7 @@ Before saving a text change:
 7. Fix hard findings and review soft findings manually. Do not weaken the scanner to hide a problem.
 
 When the user points out a recurring style problem, search the relevant project files for the same pattern and fix the underlying rule, examples, and checks. Do not only patch the sentence they quoted.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

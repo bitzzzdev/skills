@@ -68,3 +68,7 @@ Before every deploy, release, or promotion from a development branch to a produc
 - Add steps for the situation: a database migration adds backup and rollback checks, a feature flag adds flag verification, and a breaking API change adds consumer notification.
 - When connectors for source control, CI, or monitoring are available, pull the release diff, read pipeline status, and pre-fill thresholds from current baselines.
 - In an incident during or after a deploy, switch to `incident-response`.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
