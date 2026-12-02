@@ -35,13 +35,14 @@ For a production-readiness request:
 4. Record material USE/SKIP decisions in the final report.
 5. Repeat routing when the release scope, project type, or discovered failures change.
 
-Always apply agent-self-awareness at task start. Use context-rich-commits for repository history, commits, checkpoints, CI monitoring, and handoffs. Use human-writing for project writing. Use credential-safety before remote writes. None of these require disabling model reasoning or modifying local agent settings.
+Always apply agent-self-awareness at task start. Use human-writing for every project-facing text and communication before anything else. Use context-rich-commits for repository history, commits, checkpoints, CI monitoring, and handoffs. Use credential-safety before remote writes. None of these require disabling model reasoning or modifying local agent settings.
 
 ## Release orchestration
 
 This skill coordinates a release. It does not replace the specialized instructions of other skills.
 
 - agent-self-awareness: identify the active model and harness. Use the matching research protocol.
+- human-writing: review every project-facing text and communication before anything else. Run the scanner on changed files. No assistant voice, no coaching, no checklist prose.
 - skill-router: inventory skills and tag every skill USE or SKIP. Load all relevant skills.
 - context-search: recover prior agent work when resuming an existing project.
 - parallel-agent-orchestration: use only when independent work can be safely separated.
@@ -63,6 +64,8 @@ Do not run unrelated skills merely to fill a checklist. The router records why e
 ### Step 0. Route skills
 
 Run skill-router before the release audit. Inventory the available skills, tag every skill USE or SKIP with a reason, and read the complete SKILL.md of every USE skill plus its required references. Repeat routing when the project type, files, or release scope changes.
+
+human-writing applies to every task's communication and artifacts before any other writing. Run it on commits, docs, comments, logs, progress files, and UI copy. No assistant voice, no coaching, no checklist prose.
 
 ### 0. Recover context and set the execution mode
 Run self-awareness and context recovery before the audit. They are independent and can run in parallel:
@@ -157,12 +160,12 @@ Read `references/skill-selection.md` and confirm the project type from the audit
 2. **Skill update check**: inspect the installed skills checkout and pull updates only when the user's repository policy permits it.
 3. **Model and context**: run agent-self-awareness; use context-search when resuming prior work. Verify recovered facts against the current worktree and Git history.
 4. **Objective and parallel work**: use persistent-goal-execution; use parallel-agent-orchestration only for independent work with exclusive file ownership.
-5. **Security**: run credential-safety before commits or pushes. Check secrets in changed files and the complete commit range.
-6. **Research and implementation**: use deep-research for copied or ported functionality. Use issue-research, debug-and-fix, and error-docs-lookup for defects and failed checks. Use systematic-issue-sweep when the issue pattern can recur.
-7. **Domain checks**: invoke only the domain skills matching the actual project and changed files.
-8. **Implementation review**: use ponytail for behavior-preserving simplicity and ponytail-review after the final code change. Use ponytail-audit only for a repository-wide code-quality audit.
-9. **Search visibility**: use google-seo-skill for public sites intended to rank. For personal or internal sites, verify noindex directives and authenticated access.
-10. **Writing**: run human-writing/scripts/scan.py on every changed text file. Fix hard findings and review soft warnings manually.
+5. **Writing first**: run human-writing before any other writing task. Review every project-facing text and communication with human-writing rules. Run human-writing/scripts/scan.py on every changed text file. Fix hard findings and review soft warnings manually. No assistant voice, no coaching, no checklist prose.
+6. **Security**: run credential-safety before commits or pushes. Check secrets in changed files and the complete commit range.
+7. **Research and implementation**: use deep-research for copied or ported functionality. Use issue-research, debug-and-fix, and error-docs-lookup for defects and failed checks. Use systematic-issue-sweep when the issue pattern can recur.
+8. **Domain checks**: invoke only the domain skills matching the actual project and changed files.
+9. **Implementation review**: use ponytail for behavior-preserving simplicity and ponytail-review after the final code change. Use ponytail-audit only for a repository-wide code-quality audit.
+10. **Search visibility**: use google-seo-skill for public sites intended to rank. For personal or internal sites, verify noindex directives and authenticated access.
 11. **Release audit**: rerun scripts/audit.py. Resolve required and stale items or document genuine blockers.
 12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA. Repair failures and repeat. Walk deploy-checklist before promoting. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
 13. **Checkpoint**: record the final repository state, verified commands, CI run, production promotion state, and remaining work in a checkpoint and progress handoff.
