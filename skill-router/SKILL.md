@@ -46,7 +46,7 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 |---|---|---|
 | agent-self-awareness | USE | Every substantive task. Identify the active model and harness. |
 | skill-router | USE | Every substantive task and material scope change. |
-| human-writing | USE | Every task and all project or user-facing writing. |
+| human-writing | USE | Every task and all project-facing text and communication. No assistant voice, no coaching, no checklist prose. Applies to commits, docs, comments, logs, and progress files. |
 | documentation | USE | Every substantive task. Keep the README, docs, changelog, and handoff accurate for what changed, and write any new technical document with it. |
 | debug | USE | Every substantive task. Stays armed: use its reproduce, isolate, diagnose, fix method as soon as anything fails or behaves unexpectedly. Always together with debug-and-fix. |
 | code-review | USE | Every task that changes code or configuration. Review your own diff with it before reporting completion, and review any diff or pull request you are given. |
@@ -89,6 +89,7 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 
 Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
 
+- Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, progress files, and UI copy. No assistant voice, no coaching, no checklist prose.
 - Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
 - Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
