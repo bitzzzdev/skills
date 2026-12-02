@@ -90,3 +90,7 @@ When users are affected right now, run `incident-response` alongside this skill.
 1. Share error messages exactly. The exact text matters.
 2. Mention what changed. Recent deploys, dependency updates, and config changes are top suspects.
 3. Include context such as "works in staging but not prod" or "only affects large payloads".
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

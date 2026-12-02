@@ -46,3 +46,7 @@ End with `<N> markers, <M> with no trigger.` Nothing found: `No shortcut debt. C
 
 Reads and reports only, changes nothing. To persist it, ask and it writes the
 ledger to a file (e.g. `PONYTAIL-DEBT.md`). One-shot.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

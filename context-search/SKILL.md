@@ -274,3 +274,7 @@ continued from git state at <commit>.
 - Keep the brief short. A context dump that nobody reads is not context.
 - Match the repository's existing conventions before applying this skill's
   templates.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

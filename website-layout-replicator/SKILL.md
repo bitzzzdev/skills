@@ -102,3 +102,7 @@ State:
 - Do not bypass robots rules, logins, paywalls, or rate limits.
 - Do not push to production. Work on `dev` or a feature branch and leave promotion to the user.
 - Keep all written text free of emoji and em dashes.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

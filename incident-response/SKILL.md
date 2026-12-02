@@ -120,3 +120,7 @@ If the phase is unclear, ask which phase the incident is in.
 - If a credential may have leaked, follow `credential-safety`: treat it as compromised and rotate it.
 - Every action item needs an owner and a date, and a follow-up regression test or guard where one applies. Use `testing-strategy` for the test.
 - Write postmortems with `documentation` and `human-writing`. When connectors for monitoring, paging, or chat are available, pull alert details and post updates to the incident channel.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

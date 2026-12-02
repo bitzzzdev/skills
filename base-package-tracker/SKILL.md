@@ -63,3 +63,7 @@ For each tracked package, record:
 - Do not silently upgrade, downgrade, or replace dependencies.
 - Preserve existing project changes and follow branch, credential, and
   production approval rules.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

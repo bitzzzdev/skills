@@ -60,3 +60,7 @@ Skip trivial getters and setters, framework code, and one-off scripts.
 ## Output
 
 A test plan with what to test, the test type for each area, coverage targets, example cases, and the gaps found in current coverage.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.

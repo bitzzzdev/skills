@@ -148,3 +148,7 @@ If the user points to a specific site (like the otsuka-air.jp example) as inspir
 - Never reproduce a reference site's copy text, and don't recreate distinctive proprietary visual
   assets (their exact photography, logos, or brand marks): build original content structured the
   same way.
+
+## Skill loop
+
+Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
