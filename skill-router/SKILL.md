@@ -109,6 +109,8 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
+- Testing a CLI or software project on CI/CD: ensure launch, run every
+  function, and exercise combinations: cli-cicd-test.
 - Release readiness or a release audit, only when the user asks: production-ready.
 
 ## Load and combine
