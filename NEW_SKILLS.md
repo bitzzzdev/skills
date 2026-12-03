@@ -40,3 +40,12 @@ modrinth-rules guides an agent to check a Minecraft mod project against
 Modrinth's Content Rules and Terms of Use before publishing, with a focus on
 generative AI usage. It covers Section 6 AI disclosure and prohibited-content
 rules, content disclosures, and a go/no-go recommendation for public publishing.
+
+## CLI/CI-CD test
+
+cli-cicd-test guides an agent to test a CLI or software project on CI/CD:
+ensure the software launches, run every exported or public function, and
+exercise function combinations. It covers project inspection, launch
+verification, per-function testing, combination testing, and adding tests to
+CI/CD.
+

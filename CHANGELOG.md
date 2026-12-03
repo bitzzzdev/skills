@@ -7,6 +7,9 @@
   project against Modrinth's Content Rules and Terms of Use before publishing,
   with a focus on generative AI usage (Section 6 disclosure and prohibited
   content rules).
+- Added cli-cicd-test, a skill that guides an agent to test a CLI or software
+  project on CI/CD: ensure the software launches, run every exported or public
+  function, and exercise function combinations.
 - Added workspace-rules, a skill that guides an agent to create, read, and
   commit a workspace-specific rules file named RULES.md at the repository root.
   It covers reading the rules before work, saving conventions and decisions to
