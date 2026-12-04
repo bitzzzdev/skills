@@ -48,10 +48,8 @@ Model reasoning and provider settings are not modified by the skills.
 | ponytail-debt | Tracks deliberate shortcuts and their revisit conditions. |
 | ponytail-gain | Displays published Ponytail benchmark results without inventing project savings. |
 | ponytail-help | Explains Ponytail levels and companion skills. |
-| ponytail-review | Reviews a change for correctness, security, load, tests, performance, and unnecessary code. |
 | production-ready | Coordinates release readiness, documentation, legal review, audits, and CI. |
 | code-review | Reviews changes for security, performance, correctness, and accidentally deleted behavior. |
-| debug | Runs a structured reproduce, isolate, diagnose, and fix session that never fixes by deleting the feature. |
 | documentation | Writes READMEs, API docs, runbooks, architecture docs, and onboarding guides. |
 | system-design | Designs systems, APIs, data models, and service boundaries with explicit trade-offs. |
 | architecture | Creates and evaluates architecture decision records with explicit options and consequences. |
