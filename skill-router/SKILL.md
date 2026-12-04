@@ -48,7 +48,6 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | skill-router | USE | Every substantive task and material scope change. |
 | human-writing | USE | Every task and all project-facing text and communication. No assistant voice, no coaching, no checklist prose. Applies to commits, docs, comments, logs, and progress files. |
 | documentation | USE | Every substantive task. Keep the README, docs, changelog, and handoff accurate for what changed, and write any new technical document with it. |
-| debug | USE | Every substantive task. Stays armed: use its reproduce, isolate, diagnose, fix method as soon as anything fails or behaves unexpectedly. Always together with debug-and-fix. |
 | code-review | USE | Every task that changes code or configuration. Review your own diff with it before reporting completion, and review any diff or pull request you are given. |
 | skill-recall | USE | Every substantive task. Save this routing decision to the state file and re-read it at checkpoints so skills stay in force mid session. |
 | context-rich-commits | USE | Start of work in an existing Git repository, and whenever committing, pushing, checkpointing, or handing off. |
@@ -57,7 +56,7 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | issue-research | Conditional | Bugs, regressions, errors, unexpected behavior, or suspected upstream defects. |
 | error-docs-lookup | Conditional | Any failed build, compile, type-check, lint, install, test, or CI command. Read it before changing code. |
 | systematic-issue-sweep | Conditional | After a defect fix, when the same design or error pattern may occur elsewhere. |
-| debug-and-fix | Conditional | Whenever diagnosing or fixing a defect. |
+| debug-and-fix | Conditional | Debug any error or unexpected behavior, diagnose root cause, and fix it. Use for error messages, stack traces, "broke after the deploy", or when the cause is unclear. Always pair build failures with error-docs-lookup. |
 | testing-strategy | Conditional | Writing or changing tests, planning coverage, and every defect fix that needs a regression test. |
 | architecture | Conditional | Choosing between technologies, or recording a design decision as an ADR. |
 | tech-debt | Conditional | Refactoring priorities, code health reviews, and maintenance backlogs. |
@@ -96,12 +95,12 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
 - Shader packs: iris-shaderpack-dev. Android apps: android-app-dev. Three.js or award-style sites: threejs-awwwards-site. Copying a site layout: website-layout-replicator. Search ranking work: google-seo-skill.
 - Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
-- Always on, even when not named: documentation, debug, code-review, and skill-recall. Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug together with debug-and-fix.
+- Always on, even when not named: documentation, code-review, and skill-recall. Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug-and-fix together with error-docs-lookup.
 - Long sessions, resumed or compacted work, or many agents: skill-recall.
 - Writing READMEs, API docs, runbooks, or guides: documentation with human-writing. Designing a new system, API, or data model: system-design, then architecture to record the decision as an ADR.
 - Writing or changing tests, or fixing a defect: testing-strategy for the plan and the regression test, with debug-and-fix for the fix.
 - Refactoring priorities, code health, or a maintenance backlog: tech-debt, with ponytail-debt for recorded shortcuts and ponytail-audit for a repository audit.
-- Production outage, urgent alert, or postmortem: incident-response, with debug and debug-and-fix for the root cause. Stand-up or progress summary: standup.
+- Production outage, urgent alert, or postmortem: incident-response, with debug-and-fix for the root cause. Stand-up or progress summary: standup.
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
