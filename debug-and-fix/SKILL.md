@@ -1,6 +1,12 @@
 ---
 name: debug-and-fix
-description: Finds the cause of a bug or error and fixes it. Use whenever the user asks to fix, debug, troubleshoot or investigate something broken, including build and CI errors. Always pair build failures with error-docs-lookup.
+description: >
+  Finds the cause of a bug or error and fixes it. Use for an error message or
+  stack trace, "works in staging but not prod", "broke after the deploy", or
+  behavior that diverges from expected when the cause is unclear. Also use when
+  the user asks to fix, debug, troubleshoot or investigate something broken,
+  including build and CI errors. Always pair build failures with
+  error-docs-lookup.
 ---
 
 # Debug and Fix
@@ -33,6 +39,35 @@ For every failed build, compile, type-check, lint, install, test, or CI command,
 7. Run the original failing command and focused tests. If a new error appears, start a new documentation lookup cycle.
 8. Use `systematic-issue-sweep` to check for recurrences.
 9. Review the diff and report the source URLs actually read and the commands actually run.
+
+## Do not fix by deleting
+
+A fix is not valid if it makes the error disappear by removing the feature. Do not delete the failing file, remove a class from a registry or mixin configuration, disable a module, remove a route, drop a dependency, skip a test, or swallow an exception unless the user asked for the removal or evidence proves the code is obsolete and every static, dynamic, and configuration reference has been checked. A broken component is evidence of a bug in that component, not of a component that should not exist.
+
+After the fix, run `systematic-issue-sweep` to look for the same pattern elsewhere.
+
+## Output template
+
+When reporting a debug-and-fix session, use this structure:
+
+```markdown
+## Debug Report: [Issue Summary]
+
+### Reproduction
+- Expected: [What should happen]
+- Actual: [What happens instead]
+- Steps: [How to reproduce]
+
+### Root Cause
+[Explanation of why the bug occurs, with the evidence and sources read]
+
+### Fix
+[Code changes or configuration fixes, and confirmation the feature still works]
+
+### Prevention
+- [Test to add]
+- [Guard to put in place]
+```
 
 ## Rules
 
