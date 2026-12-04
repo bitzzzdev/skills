@@ -10,6 +10,12 @@
 - Added cli-cicd-test, a skill that guides an agent to test a CLI or software
   project on CI/CD: ensure the software launches, run every exported or public
   function, and exercise function combinations.
+- Merged debug into debug-and-fix: debug's reproduce-isolate-diagnose-fix steps,
+  do-not-fix-by-deleting rule, and Debug Report output template were absorbed
+  into debug-and-fix; debug was removed.
+- Merged ponytail-review into code-review: ponytail-review's plain-English
+  findings, Lean section, and Verdict output format were absorbed into
+  code-review; ponytail-review was removed.
 - Added workspace-rules, a skill that guides an agent to create, read, and
   commit a workspace-specific rules file named RULES.md at the repository root.
   It covers reading the rules before work, saving conventions and decisions to
