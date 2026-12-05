@@ -89,7 +89,7 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
 
 - Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, progress files, and UI copy. No assistant voice, no coaching, no checklist prose.
-- Code quality and production: code-review, testing-strategy, systematic-issue-sweep, ponytail-review, deploy-checklist, error-docs-lookup, issue-research, debug-and-fix. Apply these before any push to make sure the change is correct, tested, and safe.
+- Code quality and production: code-review, testing-strategy, systematic-issue-sweep, ponytail-audit, deploy-checklist, error-docs-lookup, issue-research, debug-and-fix. Apply these before any push to make sure the change is correct, tested, and safe.
 - Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
 - Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
@@ -111,6 +111,25 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Testing a CLI or software project on CI/CD: ensure launch, run every
   function, and exercise combinations: cli-cicd-test.
 - Release readiness or a release audit, only when the user asks: production-ready.
+
+## Skill dependencies
+
+Some skills depend on other skills and route to them first. When a skill is tagged USE, also load its dependencies unless the context makes them irrelevant:
+
+- **issue-research → debug-and-fix**: Debug any error or unexpected behavior first researches the issue in upstream trackers before fixing. Tagging `debug` or `fix` routes to `issue-research`, then `debug-and-fix`.
+- **debug-and-fix → error-docs-lookup**: Every build, compile, lint, install, test, or CI failure reads current official docs before editing.
+- **debug-and-fix → systematic-issue-sweep**: After fixing a defect, sweep the workspace for the same pattern so it cannot recur.
+- **ci-watch → ci-cicd-test**: When CI/CD fails, test the CLI or software functions on CI/CD to confirm launch and behavior.
+- **ci-cicd-test → testing-strategy**: Testing functions and combinations uses the project's test strategy and coverage plan.
+- **ci-cicd-test → debug-and-fix**: If CI/CD tests fail, diagnose and fix the root cause.
+- **code-review → testing-strategy**: Reviewing tests checks coverage and regression guards.
+- **code-review → credential-safety**: Reviewing commits and pushes checks for secrets before remote writes.
+- **deploy-checklist → ci-watch**: Before promoting to production, CI must pass for the exact commit.
+- **deploy-checklist → credential-safety**: Pre-deployment checks include credential safety before pushes.
+- **production-ready → deploy-checklist**: Release readiness walks the deployment checklist before any production branch promotion.
+- **production-ready → context-rich-commits**: Release commits carry full context, verification, and CI monitoring.
+- **systematic-issue-sweep → debug-and-fix**: Sweeping finds defect patterns; fixing them uses debug-and-fix root-cause repair.
+- **testing-strategy → debug-and-fix**: Every defect fix needs a regression test that fails before the fix and passes after it.
 
 ## Load and combine
 
