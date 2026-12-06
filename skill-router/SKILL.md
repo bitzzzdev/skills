@@ -16,7 +16,7 @@ Before applying this skill, check whether the skill folder has updates:
    ```bash
    git -C <skill-folder> fetch --dry-run
    ```
-4. If updates are available, pull them before proceeding. If the folder is not inside a Git repository, use the installed files and report that no upstream check was available.
+4. If updates are available, pull them before proceeding. If the folder is not inside a Git repository, use the current installed files and report that no upstream check was available.
 
 # Skill Router
 
@@ -40,8 +40,6 @@ Fast path: for a trivial request such as a one-line factual question or a small 
 
 New top-level skills become candidates automatically. Do not rely on a fixed allowlist.
 
-## Always-on baseline
-
 | Skill | Default | When it applies |
 |---|---|---|
 | agent-self-awareness | USE | Every substantive task. Identify the active model and harness. |
@@ -51,20 +49,42 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | code-review | USE | Every task that changes code or configuration. Review your own diff with it before reporting completion, and review any diff or pull request you are given. |
 | skill-recall | USE | Every substantive task. Save this routing decision to the state file and re-read it at checkpoints so skills stay in force mid session. |
 | context-rich-commits | USE | Start of work in an existing Git repository, and whenever committing, pushing, checkpointing, or handing off. |
+| workspace-rules | USE | Every substantive task. Read and apply workspace-specific rules from RULES.md before making changes. |
+| andrej-karpathy-guidelines | USE | Applies Andrej Karpathy's coding principles with behavior-preservation and root-cause fix rules. Use on every coding task. |
+| debug-and-fix | USE | Debug any error or unexpected behavior, diagnose root cause, and fix it. Use for error messages, stack traces, "broke after the deploy", or when the cause is unclear. Always pair build failures with error-docs-lookup. |
+| systematic-issue-sweep | USE | Sweep the entire workspace to find, fix, and prevent recurrences of any reported issue, bug, typo, style flaw, or logic error. |
+| tech-debt | USE | Identifies, categorizes, and prioritizes technical debt. Use for code health reviews, refactoring priorities, and maintenance backlogs. |
+| testing-strategy | USE | Writing or changing tests, planning coverage, and every defect fix that needs a regression test. |
+| ponytail | USE | Keeps implementation simple without dropping required behavior, root-cause fixes, integration points, or verification. |
+| ponytail-audit | USE | Audits the whole repository for bugs, security, scaling, tests, performance, and verified dead code. |
+| ponytail-debt | USE | Tracks deliberate shortcuts (shortcut: comments) as a debt ledger. |
+| ponytail-gain | USE | Displays published Ponytail benchmark results without inventing project savings. |
+| ponytail-help | USE | Quick reference for Ponytail levels and companion skills. |
 | context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
 | credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
 | issue-research | Conditional | Bugs, regressions, errors, unexpected behavior, or suspected upstream defects. |
 | error-docs-lookup | Conditional | Any failed build, compile, type-check, lint, install, test, or CI command. Read it before changing code. |
-| systematic-issue-sweep | Conditional | After a defect fix, when the same design or error pattern may occur elsewhere. |
-| debug-and-fix | Conditional | Debug any error or unexpected behavior, diagnose root cause, and fix it. Use for error messages, stack traces, "broke after the deploy", or when the cause is unclear. Always pair build failures with error-docs-lookup. |
-| testing-strategy | Conditional | Writing or changing tests, planning coverage, and every defect fix that needs a regression test. |
 | architecture | Conditional | Choosing between technologies, or recording a design decision as an ADR. |
-| tech-debt | Conditional | Refactoring priorities, code health reviews, and maintenance backlogs. |
 | deploy-checklist | Conditional | Before any deploy, release, or promotion from dev to a production branch. |
-| incident-response | Conditional | Production outages, urgent alerts, status updates during an incident, and postmortems. |
+| incident-response | Conditional | Production outage, urgent alerts, status updates during an incident, and postmortems. |
 | standup | Conditional | Daily standup or progress summaries built from recent activity. |
 | skill-creator | Conditional | Creating, editing, testing, or packaging a skill, and improving a skill description. |
 | production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
+| android-app-dev | Conditional | Native Android development with Kotlin/Java, Compose, Gradle, and CI guidance. |
+| base-package-tracker | Conditional | Tracks upstream package releases and downstream integration impact. |
+| bento-terminal-orchestration | Conditional | Coordinates interactive agents in SSH terminals using tmux, Zellij, or Screen. |
+| ci-watch | Conditional | Monitor CI/CD after every push and fix failures immediately. Use provider CLIs for GitHub Actions, GitLab CI, Vercel, Netlify, Heroku, Cloudflare Pages. |
+| cli-cicd-test | Conditional | Test a CLI or software project on CI/CD: ensure launch, run every function, exercise combinations. |
+| deep-research | Conditional | Reconstructs feature behavior and integration context from a user-provided repository before porting or adapting. |
+| google-seo-skill | Conditional | Applies Google's official SEO guidance to public websites intended to rank in search. |
+| iris-shaderpack-dev | Conditional | Develop and debug Iris and OptiFine-compatible Minecraft shaderpacks. |
+| minecraft-fabric-mod | Conditional | Develop Minecraft Java mods using Fabric and Loom. |
+| modrinth-rules | Conditional | Check a Minecraft mod project against Modrinth's Content Rules and Terms of Use before publishing. |
+| parallel-agent-orchestration | Conditional | Coordinates multiple interactive coding agents in one SSH terminal using tmux, Zellij, or Screen. |
+| persistent-goal-execution | Conditional | Keeps an agent focused on the complete user objective across long coding tasks, retries, waits, and context changes. |
+| system-design | Conditional | Designs systems, services, and APIs. Use before building a new component, not for fixing bugs. |
+| threejs-awwwards-site | Conditional | Builds Three.js and WebGL award-style sites with scroll choreography and performance fallbacks. |
+| website-layout-replicator | Conditional | Recreates a reference website layout using the project's own content and assets. |
 
 Do not disable model reasoning or alter agent settings as a token-saving measure. Change model, thinking, reasoning, or provider settings only when the user explicitly requests that separate task.
 
@@ -88,7 +108,7 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 
 Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
 
-- Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, progress files, and UI copy. No assistant voice, no coaching, no checklist prose.
+- Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, and UI copy. No assistant voice, no coaching, no checklist prose.
 - Code quality and production: code-review, testing-strategy, systematic-issue-sweep, ponytail-audit, deploy-checklist, error-docs-lookup, issue-research, debug-and-fix. Apply these before any push to make sure the change is correct, tested, and safe.
 - Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
 - Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
@@ -105,7 +125,6 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
 - Monitor CI/CD after every push and fix failures immediately: ci-watch. Use whatever CLI tool gets the job done for the platform (gh CLI for GitHub Actions, glab CLI for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA.
-- Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
 - Testing a CLI or software project on CI/CD: ensure launch, run every
