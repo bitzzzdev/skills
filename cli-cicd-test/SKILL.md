@@ -103,6 +103,10 @@ Ensure every function and combination runs on every push:
   subset and note what remains for CI.
 - Record the CI command, e.g. `pytest`, `npm test`, `cargo test`, `go test
   ./...`, or `make test`, and its result.
+- Monitor the CI run using provider CLI tools:
+  - **GitHub Actions:** `gh run view <run-id>` to inspect jobs, `gh run view <run-id> --log` for live logs, `gh run watch <run-id>` to poll until terminal.
+  - **GitLab CI:** `glab pipeline view <pipeline-id>` to inspect jobs and logs.
+  - **GitLab (alternate):** `glab ci list --commit <sha>` to list pipelines for a commit.
 
 ## Output template
 
@@ -116,7 +120,9 @@ When asked to test a CLI/software project on CI/CD, report:
 6. Results of combination tests: chained commands, flag combinations, repeated
    calls.
 7. The CI command added or confirmed, and its pass/fail result.
-8. Any function or combination that could not be tested, with the reason.
+8. CI provider and run/pipeline URL or ID being watched.
+9. CI job status (queued/running/failed/success).
+10. Any function or combination that could not be tested, with the reason.
 
 ## Examples
 
@@ -131,6 +137,13 @@ Test after a change:
 
 - "I added a `--config` flag to the CLI. Test it alone, with other flags, and
   confirm the software still launches on CI/CD."
+
+Monitor CI/CD with CLI tools:
+
+- "Watch the GitHub Actions run with `gh run watch <run-id>` until the test job
+  passes."
+- "Check the GitLab pipeline status with `glab pipeline view <pipeline-id>`."
+- "Poll the GitLab CI pipeline with `glab ci list --commit <sha>`."
 
 ## Safety
 
