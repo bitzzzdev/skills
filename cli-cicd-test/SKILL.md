@@ -107,6 +107,15 @@ Ensure every function and combination runs on every push:
   - **GitHub Actions:** `gh run view <run-id>` to inspect jobs, `gh run view <run-id> --log` for live logs, `gh run watch <run-id>` to poll until terminal.
   - **GitLab CI:** `glab pipeline view <pipeline-id>` to inspect jobs and logs.
   - **GitLab (alternate):** `glab ci list --commit <sha>` to list pipelines for a commit.
+  - **Vercel:** `vercel ls` to list deployments, `vercel inspect <deployment-url>` for build logs.
+  - **Netlify:** `ntl status` or `ntl open:deploy` to view deploy status and logs.
+  - **Heroku:** `heroku builds --app <app>` to list builds,
+    `heroku builds:info <build-id>` for build details.
+  - **Cloudflare Pages:** `wrangler pages deployment list` to list deployments,
+    `wrangler pages deployment view <id>` for details.
+
+Use whichever CLI tool matches the CI platform and is installed. If more than one
+is available, use the one that gives the clearest evidence for the exact commit SHA.
 
 ## Output template
 
@@ -144,6 +153,9 @@ Monitor CI/CD with CLI tools:
   passes."
 - "Check the GitLab pipeline status with `glab pipeline view <pipeline-id>`."
 - "Poll the GitLab CI pipeline with `glab ci list --commit <sha>`."
+- "Check the Vercel deployment with `vercel inspect <deployment-url>`."
+- "View Netlify deploy status with `ntl status` or `ntl open:deploy`."
+- "Check Heroku build status with `heroku builds --app <app>`."
 
 ## Safety
 
