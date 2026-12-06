@@ -65,6 +65,7 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | standup | Conditional | Daily standup or progress summaries built from recent activity. |
 | skill-creator | Conditional | Creating, editing, testing, or packaging a skill, and improving a skill description. |
 | production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
+| workspace-rules | USE | Every substantive task. Read and apply workspace-specific rules from RULES.md before making changes. |
 
 Do not disable model reasoning or alter agent settings as a token-saving measure. Change model, thinking, reasoning, or provider settings only when the user explicitly requests that separate task.
 
@@ -105,7 +106,6 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
 - Monitor CI/CD after every push and fix failures immediately: ci-watch. Use whatever CLI tool gets the job done for the platform (gh CLI for GitHub Actions, glab CLI for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA.
-- Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
 - Testing a CLI or software project on CI/CD: ensure launch, run every
