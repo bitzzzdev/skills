@@ -53,6 +53,14 @@ Find the pipeline or workflow run associated with that exact commit SHA.
 Do not watch only a moving "latest pipeline" pointer, because newer commits
 may arrive and change what "latest" means.
 
+Use provider CLIs to find runs:
+
+- **GitHub Actions:** `gh run list --branch <branch> --commit <sha>` then
+  `gh run view <run-id>` to inspect jobs and logs.
+- **GitLab CI:** `glab pipeline list --commit <sha>` then
+  `glab pipeline view <pipeline-id>` to inspect jobs and logs.
+- **GitLab (alternate):** `glab ci list --commit <sha>`.
+
 If no run appears immediately, poll for creation at a reasonable interval.
 Check whether the push is excluded by trigger rules, workflows are disabled,
 permissions are missing, or the provider has not scheduled the run yet.
@@ -60,8 +68,13 @@ permissions are missing, or the provider has not scheduled the run yet.
 ## 3. Watch until terminal state
 
 While the run is queued, pending, running, or waiting for a runner, keep
-monitoring it. Use provider APIs, CLI watch commands, or the connected CI
+monitoring it. Use provider CLI watch commands or the connected CI
 integration. Avoid tight polling loops.
+
+- **GitHub Actions:** `gh run watch <run-id>` (polls until terminal) or
+  `gh run view <run-id> --log` for live logs.
+- **GitLab CI:** `glab pipeline view <pipeline-id>` to check status and
+  poll periodically.
 
 Inspect all jobs and stages. A green top-level status is not enough if
 required checks were skipped, omitted, or never created.

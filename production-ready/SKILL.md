@@ -52,7 +52,9 @@ This skill coordinates a release. It does not replace the specialized instructio
 - issue-research, debug-and-fix, and error-docs-lookup: investigate defects and failed checks at their root cause.
 - systematic-issue-sweep: search for related occurrences after identifying a repeatable defect pattern.
 - human-writing: review all project-facing text and run the scanner on changed files.
-- context-rich-commits: record decisions, changes, verification, and handoffs, then monitor CI for the exact pushed SHA.
+- context-rich-commits: record decisions, changes, verification, and handoffs, then monitor CI for the exact pushed SHA using provider CLI tools:
+  - **GitHub Actions:** `gh run view <run-id>` to inspect jobs, `gh run view <run-id> --log` for live logs, `gh run watch <run-id>` to poll until terminal.
+  - **GitLab CI:** `glab pipeline view <pipeline-id>` to inspect jobs and logs.
 - ponytail and ponytail-review: keep implementation simple without reducing behavior, then review the final diff.
 - Domain skills: use only when the project and changed files match their domain.
 - google-seo-skill: use only for public web pages that should rank in search. For private or internal sites, verify noindex and access controls.
