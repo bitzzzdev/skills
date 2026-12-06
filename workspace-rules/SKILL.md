@@ -154,5 +154,4 @@ messages are permanent and public in most repositories. Apply
 
 ## Registration
 
-This skill is conditional. Add it to skill-router when creating or changing
-workspace rules. It is not part of the always-on baseline.
+This skill is always on. Read and apply workspace-specific rules from RULES.md before making any change in any workspace.
