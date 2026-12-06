@@ -169,7 +169,17 @@ Read `references/skill-selection.md` and confirm the project type from the audit
 9. **Implementation review**: use ponytail for behavior-preserving simplicity and ponytail-review after the final code change. Use ponytail-audit only for a repository-wide code-quality audit.
 10. **Search visibility**: use google-seo-skill for public sites intended to rank. For personal or internal sites, verify noindex directives and authenticated access.
 11. **Release audit**: rerun scripts/audit.py. Resolve required and stale items or document genuine blockers.
-12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA. Repair failures and repeat. Walk deploy-checklist before promoting. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
+12. **Commit, push, and CI**: follow context-rich-commits and references/ci-watch-loop.md. Push to dev when authorized. Watch every required job for the exact pushed SHA using provider CLI tools:
+  - **GitHub Actions:** `gh run view <run-id>` to inspect jobs, `gh run view <run-id> --log` for live logs, `gh run watch <run-id>` to poll until terminal.
+  - **GitLab CI:** `glab pipeline view <pipeline-id>` to inspect jobs and logs.
+  - **Vercel:** `vercel ls` to list deployments, `vercel inspect <deployment-url>` for build logs.
+  - **Netlify:** `ntl status` or `ntl open:deploy` to view deploy status and logs.
+  - **Heroku:** `heroku builds --app <app>` to list builds,
+    `heroku builds:info <build-id>` for build details.
+  - **Cloudflare Pages:** `wrangler pages deployment list` to list deployments,
+    `wrangler pages deployment view <id>` for details.
+
+Repair failures and repeat. Walk deploy-checklist before promoting. Promote only after the exact candidate SHA has passing required CI and the user has explicitly authorized the production target. An explicit conditional instruction to promote only after CI passes counts as authorization for that condition. Never bypass branch protection or force-push.
 13. **Checkpoint**: record the final repository state, verified commands, CI run, production promotion state, and remaining work in a checkpoint and progress handoff.
 
 ### 7. Report

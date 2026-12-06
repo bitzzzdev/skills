@@ -64,7 +64,15 @@ Before every deploy, release, or promotion from a development branch to a produc
 - CI evidence means a finished run for the exact commit SHA that will ship. Use `ci-watch` or provider CLI tools to read it:
   - **GitHub Actions:** `gh run view <run-id>` to inspect jobs, `gh run view <run-id> --log` for live logs.
   - **GitLab CI:** `glab pipeline view <pipeline-id>` to inspect jobs and logs.
-  A run that is still queued, or that belongs to a different commit, is not a pass.
+  - **Vercel:** `vercel ls` to list deployments, `vercel inspect <deployment-url>` for build logs.
+  - **Netlify:** `ntl status` or `ntl open:deploy` to view deploy status and logs.
+  - **Heroku:** `heroku builds --app <app>` to list builds,
+    `heroku builds:info <build-id>` for build details.
+  - **Cloudflare Pages:** `wrangler pages deployment list` to list deployments,
+    `wrangler pages deployment view <id>` for details.
+
+Use whichever CLI tool gets the job done for the platform. A run that is still
+queued, or that belongs to a different commit, is not a pass.
 - If CI is red, stop. Fix the root cause with `debug-and-fix`. Do not skip a job, weaken a check, or delete a failing test to get a green run.
 - Promote only the commit that passed. Do not add changes between the passing run and the promotion.
 - Decide the rollback triggers before deploying, not during.

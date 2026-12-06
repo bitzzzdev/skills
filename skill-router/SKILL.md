@@ -104,7 +104,7 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
 - Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch.
-- Monitor CI/CD after every push and fix failures immediately: ci-watch. Use provider CLIs (gh run watch/view for GitHub Actions, glab pipeline view/ci list for GitLab CI) to monitor runs for the exact commit SHA.
+- Monitor CI/CD after every push and fix failures immediately: ci-watch. Use whatever CLI tool gets the job done for the platform (gh CLI for GitHub Actions, glab CLI for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA.
 - Saving, reading, or pushing a workspace rules file: workspace-rules.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
@@ -119,7 +119,7 @@ Some skills depend on other skills and route to them first. When a skill is tagg
 - **issue-research → debug-and-fix**: Debug any error or unexpected behavior first researches the issue in upstream trackers before fixing. Tagging `debug` or `fix` routes to `issue-research`, then `debug-and-fix`.
 - **debug-and-fix → error-docs-lookup**: Every build, compile, lint, install, test, or CI failure reads current official docs before editing.
 - **debug-and-fix → systematic-issue-sweep**: After fixing a defect, sweep the workspace for the same pattern so it cannot recur.
-- **ci-watch → ci-cicd-test**: When CI/CD fails, test the CLI or software functions on CI/CD to confirm launch and behavior. Use provider CLIs (gh run watch/view for GitHub Actions, glab pipeline view/ci list for GitLab CI) to monitor runs for the exact commit SHA.
+- **ci-watch → ci-cicd-test**: When CI/CD fails, test the CLI or software functions on CI/CD to confirm launch and behavior. Use provider CLIs (gh run watch/view for GitHub Actions, glab pipeline view/ci list for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA.
 - **ci-cicd-test → testing-strategy**: Testing functions and combinations uses the project's test strategy and coverage plan.
 - **ci-cicd-test → debug-and-fix**: If CI/CD tests fail, diagnose and fix the root cause.
 - **code-review → testing-strategy**: Reviewing tests checks coverage and regression guards.

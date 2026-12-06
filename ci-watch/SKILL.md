@@ -53,13 +53,23 @@ Find the pipeline or workflow run associated with that exact commit SHA.
 Do not watch only a moving "latest pipeline" pointer, because newer commits
 may arrive and change what "latest" means.
 
-Use provider CLIs to find runs:
+Use whatever CLI tool gets the job done for the platform:
 
 - **GitHub Actions:** `gh run list --branch <branch> --commit <sha>` then
   `gh run view <run-id>` to inspect jobs and logs.
 - **GitLab CI:** `glab pipeline list --commit <sha>` then
   `glab pipeline view <pipeline-id>` to inspect jobs and logs.
 - **GitLab (alternate):** `glab ci list --commit <sha>`.
+- **Vercel:** `vercel ls` to list deployments, `vercel inspect <deployment-url>` to
+  view build details and logs.
+- **Netlify:** `ntl status` or `ntl open:deploy` to view deploy status and logs.
+- **Heroku:** `heroku builds --app <app>` to list builds,
+  `heroku builds:info <build-id>` for build details.
+- **Cloudflare Pages:** `wrangler pages deployment list` to list deployments,
+  `wrangler pages deployment view <id>` for details.
+
+Use whichever CLI tool is installed and matches the CI platform. If more than one
+is available, use the one that gives the clearest evidence for the exact commit SHA.
 
 If no run appears immediately, poll for creation at a reasonable interval.
 Check whether the push is excluded by trigger rules, workflows are disabled,
@@ -75,6 +85,10 @@ integration. Avoid tight polling loops.
   `gh run view <run-id> --log` for live logs.
 - **GitLab CI:** `glab pipeline view <pipeline-id>` to check status and
   poll periodically.
+- **Vercel:** `vercel inspect <deployment-url>` for live build logs.
+- **Netlify:** `ntl open:deploy` to open the deploy dashboard and view logs.
+- **Heroku:** `heroku builds:watch --app <app>` to watch build progress.
+- **Cloudflare Pages:** `wrangler pages deployment view <id>` for build status.
 
 Inspect all jobs and stages. A green top-level status is not enough if
 required checks were skipped, omitted, or never created.
