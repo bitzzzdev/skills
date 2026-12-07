@@ -157,7 +157,7 @@ If the clone is shallow, run `git fetch --unshallow` first, or the history will 
 Read `references/ci-watch-loop.md` before pushing or monitoring CI/CD. Record
 the branch and full pushed SHA, locate runs for that exact SHA, and continue
 watching queued and running jobs. If required checks fail, inspect their logs,
-repair the root cause, run relevant local checks, push a repair commit, and
+repair the root cause, add or update regression coverage, push a repair commit, and
 repeat the watch loop for the new SHA. Stop only when all required checks pass
 or a genuine external blocker prevents further progress. A successful push is
 not evidence of passing CI.
@@ -175,3 +175,16 @@ Hooks live in `.git` and are not cloned, so each clone installs its own.
 The linter rejects emoji, em and en dashes, likely secrets, vague subjects such as `update` or `fix stuff`, over-long subjects, and substantial changes with no body. It also checks that a checkpoint has all its required sections. It prints each problem and exits non-zero, so a bad message fails loudly instead of slipping through.
 
 More worked examples are in `references/examples.md`.
+
+
+## GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.

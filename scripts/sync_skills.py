@@ -207,10 +207,22 @@ def collect_refs(folder, branch):
     return refs
 
 
-def newest(refs):
+def newest(folder, refs):
     if not refs:
         return None
-    return max(refs.values(), key=lambda item: item["time"])
+    candidates = list(refs.values())
+    # Commit timestamps can tie or be skewed. Prefer the commit that is
+    # actually a descendant of every other candidate before comparing time.
+    for candidate in candidates:
+        if all(
+            other["sha"] == candidate["sha"]
+            or is_ancestor(folder, other["sha"], candidate["sha"])
+            for other in candidates
+        ):
+            return candidate
+    # Diverged histories have no ancestry winner. Use commit time only as a
+    # deterministic fallback, never as a substitute for graph relationships.
+    return max(candidates, key=lambda item: item["time"])
 
 
 def choose_target(folder, branch, assume_gitlab, dry_run, log):
@@ -237,7 +249,7 @@ def choose_target(folder, branch, assume_gitlab, dry_run, log):
         target = gitlab_dev
         reason = "GitHub CI unavailable and GitLab dev pipeline passed"
     elif github_state == "passed" and gitlab_state == "passed":
-        target = max([github_dev, gitlab_dev], key=lambda item: item["time"])
+        target = newest(folder, {"github": github_dev, "gitlab": gitlab_dev})
         reason = "both dev remotes passed CI; using the newer one"
     elif github_state == "passed" and github_dev:
         target = github_dev
@@ -250,7 +262,7 @@ def choose_target(folder, branch, assume_gitlab, dry_run, log):
         return target, reason
 
     current_refs = collect_refs(folder, branch)
-    fallback = newest(current_refs)
+    fallback = newest(folder, current_refs)
     if fallback:
         return fallback, "no passing dev CI evidence; using newest %s" % branch
     return None, "no usable branch on either remote"

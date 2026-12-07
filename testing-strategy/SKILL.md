@@ -52,7 +52,7 @@ Skip trivial getters and setters, framework code, and one-off scripts.
 ## Rules
 
 - Every defect fix gets a regression test that fails before the fix and passes after it. Use `debug-and-fix` for the fix.
-- Run the tests you write and the existing suite. Report the real command and result. Never claim a test passed without running it.
+- Add the tests you write to GitHub Actions on dev. Report the real workflow, SHA, command, and result. Never execute tests locally or claim a pass without a successful CI run.
 - Never delete, skip, or weaken a failing test to get a green build. A failing test means the code or the test has a defect: find which.
 - Keep tests deterministic. Control time, randomness, network, and ordering, and treat a flaky test as debt for `tech-debt`.
 - Use `code-review` to check that the change and its tests match the stated requirements.
@@ -64,3 +64,16 @@ A test plan with what to test, the test type for each area, coverage targets, ex
 ## Skill loop
 
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
+
+
+## GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.

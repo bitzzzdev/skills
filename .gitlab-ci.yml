@@ -1,21 +1,5 @@
-stages:
-  - validate
-
-validate-skills:
-  stage: validate
-  image: python:3.12-slim
-  before_script:
-    - apt-get update --quiet
-    - apt-get install --quiet --yes --no-install-recommends git
-  script:
-    - pip install --quiet pyyaml
-    - python scripts/validate_skills.py
-    - python -m py_compile scripts/sync_skills.py scripts/audit.py agent-self-awareness/scripts/detect_model.py context-search/scripts/find_agent_sessions.py human-writing/scripts/scan.py human-writing/scripts/test_scan.py
-    - python -m unittest discover -s human-writing/scripts -p 'test_*.py' -v
-    - bash -n install.sh shell/install.sh shell/shared/agent-skills.sh shell/bash/agent-skills.sh shell/test_sync.sh shell/test_install.sh
-    - bash shell/test_install.sh
-    - bash shell/test_sync.sh
-    - python scripts/check_changed_writing.py
+# GitLab is a synchronized repository mirror.
+# Build and test validation runs only in GitHub Actions on dev.
+workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && ($CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main")'
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never

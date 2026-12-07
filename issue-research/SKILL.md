@@ -1,6 +1,12 @@
 ---
 name: issue-research
-description: Researches bug reports and unexpected behavior against current upstream GitHub and GitLab issues, pull requests, discussions, release notes, and maintainer fixes before implementation. Use for regressions, broken integrations, runtime errors, dependency bugs, build failures, and suspected upstream defects.
+description: >
+  Researches project and upstream GitHub/GitLab issues, pull requests,
+  discussions, release notes, and maintainer fixes before any code change.
+  Use for regressions, broken integrations, runtime errors, dependency bugs,
+  build failures, and suspected upstream defects. Also use proactively before
+  writing new code or changing dependencies to check for known issues, version
+  conflicts, and maintainer-recommended approaches.
 ---
 
 ## Check for skill folder updates

@@ -14,9 +14,12 @@ CLONE="$TMP/clone"
 
 export SKILLS_GITLAB_URL="$GITLAB"
 export SKILLS_TRUST_FILE="$TMP/no-trust"
+# Deliberately equalize commit times to verify ancestry beats timestamp ties.
+export GIT_AUTHOR_DATE="2026-12-07T00:00:00+00:00"
+export GIT_COMMITTER_DATE="2026-12-07T00:00:00+00:00"
 
-git init -q --bare "$GITHUB"
-git init -q --bare "$GITLAB"
+git init -q --bare --initial-branch=main "$GITHUB"
+git init -q --bare --initial-branch=main "$GITLAB"
 git clone -q "$GITHUB" "$WORK"
 git -C "$WORK" config user.email test@example.com
 git -C "$WORK" config user.name Test

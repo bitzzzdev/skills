@@ -333,7 +333,7 @@ The build-failure gate applies to every model tier, including frontier models. W
 
 ## Code search for non-frontier models
 
-For capable, efficient, and unknown models, read `references/code-search.md` whenever you need an implementation example or an unfamiliar API pattern. Search the current repository and exact-version official docs first, then use GitHub, Sourcegraph, or GitLab code search to find candidate examples. Verify the source revision and dependency version, inspect the full file and tests, and reproduce the behavior locally. Search results do not override official docs or installed types.
+For capable, efficient, and unknown models, read `references/code-search.md` whenever you need an implementation example or an unfamiliar API pattern. Search the current repository and exact-version official docs first, then use GitHub, Sourcegraph, or GitLab code search to find candidate examples. Verify the source revision and dependency version, inspect the full file and tests, and reproduce behavior only through GitHub Actions on dev. Never run builds or tests locally. Search results do not override official docs or installed types.
 
 
 ## Change-impact completion gate
