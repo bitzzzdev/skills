@@ -29,6 +29,9 @@ commands run locally.
   runtime. GitHub-hosted runners provide the required runtime support.
 - checkout uses fetch-depth 0 because the changed-file writing check compares
   the pushed commit with its parent or pull request base.
+- Git 2.56.1 still defaults new repositories to the `master` initial branch.
+  Bare test remotes must explicitly use `git init --bare --initial-branch=main`
+  or their HEAD can point at a nonexistent branch after the worktree is renamed.
 - GitLab CI is disabled. GitLab remains a synchronized content mirror; GitHub
   Actions is the only build and test authority.
 
