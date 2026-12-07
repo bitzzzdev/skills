@@ -48,6 +48,8 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | documentation | USE | Every substantive task. Keep the README, docs, changelog, and handoff accurate for what changed, and write any new technical document with it. |
 | code-review | USE | Every task that changes code or configuration. Review your own diff with it before reporting completion, and review any diff or pull request you are given. |
 | skill-recall | USE | Every substantive task. Save this routing decision to the state file and re-read it at checkpoints so skills stay in force mid session. |
+| ci-watch | USE | Every development-branch push. Watch GitHub Actions for the exact SHA. |
+| cli-cicd-test | USE | Every software change requiring build, launch, test, type-check, lint, or runtime verification. |
 | context-rich-commits | USE | Start of work in an existing Git repository, and whenever committing, pushing, checkpointing, or handing off. |
 | workspace-rules | USE | Every substantive task. Read and apply workspace-specific rules from RULES.md before making changes. |
 | stack-rules | USE | Research and track workspace stack: current dependency versions, deprecated deps and replacements, new syntax/format, upstream changes. Run before writing or editing any code. |
@@ -196,3 +198,24 @@ After tagging skills, hand the decision to skill-recall: write the state file, n
 ## Report
 
 For substantive work, report the inventory source, the USE skills with one reason each, and the count of skipped skills. Keep it to a few lines.
+
+## Mandatory shared skill synchronization
+
+Before routing every substantive task, fetch the latest `dev` branch from
+`https://gitlab.com/bitzzdev/skills.git`. Inspect the current commit and
+inventory, then fast-forward a clean dev checkout. Never discard or overwrite
+uncommitted work. If the installed copy is dirty or on another branch, read
+the latest dev files through the GitLab connector or a separate clean
+checkout. Re-read all changed applicable skills and rerun the routing matrix.
+New and updated shared rules apply immediately after synchronization.
+
+
+## Mandatory project stack and CI policy
+
+Load `stack-rules` before every code or dependency change. Load
+`error-docs-lookup` whenever an error, syntax issue, build failure, or API
+problem occurs, and read the actual official online documentation. Load
+`ci-watch` after every dev push and `cli-cicd-test` for software changes.
+All builds, installs, tests, type checks, lint checks, and runtime checks run
+in GitHub Actions on dev, never locally. GitLab is a synchronized mirror,
+not validation evidence.

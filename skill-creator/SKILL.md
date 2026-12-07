@@ -134,3 +134,26 @@ Keep the original name and folder. Copy the skill to a writable location before 
 ## Report
 
 State the skill created or changed, the tests run and their results, the validator and CI status, and anything not verified.
+
+
+## Mandatory GitHub Actions only verification
+
+## Mandatory GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.
+
+
+## Mandatory remote validation
+
+All software validators, scanners, installer tests, builds, and test suites
+must run through GitHub Actions on dev, never locally. Skill behavior prompts
+may be evaluated in clean model contexts, but do not execute project test
+commands on the local machine. Watch the exact pushed SHA before promotion.

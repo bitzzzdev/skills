@@ -28,7 +28,7 @@ architecture, deploy-checklist, incident-response, standup, tech-debt, and testi
 
 ## Creating and changing skills
 
-skill-creator guides creating, testing, improving, and packaging a skill. It adds the repository rules: the update check, no dashes or emoji, the validator, the README catalog, the changelog, and updates to skill-router and skill-recall.
+skill-creator guides creating, testing, improving, and packaging skills. It adds this repository's rules: the update check, no dashes or emoji, the validator, the README catalog, and updates to skill-router and skill-recall.
 
 ## Workspace rules
 
@@ -36,16 +36,16 @@ workspace-rules guides an agent to create, read, and commit a workspace-specific
 
 ## Modrinth rules
 
-modrinth-rules guides an agent to check a Minecraft mod project against
-Modrinth's Content Rules and Terms of Use before publishing, with a focus on
-generative AI usage. It covers Section 6 AI disclosure and prohibited-content
-rules, content disclosures, and a go/no-go recommendation for public publishing.
+modrinth-rules guides an agent to check a Minecraft mod project against Modrinth's Content Rules and Terms of Use before publishing, with a focus on generative AI usage. It covers Section 6 AI disclosure and prohibited-content rules, content disclosures, and a go/no-go recommendation for public publishing.
 
 ## CLI/CI-CD test
 
-cli-cicd-test guides an agent to test a CLI or software project on CI/CD:
-ensure the software launches, run every exported or public function, and
-exercise function combinations. It covers project inspection, launch
-verification, per-function testing, combination testing, and adding tests to
-CI/CD.
+cli-cicd-test guides an agent to test a CLI or software project on CI/CD: ensure the software launches, run every exported or public function, and exercise function combinations. It covers project inspection, launch verification, per-function testing, combination testing, and adding tests to CI/CD.
 
+## Mandatory stack research and remote CI
+
+stack-rules is mandatory for every substantive project task. Before code edits, research current runtime and dependency versions, deprecations and replacements, syntax and format changes, upstream releases, and migration guidance. Record checked versions, decisions, and sources in STACK-RULES.md or the existing RULES.md.
+
+error-docs-lookup is mandatory whenever an error, syntax issue, build failure, or API problem occurs. Open and read official online documentation with the documentation reader, not only search snippets.
+
+ci-watch and cli-cicd-test are mandatory for software changes. Run all builds, installs, tests, type checks, lint checks, and runtime checks in GitHub Actions on dev, never locally. Watch the exact SHA and repair failures through new dev commits. GitLab mirrors do not replace GitHub Actions validation.
