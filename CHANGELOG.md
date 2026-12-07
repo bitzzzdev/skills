@@ -177,3 +177,22 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
 - Updated release promotion to require a passing CI/CD check on the exact
   `dev` commit before automatically pushing it to production.
 
+
+
+## Unreleased: mandatory stack research and CI
+
+- Made stack-rules, error-docs-lookup, ci-watch, and cli-cicd-test mandatory
+  for substantive software work. Agents research current stack versions,
+  deprecations, alternatives, syntax, formats, and upstream changes before
+  edits; read actual official online documentation for errors; and run all
+  builds and tests through GitHub Actions on dev, never locally.
+- Updated CI, debugging, testing, skill creation, Android, Fabric, and release
+  guidance to remove conflicting local build and test instructions.
+
+- Updated GitHub Actions to checkout v7.0.1 and setup-python v7.1.0, test Python 3.12 and 3.15, pin PyYAML 6.0.4, and run the full validator, scanner, Python, shell, installer, and sync checks. Disabled GitLab CI because GitLab is a content mirror only.
+
+- Fixed the Git sync regression fixture to initialize bare remotes with an explicit `main` HEAD, avoiding Git's current default `master` reference after renaming the worktree branch.
+
+- Fixed smart skill synchronization to prefer descendant commits over timestamp ordering when comparing GitHub and GitLab remote tips. The sync regression fixture now forces equal commit timestamps to guard against this case.
+
+- Updated the always-on stack-rules and agent-self-awareness skills to prohibit local build/test reproduction and require GitHub Actions on dev.

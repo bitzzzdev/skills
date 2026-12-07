@@ -36,7 +36,10 @@ Model reasoning and provider settings are not modified by the skills.
 | credential-safety | Prevents credentials from entering commits and remote repositories. |
 | debug-and-fix | Reproduces defects, finds root causes, fixes behavior, and verifies regression tests. |
 | deep-research | Reconstructs feature behavior and integration context when porting or adapting code. |
-| error-docs-lookup | Checks current official documentation and release information before fixing toolchain and API failures. |
+| error-docs-lookup | Reads current official online documentation before fixing toolchain, syntax, API, and build failures. |
+| stack-rules | Researches current dependency versions, deprecated packages, alternatives, syntax, formats, and upstream changes. |
+| ci-watch | Monitors GitHub Actions for the exact development commit after every push. |
+| cli-cicd-test | Tests launch behavior, public functions, commands, flags, and combinations in GitHub Actions. |
 | google-seo-skill | Applies Google's official SEO guidance to public websites intended to rank. |
 | human-writing | Keeps communication and project writing factual and natural. |
 | iris-shaderpack-dev | Develops and debugs Iris and OptiFine-compatible Minecraft shaderpacks. |
@@ -101,13 +104,26 @@ Useful options:
 - Use skill-router for USE/SKIP selection. Do not use production-ready as a universal router.
 - For defects, research issue trackers and maintainer fixes before implementing a behavior-preserving repair.
 - Keep the complete feature and its registration points. Never delete a failing component merely to make a build pass.
-- Run local checks when the toolchain is available and monitor GitHub Actions for the exact pushed SHA.
+- Push changes to dev and monitor GitHub Actions for the exact pushed SHA. Do not run project checks locally.
 - Walk deploy-checklist, then promote to the production branch only after required CI passes and the user has explicitly authorized that target.
 
 ## Validation
 
-The GitHub Actions workflow validates skill frontmatter and tests the shell installer. Run the repository validator and installer tests locally when a checkout is available.
+The GitHub Actions workflow runs skill validation, Python compilation, writing scanner tests, changed-file checks, shell syntax checks, installer tests, and sync tests on Python 3.12 and 3.15. It uses the current checkout and setup-python actions with a pinned PyYAML dependency.
 
 ## License
 
 See LICENSE.
+
+
+## Mandatory project workflow
+
+Before code changes, use `stack-rules` to research current stack versions,
+deprecated dependencies and replacements, new syntax and formats, and
+upstream changes. When an error occurs, use `error-docs-lookup` and read the
+actual official online documentation.
+
+All builds, installs, tests, type checks, lint checks, and runtime checks run
+in GitHub Actions on dev, never locally. Use `ci-watch` after every push and
+`cli-cicd-test` for software behavior tests. GitLab is a synchronized
+repository mirror, not CI validation evidence.

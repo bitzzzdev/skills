@@ -70,7 +70,7 @@ Fix every valid occurrence:
 - If a security check or tenant filter was bypassed, centralize the check in middleware or shared query builders.
 
 ### 5. Verify and guard against recurrence
-- Run the project build, type checker, and full test suite.
+- Add or update GitHub Actions jobs for the project build, type checker, and full test suite. Push to dev and inspect the exact run. Never execute these checks locally.
 - If the issue was a logic bug, write a regression test covering the edge case across all affected components.
 - Run `sweep.py` one final time to confirm zero remaining unwanted occurrences across the workspace.
 
@@ -104,7 +104,7 @@ Before (shallow fix):
 Renames `recieveData` to `receiveData` in `user_controller.py` only. The typo remains in `auth_controller.py`, `webhook_handler.py`, API documentation, and three test files.
 
 After (systematic sweep):
-Runs `python sweep.py "recieve" .`. Finds 9 occurrences across controllers, tests, and markdown docs. Renames all occurrences, updates documentation, runs the test suite, and confirms zero remaining instances.
+Runs the sweep in GitHub Actions. Finds 9 occurrences across controllers, tests, and markdown docs. Renames all occurrences, updates documentation, then confirms through the CI job that the tests pass and no unwanted matches remain.
 
 **User report: "Missing tenant isolation in `get_invoices` allows cross-tenant leaks"**
 
@@ -117,3 +117,16 @@ Identifies the core invariant: every database query in the billing service must 
 ## Skill loop
 
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
+
+
+## GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.
