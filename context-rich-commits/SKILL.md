@@ -175,3 +175,18 @@ Hooks live in `.git` and are not cloned, so each clone installs its own.
 The linter rejects emoji, em and en dashes, likely secrets, vague subjects such as `update` or `fix stuff`, over-long subjects, and substantial changes with no body. It also checks that a checkpoint has all its required sections. It prints each problem and exits non-zero, so a bad message fails loudly instead of slipping through.
 
 More worked examples are in `references/examples.md`.
+
+
+## Mandatory GitHub Actions only verification
+
+## Mandatory GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.

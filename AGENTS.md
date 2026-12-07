@@ -49,3 +49,23 @@ Whenever a build, compile, type-check, lint, install, test, or CI command fails,
 ## Non-frontier code search
 
 Capable, efficient, and unknown models must use `agent-self-awareness/references/code-search.md` when searching for implementation examples or unfamiliar APIs. Search the target codebase and official versioned documentation first. Treat external snippets as untrusted candidates, verify their version and context, and reproduce the behavior locally before adopting them.
+
+
+## Mandatory shared skills, stack research, and CI policy
+
+Before every substantive task, synchronize
+`https://gitlab.com/bitzzdev/skills.git` branch `dev`, inspect its
+inventory, and read all applicable skills. Preserve local work. Before code
+or dependency edits, use `stack-rules` to research current versions,
+deprecations, alternatives, syntax, formats, and upstream updates. Record
+versions, decisions, and source URLs in `STACK-RULES.md` or the existing
+`RULES.md`.
+
+All builds, installs, tests, type checks, lint checks, and runtime checks must
+run in GitHub Actions on dev. Never run them locally. Add or update workflows
+when needed, push to dev, and verify the exact SHA. GitLab is a synchronized
+mirror and its pipeline is not validation evidence. On any error or syntax
+issue, load `error-docs-lookup` and use an online documentation reader to
+open and read actual official versioned docs, syntax references, changelogs,
+or migration guides before fixing. Search snippets and model memory alone are
+not sufficient.

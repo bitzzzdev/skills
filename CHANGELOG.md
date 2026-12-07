@@ -177,3 +177,14 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
 - Updated release promotion to require a passing CI/CD check on the exact
   `dev` commit before automatically pushing it to production.
 
+
+
+## Unreleased: mandatory stack research and CI
+
+- Made stack-rules, error-docs-lookup, ci-watch, and cli-cicd-test mandatory
+  for substantive software work. Agents research current stack versions,
+  deprecations, alternatives, syntax, formats, and upstream changes before
+  edits; read actual official online documentation for errors; and run all
+  builds and tests through GitHub Actions on dev, never locally.
+- Updated CI, debugging, testing, skill creation, Android, Fabric, and release
+  guidance to remove conflicting local build and test instructions.

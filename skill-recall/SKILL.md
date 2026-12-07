@@ -88,3 +88,12 @@ Some hosts run a command on each user prompt or after each tool call and add its
 ## Report
 
 For long work, report where the state file lives, which mechanisms are running, and any reminder you noticed and acted on. At the end, report that the timer and watcher were stopped.
+
+
+## Mandatory shared rule refresh
+
+At the start of every substantive task, synchronize the shared skills
+repository's latest dev branch. At each phase checkpoint, check whether a
+newer dev commit exists. If it does, refresh the affected skills, rerun
+skill-router, and update the state file before continuing. Preserve local
+changes and report any synchronization blocker.

@@ -154,3 +154,18 @@ Don't run `./gradlew`, install a JDK, or otherwise attempt to build/compile the 
 ## Skill loop
 
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
+
+
+## Mandatory GitHub Actions only verification
+
+## Mandatory GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.

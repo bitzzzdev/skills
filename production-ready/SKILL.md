@@ -209,3 +209,18 @@ Provide a concise, factual summary:
 - Do not delete existing legal text. Extend or flag it.
 - Never put secrets, tokens, or personal emails found in the repository into public docs.
 - Match existing project voice, formatting, and file layout before applying templates.
+
+
+## Mandatory GitHub Actions only verification
+
+## Mandatory GitHub Actions only verification
+
+This policy overrides any earlier instruction in this skill that suggests
+running a build, install, test, type check, lint check, or runtime check
+locally. Never execute those checks on the local machine. Configure or update
+GitHub Actions on the development branch, push the change, and verify the
+exact commit SHA through the GitHub Actions run. Read CI logs and source files
+to diagnose failures. Use `error-docs-lookup` to open and read current
+official online documentation before fixing syntax, build, dependency, or API
+errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
+pipelines and local command output are not verification evidence.

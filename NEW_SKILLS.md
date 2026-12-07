@@ -49,3 +49,21 @@ exercise function combinations. It covers project inspection, launch
 verification, per-function testing, combination testing, and adding tests to
 CI/CD.
 
+
+
+## Mandatory stack research and remote CI
+
+stack-rules is mandatory for every substantive project task. Before code
+edits, research current runtime and dependency versions, deprecations and
+replacements, syntax and format changes, upstream releases, and migration
+guidance. Record the checked versions, decisions, and sources in
+`STACK-RULES.md` or the existing `RULES.md`.
+
+error-docs-lookup is mandatory whenever an error, syntax issue, build failure,
+or API problem occurs. Open and read official online documentation with the
+documentation reader, not only search snippets.
+
+ci-watch and cli-cicd-test are mandatory for software changes. Run all builds,
+installs, tests, type checks, lint checks, and runtime checks in GitHub Actions
+on dev, never locally. Watch the exact SHA and repair failures through new dev
+commits. GitLab mirrors do not replace GitHub Actions validation.

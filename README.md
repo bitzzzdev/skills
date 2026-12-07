@@ -36,7 +36,10 @@ Model reasoning and provider settings are not modified by the skills.
 | credential-safety | Prevents credentials from entering commits and remote repositories. |
 | debug-and-fix | Reproduces defects, finds root causes, fixes behavior, and verifies regression tests. |
 | deep-research | Reconstructs feature behavior and integration context when porting or adapting code. |
-| error-docs-lookup | Checks current official documentation and release information before fixing toolchain and API failures. |
+| error-docs-lookup | Reads current official online documentation before fixing toolchain, syntax, API, and build failures. |
+| stack-rules | Researches current dependency versions, deprecated packages, alternatives, syntax, formats, and upstream changes. |
+| ci-watch | Monitors GitHub Actions for the exact development commit after every push. |
+| cli-cicd-test | Tests launch behavior, public functions, commands, flags, and combinations in GitHub Actions. |
 | google-seo-skill | Applies Google's official SEO guidance to public websites intended to rank. |
 | human-writing | Keeps communication and project writing factual and natural. |
 | iris-shaderpack-dev | Develops and debugs Iris and OptiFine-compatible Minecraft shaderpacks. |
@@ -111,3 +114,16 @@ The GitHub Actions workflow validates skill frontmatter and tests the shell inst
 ## License
 
 See LICENSE.
+
+
+## Mandatory project workflow
+
+Before code changes, use `stack-rules` to research current stack versions,
+deprecated dependencies and replacements, new syntax and formats, and
+upstream changes. When an error occurs, use `error-docs-lookup` and read the
+actual official online documentation.
+
+All builds, installs, tests, type checks, lint checks, and runtime checks run
+in GitHub Actions on dev, never locally. Use `ci-watch` after every push and
+`cli-cicd-test` for software behavior tests. GitLab is a synchronized
+repository mirror, not CI validation evidence.
