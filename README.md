@@ -104,12 +104,12 @@ Useful options:
 - Use skill-router for USE/SKIP selection. Do not use production-ready as a universal router.
 - For defects, research issue trackers and maintainer fixes before implementing a behavior-preserving repair.
 - Keep the complete feature and its registration points. Never delete a failing component merely to make a build pass.
-- Run local checks when the toolchain is available and monitor GitHub Actions for the exact pushed SHA.
+- Push changes to dev and monitor GitHub Actions for the exact pushed SHA. Do not run project checks locally.
 - Walk deploy-checklist, then promote to the production branch only after required CI passes and the user has explicitly authorized that target.
 
 ## Validation
 
-The GitHub Actions workflow validates skill frontmatter and tests the shell installer. Run the repository validator and installer tests locally when a checkout is available.
+The GitHub Actions workflow validates skill frontmatter and tests the shell installer. All repository validators, scanners, builds, and tests run through GitHub Actions on dev. Do not run them locally.
 
 ## License
 

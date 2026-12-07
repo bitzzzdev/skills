@@ -154,9 +154,9 @@ pitfalls, Room migration mistakes, ProGuard/R8 issues, wrong Compose compiler co
 Read `references/github-actions-workflow.md` now as well (not just at Step 4) so the CI workflow
 file is scaffolded alongside the rest of the project in one pass, rather than as an afterthought.
 
-## Step 4: Verify locally when available and through GitHub Actions
+## Step 4: Verify through GitHub Actions on dev
 
-Run focused local Gradle checks when the JDK, Android SDK, and Gradle wrapper are already available. Local checks provide fast feedback, not proof that the remote workflow passed. Do not install a large toolchain solely for one check without user approval. GitHub Actions remains the required remote integration check when the project has a configured workflow.
+Do not run Gradle, Android builds, lint, or tests locally. Configure GitHub Actions to run the debug build, lint, unit tests, and required integration checks on pushes to dev. GitHub Actions is the only verification environment.
 
 Every scaffolded (or newly-versioned) app project must include a working CI workflow at
 `.github/workflows/build.yml`. Read `references/github-actions-workflow.md` for the annotated
@@ -170,7 +170,7 @@ secrets in their repo.
 After scaffolding/editing the project:
 1. Make sure `.github/workflows/build.yml` exists and is current (create it if missing, update it
    if the Kotlin/AGP/JDK version requirements changed in Step 1/2).
-2. Run local checks when the toolchain is available. Commit and push only when the user or repository policy authorizes the push. Do not push merely to trigger CI:
+2. Add or update the relevant GitHub Actions checks. Push to dev when authorized and monitor the exact workflow run:
 
 ```bash
 git add .
@@ -220,9 +220,7 @@ development if it seems relevant.
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check
