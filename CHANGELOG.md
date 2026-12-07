@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- Simplified `install.sh` to link every skill into the shared, Claude Code, and Kiro skill directories in one run. The installer no longer manages per-agent selection or repository synchronization. Pulling the repository updates the linked skills automatically.
+
+
 ### Added
 - Added modrinth-rules, a skill that guides an agent to check a Minecraft mod
   project against Modrinth's Content Rules and Terms of Use before publishing,

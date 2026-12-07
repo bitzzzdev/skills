@@ -1,6 +1,9 @@
 # Shared AI Agent Skills
 
-A collection of reusable skills, references, and scripts for coding agents. GitLab dev is the source of truth. GitHub bitzzzdev/skills mirrors the same content and runs the authoritative GitHub Actions checks.
+A collection of reusable skills, references, and scripts for coding agents.
+
+GitHub `bitzzzdev/skills`, branch `dev`, is the source of truth. GitLab
+`bitzzdev/skills` is a mirror.
 
 ## Default task behavior
 
@@ -76,12 +79,15 @@ The original upstream Karpathy and Ponytail source files are retained with their
 
 Clone the development branch and run the installer:
 
-    git clone --branch dev https://gitlab.com/bitzzdev/skills.git
+    git clone --branch dev https://github.com/bitzzzdev/skills.git
     cd skills
-    ./install.sh --dry-run
     ./install.sh
 
-The installer links each top-level skill directory into supported agent skill roots. It backs up conflicting paths instead of deleting user data.
+The installer links every top-level directory containing a `SKILL.md` into
+the supported agent skill directories. All links point directly to this
+checkout, so pulling the latest `dev` branch updates the installed skills
+without running the installer again. Existing paths are backed up before
+replacement. Use `./install.sh --dry-run` to preview the links.
 
 | Agents | User skill directory |
 |---|---|
@@ -89,13 +95,6 @@ The installer links each top-level skill directory into supported agent skill ro
 | Claude Code | ~/.claude/skills/ |
 | Kiro | ~/.kiro/skills/ |
 
-Useful options:
-
-    ./install.sh --dry-run
-    ./install.sh --list-agents
-    ./install.sh --agent shared
-    ./install.sh --agent claude
-    ./install.sh --agent kiro
 
 ## Repository workflow
 
