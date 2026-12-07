@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- Changed `install.sh` to replace and copy every repository skill into the shared, Claude Code, and Kiro skill directories on each run. Running it after `git pull` refreshes installed copies.
+
+
 ### Added
 - Added modrinth-rules, a skill that guides an agent to check a Minecraft mod
   project against Modrinth's Content Rules and Terms of Use before publishing,
