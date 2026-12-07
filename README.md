@@ -83,11 +83,12 @@ Clone the development branch and run the installer:
     cd skills
     ./install.sh
 
-The installer links every top-level directory containing a `SKILL.md` into
-the supported agent skill directories. All links point directly to this
-checkout, so pulling the latest `dev` branch updates the installed skills
-without running the installer again. Existing paths are backed up before
-replacement. Use `./install.sh --dry-run` to preview the links.
+The installer copies every top-level directory containing a `SKILL.md` into
+the supported agent skill directories. On each run, it removes the existing
+installed copy of each repository skill and copies the current version again.
+This refreshes installed skills after a `git pull`. Unrelated skills are left
+untouched. Local edits inside managed skill folders are overwritten. Use
+`./install.sh --dry-run` to preview the replacements and copies.
 
 | Agents | User skill directory |
 |---|---|
