@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- Simplified `install.sh` to link every skill into the shared, Claude Code, and Kiro skill directories in one run. The installer no longer manages per-agent selection or repository synchronization. Pulling the repository updates the linked skills automatically.
+- Changed `install.sh` to replace and copy every repository skill into the shared, Claude Code, and Kiro skill directories on each run. Running it after `git pull` refreshes installed copies.
 
 
 ### Added
