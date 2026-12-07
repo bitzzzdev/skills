@@ -75,8 +75,6 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | android-app-dev | Conditional | Native Android development with Kotlin/Java, Compose, Gradle, and CI guidance. |
 | base-package-tracker | Conditional | Tracks upstream package releases and downstream integration impact. |
 | bento-terminal-orchestration | Conditional | Coordinates interactive agents in SSH terminals using tmux, Zellij, or Screen. |
-| ci-watch | Conditional | Monitor CI/CD after every push and fix failures immediately. Use provider CLIs for GitHub Actions, GitLab CI, Vercel, Netlify, Heroku, Cloudflare Pages. |
-| cli-cicd-test | Conditional | Test a CLI or software project on CI/CD: ensure launch, run every function, exercise combinations. |
 | deep-research | Conditional | Reconstructs feature behavior and integration context from a user-provided repository before porting or adapting. |
 | google-seo-skill | Conditional | Applies Google's official SEO guidance to public websites intended to rank in search. |
 | iris-shaderpack-dev | Conditional | Develop and debug Iris and OptiFine-compatible Minecraft shaderpacks. |
@@ -96,8 +94,6 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | android-app-dev | Conditional | Native Android development with Kotlin/Java, Compose, Gradle, and CI guidance. |
 | base-package-tracker | Conditional | Tracks upstream package releases and downstream integration impact. |
 | bento-terminal-orchestration | Conditional | Coordinates interactive agents in SSH terminals using tmux, Zellij, or Screen. |
-| ci-watch | Conditional | Monitor CI/CD after every push and fix failures immediately. Use provider CLIs for GitHub Actions, GitLab CI, Vercel, Netlify, Heroku, Cloudflare Pages. |
-| cli-cicd-test | Conditional | Test a CLI or software project on CI/CD: ensure launch, run every function, exercise combinations. |
 | deep-research | Conditional | Reconstructs feature behavior and integration context from a user-provided repository before porting or adapting. |
 | google-seo-skill | Conditional | Applies Google's official SEO guidance to public websites intended to rank in search. |
 | iris-shaderpack-dev | Conditional | Develop and debug Iris and OptiFine-compatible Minecraft shaderpacks. |
@@ -138,7 +134,7 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
 - Shader packs: iris-shaderpack-dev. Android apps: android-app-dev. Three.js or award-style sites: threejs-awwwards-site. Copying a site layout: website-layout-replicator. Search ranking work: google-seo-skill.
 - Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
-- Always on, even when not named: documentation, code-review, skill-recall, workspace-rules, stack-rules, error-docs-lookup, issue-research, debug-and-fix, systematic-issue-sweep, tech-debt, testing-strategy, ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help. Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug-and-fix together with error-docs-lookup.
+- Always on, even when not named: documentation, code-review, skill-recall, workspace-rules, stack-rules, error-docs-lookup, issue-research, debug-and-fix, systematic-issue-sweep, tech-debt, testing-strategy, ci-watch, cli-cicd-test, ponytail, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help. Reviewing a diff or pull request: code-review, plus credential-safety before merging. Structured bug sessions: debug-and-fix together with error-docs-lookup.
 - Long sessions, resumed or compacted work, or many agents: skill-recall.
 - Writing READMEs, API docs, runbooks, or guides: documentation with human-writing. Designing a new system, API, or data model: system-design, then architecture to record the decision as an ADR.
 - Writing or changing tests, or fixing a defect: testing-strategy for the plan and the regression test, with debug-and-fix for the fix.
@@ -146,8 +142,8 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Production outage, urgent alert, or postmortem: incident-response, with debug-and-fix for the root cause. Stand-up or progress summary: standup.
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
-- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch. Push to `dev` first; run tests and builds on GitHub CI/CD for `dev`, never locally. Monitor CI/CD after every push with ci-watch.
-- Monitor CI/CD after every push and fix failures immediately: ci-watch. Use whatever CLI tool gets the job done for the platform (gh CLI for GitHub Actions, glab CLI for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA. Always monitor CI/CD on `dev` branch pushes before merging to production. Never run tests or builds locally as a substitute for CI.
+- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch. Push to `dev` first. Run all builds, installs, tests, type checks, lint checks, and runtime checks in GitHub Actions on dev, never locally. Monitor the exact SHA with ci-watch.
+- Monitor GitHub Actions after every dev push and fix failures immediately: ci-watch. Use the GitHub connector or `gh` CLI to monitor the exact commit SHA. GitLab is a synchronized mirror and does not replace GitHub Actions verification. Never run builds or tests locally.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
 - Testing a CLI or software project on CI/CD: ensure launch, run every
@@ -162,7 +158,7 @@ Some skills depend on other skills and route to them first. When a skill is tagg
 - **issue-research → debug-and-fix**: Debug any error or unexpected behavior first researches the issue in upstream trackers before fixing. Tagging `debug` or `fix` routes to `issue-research`, then `debug-and-fix`.
 - **debug-and-fix → error-docs-lookup**: Every build, compile, lint, install, test, or CI failure reads current official docs before editing.
 - **debug-and-fix → systematic-issue-sweep**: After fixing a defect, sweep the workspace for the same pattern so it cannot recur.
-- **ci-watch → ci-cicd-test**: When CI/CD fails, test the CLI or software functions on CI/CD to confirm launch and behavior. Use provider CLIs (gh run watch/view for GitHub Actions, glab pipeline view/ci list for GitLab CI, vercel CLI for Vercel, ntl CLI for Netlify, heroku CLI for Heroku, wrangler CLI for Cloudflare Pages) to monitor runs for the exact commit SHA.
+- **ci-watch → cli-cicd-test**: Every software change and CI failure uses GitHub Actions on dev for build and behavior verification. Monitor the exact SHA with GitHub Actions tools. Never run checks locally.
 - **ci-cicd-test → testing-strategy**: Testing functions and combinations uses the project's test strategy and coverage plan.
 - **ci-cicd-test → debug-and-fix**: If CI/CD tests fail, diagnose and fix the root cause.
 - **code-review → testing-strategy**: Reviewing tests checks coverage and regression guards.
