@@ -157,7 +157,7 @@ If the clone is shallow, run `git fetch --unshallow` first, or the history will 
 Read `references/ci-watch-loop.md` before pushing or monitoring CI/CD. Record
 the branch and full pushed SHA, locate runs for that exact SHA, and continue
 watching queued and running jobs. If required checks fail, inspect their logs,
-repair the root cause, run relevant local checks, push a repair commit, and
+repair the root cause, add or update regression coverage, push a repair commit, and
 repeat the watch loop for the new SHA. Stop only when all required checks pass
 or a genuine external blocker prevents further progress. A successful push is
 not evidence of passing CI.
@@ -177,9 +177,7 @@ The linter rejects emoji, em and en dashes, likely secrets, vague subjects such 
 More worked examples are in `references/examples.md`.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check

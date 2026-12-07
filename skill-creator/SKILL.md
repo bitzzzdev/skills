@@ -90,7 +90,7 @@ These are checked by `scripts/validate_skills.py` and the CI scripts, so a skill
 4. Add the skill to the inventory table in `README.md`, add an Unreleased entry to `CHANGELOG.md`, and mention it in `NEW_SKILLS.md` when it changes default behavior.
 5. Update `skill-router` routing hints and, when the skill is always on, the baseline table and `AGENTS.md`. Update `skill-recall` if its checkpoints change.
 6. Record where an adapted skill came from, keep the upstream license, and describe local changes separately from the upstream text.
-7. Run the validator, the writing scanner, and the installer tests. Watch the CI run for the exact pushed commit.
+7. Add or update GitHub Actions coverage for the validator, writing scanner, and installer tests. Push to dev and watch the run for the exact commit. Never run these checks locally.
 
 ## 4. Test prompts
 
@@ -136,9 +136,7 @@ Keep the original name and folder. Copy the skill to a writable location before 
 State the skill created or changed, the tests run and their results, the validator and CI status, and anything not verified.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check

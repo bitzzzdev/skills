@@ -5,7 +5,7 @@ description: Orchestrates release readiness when the user requests productioniza
 
 # Production Ready
 
-A project is not finished when the code works. It is finished when someone else can install it, understand it, trust it, and see what changed. This skill directs the agent to orchestrate all other relevant skills in its toolkit to bring the codebase to a production-level release: recover prior agent context, changelog, documentation, terms and rules, followed by a multi-skill refresh pass that reruns tests, looks up errors in official documentation, evaluates search indexing, verifies writing style, and commits with full context.
+A project is not finished when the code works. It is finished when someone else can install it, understand it, trust it, and see what changed. This skill directs the agent to orchestrate all other relevant skills in its toolkit to bring the codebase to a production-level release: recover prior agent context, changelog, documentation, terms and rules, followed by a multi-skill refresh pass that verifies tests through GitHub Actions on dev, looks up errors in official documentation, evaluates search indexing, verifies writing style, and commits with full context.
 
 Work on what the project actually has. Read the code and git history first, write second. Never invent features, versions, dates, company names, addresses, or legal facts. If a fact is unknown, leave a clearly marked placeholder like `[COMPANY NAME]` and list it in the final report.
 
@@ -211,9 +211,7 @@ Provide a concise, factual summary:
 - Match existing project voice, formatting, and file layout before applying templates.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check

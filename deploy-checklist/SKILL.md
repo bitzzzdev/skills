@@ -73,8 +73,10 @@ Before every deploy, release, or promotion from a development branch to a produc
 
 Use whichever CLI tool gets the job done for the platform. A run that is still
 queued, or that belongs to a different commit, is not a pass.
-- CI runs on `dev` branches via GitHub Actions/GitLab CI. Never run builds or
-  tests locally as a substitute for CI.
+- All builds, installs, tests, type checks, lint checks, and runtime checks
+  run in GitHub Actions on dev. Never run them locally.
+- GitLab is a synchronized mirror when configured. Its pipeline is not
+  validation evidence.
 - If CI is red, stop. Fix the root cause with `debug-and-fix`. Do not skip a job, weaken a check, or delete a failing test to get a green run.
 - Promote only the commit that passed. Do not add changes between the passing run and the promotion.
 - Decide the rollback triggers before deploying, not during.
@@ -87,9 +89,7 @@ queued, or that belongs to a different commit, is not a pass.
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check

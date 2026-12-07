@@ -109,9 +109,9 @@ Read `references/common-pitfalls.md` before finishing: it covers the mistakes th
 
 Read `references/github-actions-workflow.md` now as well (not just at Step 4) so the workflow file is scaffolded alongside the rest of the project in one pass, rather than as an afterthought.
 
-## Step 4: Verify locally when available and through GitHub Actions
+## Step 4: Verify through GitHub Actions on dev
 
-Run ./gradlew build locally when the JDK and required toolchain are already available. Local results provide fast feedback but do not prove remote CI passed. Do not install a toolchain solely for one check without user approval. Use the GitHub Actions workflow for remote integration verification.
+Never run Gradle, builds, tests, or other project checks locally, even when the JDK and toolchain are installed. Configure GitHub Actions to run the build and tests on pushes to dev. Verify the exact workflow run.
 
 Every scaffolded (or newly-versioned) mod project must include a working CI workflow at
 `.github/workflows/build.yml`. Read `references/github-actions-workflow.md` for the annotated
@@ -156,9 +156,7 @@ Don't run `./gradlew`, install a JDK, or otherwise attempt to build/compile the 
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check

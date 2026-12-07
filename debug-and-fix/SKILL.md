@@ -36,7 +36,7 @@ For every failed build, compile, type-check, lint, install, test, or CI command,
 4. Search the repository for the same symbol, setting, and failure pattern. Use `find_error_context.py` when available.
 5. State the evidence-supported root cause before editing. If the cause is not established, run a minimal reproduction instead of guessing.
 6. Make the smallest complete fix supported by the evidence. It must keep the feature, its registrations, and its integrations working.
-7. Run the original failing command and focused tests. If a new error appears, start a new documentation lookup cycle.
+7. Push the repair to dev and run the original command and focused regression tests in GitHub Actions. Never execute the failing build or tests locally. If a new CI error appears, start a new documentation lookup cycle.
 8. Use `systematic-issue-sweep` to check for recurrences.
 9. Review the diff and report the source URLs actually read and the commands actually run.
 
@@ -83,9 +83,7 @@ When reporting a debug-and-fix session, use this structure:
 Before reporting completion, run `skill-router` to confirm this task's skill set is still correct. Read any newly relevant skill's `SKILL.md` and re-check the USE/SKIP decision. This keeps the skill loop closed so no relevant skill is forgotten.
 
 
-## Mandatory GitHub Actions only verification
-
-## Mandatory GitHub Actions only verification
+## GitHub Actions only verification
 
 This policy overrides any earlier instruction in this skill that suggests
 running a build, install, test, type check, lint check, or runtime check
