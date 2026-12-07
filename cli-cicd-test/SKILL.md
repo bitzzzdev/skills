@@ -32,6 +32,14 @@ still fail at runtime: a missing entry point, a wrong flag parser, a broken
 subcommand, or two functions that conflict when used together. CI/CD catches
 these before a user hits them.
 
+## 0. CI/CD First - Never Test Locally
+
+Never run builds, tests, or type checks locally as a substitute for CI/CD.
+All testing must happen on CI/CD for `dev` branches. Pushing to `dev`
+triggers CI/CD automatically. Do not run `pytest`, `npm test`, `cargo test`,
+`go test ./...`, `make test`, or any test command locally. Push to `dev` and
+watch the CI/CD run instead.
+
 ## 1. Inspect the project
 
 Before writing or running any test, read the project:
@@ -99,8 +107,6 @@ Ensure every function and combination runs on every push:
 
 - Add the new tests to the project's existing test suite and CI job.
 - Confirm the CI job runs on push and on pull request.
-- Run the full CI test suite locally if possible; otherwise run the relevant
-  subset and note what remains for CI.
 - Record the CI command, e.g. `pytest`, `npm test`, `cargo test`, `go test
   ./...`, or `make test`, and its result.
 - Monitor the CI run using provider CLI tools:

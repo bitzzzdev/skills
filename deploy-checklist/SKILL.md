@@ -73,6 +73,8 @@ Before every deploy, release, or promotion from a development branch to a produc
 
 Use whichever CLI tool gets the job done for the platform. A run that is still
 queued, or that belongs to a different commit, is not a pass.
+- CI runs on `dev` branches via GitHub Actions/GitLab CI. Never run builds or
+  tests locally as a substitute for CI.
 - If CI is red, stop. Fix the root cause with `debug-and-fix`. Do not skip a job, weaken a check, or delete a failing test to get a green run.
 - Promote only the commit that passed. Do not add changes between the passing run and the promotion.
 - Decide the rollback triggers before deploying, not during.
