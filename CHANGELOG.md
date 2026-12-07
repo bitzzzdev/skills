@@ -188,3 +188,5 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
   builds and tests through GitHub Actions on dev, never locally.
 - Updated CI, debugging, testing, skill creation, Android, Fabric, and release
   guidance to remove conflicting local build and test instructions.
+
+- Updated GitHub Actions to checkout v7.0.1 and setup-python v7.1.0, test Python 3.12 and 3.15, pin PyYAML 6.0.4, and run the full validator, scanner, Python, shell, installer, and sync checks. Disabled GitLab CI because GitLab is a content mirror only.

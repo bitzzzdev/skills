@@ -109,7 +109,7 @@ Useful options:
 
 ## Validation
 
-The GitHub Actions workflow validates skill frontmatter and tests the shell installer. All repository validators, scanners, builds, and tests run through GitHub Actions on dev. Do not run them locally.
+The GitHub Actions workflow runs skill validation, Python compilation, writing scanner tests, changed-file checks, shell syntax checks, installer tests, and sync tests on Python 3.12 and 3.15. It uses the current checkout and setup-python actions with a pinned PyYAML dependency.
 
 ## License
 
