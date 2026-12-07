@@ -124,7 +124,7 @@ Skills trigger on tasks that are not trivial. A one-step request may never consu
 
 ## 7. Package or commit
 
-- In this repository, commit the folder to the development branch, run the validators, and promote only after CI passes for the exact commit. Use `context-rich-commits` for the commit message and `deploy-checklist` before promoting.
+- In this repository, commit the folder to the development branch and run validators through GitHub Actions. Never run validators or tests locally. Promote only after CI passes for the exact commit. Use `context-rich-commits` for the commit message and `deploy-checklist` before promoting.
 - To share one skill as a file, zip the folder into a `.skill` file with the upstream `package_skill.py` when it is available. A plain zip of the folder works as well.
 
 ## Updating an existing skill

@@ -4,18 +4,53 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+    branches: [main, dev]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.15"]
+    env:
+      CI_COMMIT_SHA: ${{ github.sha }}
+      CI_COMMIT_BEFORE_SHA: ${{ github.event.before || github.event.pull_request.base.sha || '' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
         with:
-          python-version: "3.12"
-      - run: pip install pyyaml
-      - name: Check skill frontmatter
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install validator dependency
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.4
+      - name: Validate skill frontmatter
         run: python scripts/validate_skills.py
-      - name: Test skill symlink installer
-        run: bash -n install.sh shell/test_install.sh && bash shell/test_install.sh
+      - name: Compile Python tools
+        run: >-
+          python -m py_compile
+          scripts/validate_skills.py
+          scripts/sync_skills.py
+          scripts/audit.py
+          agent-self-awareness/scripts/detect_model.py
+          context-search/scripts/find_agent_sessions.py
+          human-writing/scripts/scan.py
+          human-writing/scripts/test_scan.py
+      - name: Test writing scanner
+        run: python -m unittest discover -s human-writing/scripts -p 'test_*.py' -v
+      - name: Check changed writing
+        run: python scripts/check_changed_writing.py
+      - name: Check shell syntax
+        run: >-
+          bash -n install.sh shell/install.sh
+          shell/shared/agent-skills.sh shell/bash/agent-skills.sh
+          shell/test_sync.sh shell/test_install.sh
+      - name: Test installer
+        run: bash shell/test_install.sh
+      - name: Test skill sync
+        run: bash shell/test_sync.sh
