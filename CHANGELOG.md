@@ -194,3 +194,5 @@ The format follows Keep a Changelog and the project uses Semantic Versioning.
 - Fixed the Git sync regression fixture to initialize bare remotes with an explicit `main` HEAD, avoiding Git's current default `master` reference after renaming the worktree branch.
 
 - Fixed smart skill synchronization to prefer descendant commits over timestamp ordering when comparing GitHub and GitLab remote tips. The sync regression fixture now forces equal commit timestamps to guard against this case.
+
+- Updated the always-on stack-rules and agent-self-awareness skills to prohibit local build/test reproduction and require GitHub Actions on dev.

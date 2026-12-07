@@ -139,7 +139,7 @@ Only after recording and verifying the current state:
 - Update code to use new syntax where the old syntax is deprecated or
   removed.
 - Update configuration to match new formats.
-- Run the full test suite and CI to verify.
+- Add or update the full test suite in GitHub Actions on dev and verify the exact passing commit SHA. Never execute builds or tests locally.
 
 Do not guess versions. Do not guess syntax. Do not assume the old way
 still works. Every change must be verified against current documentation.
@@ -172,3 +172,7 @@ Before reporting completion, run `skill-router` to confirm this task's
 skill set is still correct. Read any newly relevant skill's `SKILL.md`
 and re-check the USE/SKIP decision. This keeps the skill loop closed so
 no relevant skill is forgotten.
+
+## Mandatory GitHub Actions only verification
+
+All builds, installs, tests, type checks, lint checks, and runtime checks must run in GitHub Actions on the development branch. Never execute these checks locally. Push the changes to dev, watch the exact SHA with `ci-watch`, inspect every required job, and repair failures through new dev commits. When a check fails, use `error-docs-lookup` to open and read the current official online documentation before editing. GitLab is a synchronized content mirror and does not provide verification evidence.
