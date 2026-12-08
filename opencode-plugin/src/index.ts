@@ -70,7 +70,7 @@ async function listActiveSessions(ctx: PluginContext, directory: string) {
     for (const session of page.data) {
       if (isSessionRunning(session)) active.set(session.id, { id: session.id })
     }
-    cursor = page.cursor?.next
+    cursor = page.cursor?.next ?? undefined
     if (!cursor) break
   }
 
