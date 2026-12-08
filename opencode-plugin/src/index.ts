@@ -6,6 +6,7 @@ import { Plugin } from "@opencode/plugin"
 import {
   buildUpdatePrompt,
   inspectRepository,
+  interruptAndPrompt,
   isOutdated,
   isRepositoryStatus,
   isSessionRunning,
@@ -61,12 +62,9 @@ async function listActiveSessions(ctx: PluginContext, directory: string) {
   let cursor: string | undefined
 
   for (let pageNumber = 0; pageNumber < 10; pageNumber += 1) {
-    const page = await ctx.session.list({
-      directory,
-      archived: false,
-      limit: 100,
-      ...(cursor ? { cursor } : {}),
-    })
+    const page = cursor
+      ? await ctx.session.list({ cursor, limit: 100 })
+      : await ctx.session.list({ directory, archived: false, limit: 100 })
     for (const session of page.data) {
       if (isSessionRunning(session)) active.set(session.id, { id: session.id })
     }
@@ -115,7 +113,12 @@ export default Plugin.define({
 
     const persistNotified = async (key: string) => {
       notified.add(key)
-      await ctx.storage.set("notified-sessions", [...notified].slice(-1000))
+      while (notified.size > 1000) {
+        const oldest = notified.values().next().value
+        if (oldest === undefined) break
+        notified.delete(oldest)
+      }
+      await ctx.storage.set("notified-sessions", [...notified])
     }
 
     const notifySession = async (sessionID: string, status: RepositoryStatus) => {
@@ -123,17 +126,8 @@ export default Plugin.define({
       if (notified.has(key) || inFlight.has(key)) return
       inFlight.add(key)
       try {
-        const interrupted = await ctx.session.interrupt({ sessionID, resume: false })
-        if (!interrupted.interrupted) return
-        await ctx.session.wait({ sessionID })
-        await ctx.session.prompt({
-          sessionID,
-          text: buildUpdatePrompt(status),
-          metadata: {
-            source: "agent-skills-sync",
-            remoteSha: status.remoteSha,
-          },
-        })
+        const delivered = await interruptAndPrompt(ctx.session, sessionID, status)
+        if (!delivered) return
         await persistNotified(key)
       } catch (error) {
         console.warn("[agent-skills-sync] Could not deliver the skills update prompt:", error)

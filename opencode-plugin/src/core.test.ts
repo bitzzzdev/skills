@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import {
   buildUpdatePrompt,
   inspectRepository,
+  interruptAndPrompt,
   isOutdated,
   isSessionRunning,
   isSkillsRepositoryRemote,
@@ -120,3 +121,67 @@ for (const item of tests) {
 
 console.log(`Completed ${tests.length} test(s), ${failures} failure(s).`)
 if (failures > 0) process.exitCode = 1
+
+
+test("interrupts an active session, waits, then sends the refresh prompt", async () => {
+  const calls: string[] = []
+  let promptText = ""
+  let promptSource = ""
+  const status = {
+    root: "/workspace/skills",
+    branch: "dev",
+    currentBranch: "dev",
+    localSha: "local-sha",
+    remoteSha: "remote-sha",
+    ahead: 0,
+    behind: 2,
+    dirty: false,
+  }
+  const delivered = await interruptAndPrompt({
+    interrupt: async (input) => {
+      calls.push(`interrupt:${input.resume}`)
+      return { interrupted: true }
+    },
+    wait: async () => {
+      calls.push("wait")
+    },
+    prompt: async (input) => {
+      calls.push("prompt")
+      promptText = input.text
+      promptSource = input.metadata.source
+    },
+  }, "session-a", status)
+
+  assert.equal(delivered, true)
+  assert.deepEqual(calls, ["interrupt:false", "wait", "prompt"])
+  assert.match(promptText, /SHARED SKILLS UPDATE REQUIRED/)
+  assert.equal(promptSource, "agent-skills-sync")
+})
+
+test("does not send a refresh prompt when the session already stopped", async () => {
+  const calls: string[] = []
+  const delivered = await interruptAndPrompt({
+    interrupt: async () => {
+      calls.push("interrupt")
+      return { interrupted: false }
+    },
+    wait: async () => {
+      calls.push("wait")
+    },
+    prompt: async () => {
+      calls.push("prompt")
+    },
+  }, "session-a", {
+    root: "/workspace/skills",
+    branch: "dev",
+    currentBranch: "dev",
+    localSha: "local-sha",
+    remoteSha: "remote-sha",
+    ahead: 0,
+    behind: 1,
+    dirty: false,
+  })
+
+  assert.equal(delivered, false)
+  assert.deepEqual(calls, ["interrupt"])
+})

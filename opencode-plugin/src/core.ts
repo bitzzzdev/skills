@@ -155,3 +155,33 @@ export function isRepositoryStatus(value: unknown): value is RepositoryStatus {
     typeof item.behind === "number" &&
     typeof item.dirty === "boolean"
 }
+
+
+export interface SessionPromptClient {
+  interrupt(input: { sessionID: string; resume: false }): Promise<{ interrupted: boolean }>
+  wait(input: { sessionID: string }): Promise<unknown>
+  prompt(input: {
+    sessionID: string
+    text: string
+    metadata: { source: "agent-skills-sync"; remoteSha: string }
+  }): Promise<unknown>
+}
+
+export async function interruptAndPrompt(
+  session: SessionPromptClient,
+  sessionID: string,
+  status: RepositoryStatus,
+): Promise<boolean> {
+  const result = await session.interrupt({ sessionID, resume: false })
+  if (!result.interrupted) return false
+  await session.wait({ sessionID })
+  await session.prompt({
+    sessionID,
+    text: buildUpdatePrompt(status),
+    metadata: {
+      source: "agent-skills-sync",
+      remoteSha: status.remoteSha,
+    },
+  })
+  return true
+}

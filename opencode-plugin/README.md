@@ -90,7 +90,9 @@ bun run typecheck
 ```
 
 The repository GitHub Actions workflow runs the same tests and type check.
-No test command is run during plugin startup.
+The tests cover ancestry comparison, session activity detection, prompt
+construction, and the interrupt, wait, and prompt sequence. No test command
+is run during plugin startup.
 
 ## Limitations
 
