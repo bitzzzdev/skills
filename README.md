@@ -1,6 +1,9 @@
 # Shared AI Agent Skills
 
-A collection of reusable skills, references, and scripts for coding agents. GitLab dev is the source of truth. GitHub bitzzzdev/skills mirrors the same content and runs the authoritative GitHub Actions checks.
+A collection of reusable skills, references, and scripts for coding agents.
+
+GitHub `bitzzzdev/skills`, branch `dev`, is the source of truth. GitLab
+`bitzzdev/skills` is a mirror.
 
 ## Default task behavior
 
@@ -76,12 +79,16 @@ The original upstream Karpathy and Ponytail source files are retained with their
 
 Clone the development branch and run the installer:
 
-    git clone --branch dev https://gitlab.com/bitzzdev/skills.git
+    git clone --branch dev https://github.com/bitzzzdev/skills.git
     cd skills
-    ./install.sh --dry-run
     ./install.sh
 
-The installer links each top-level skill directory into supported agent skill roots. It backs up conflicting paths instead of deleting user data.
+The installer copies every top-level directory containing a `SKILL.md` into
+the supported agent skill directories. On each run, it removes the existing
+installed copy of each repository skill and copies the current version again.
+This refreshes installed skills after a `git pull`. Unrelated skills are left
+untouched. Local edits inside managed skill folders are overwritten. Use
+`./install.sh --dry-run` to preview the replacements and copies.
 
 | Agents | User skill directory |
 |---|---|
@@ -89,13 +96,28 @@ The installer links each top-level skill directory into supported agent skill ro
 | Claude Code | ~/.claude/skills/ |
 | Kiro | ~/.kiro/skills/ |
 
-Useful options:
 
-    ./install.sh --dry-run
-    ./install.sh --list-agents
-    ./install.sh --agent shared
-    ./install.sh --agent claude
-    ./install.sh --agent kiro
+## Install project instructions
+
+Run this from the skills repository to add shared agent instructions to another project:
+
+    ./install.sh --workspace /path/to/project
+
+Omit the path to use the current working directory:
+
+    ./install.sh --workspace
+
+This installs AGENTS.md for Codex and OpenCode, CLAUDE.md for Claude Code, GEMINI.md for Gemini CLI, .github/copilot-instructions.md for GitHub Copilot, .cursor/rules/shared-skills.mdc for Cursor, and .kiro/steering/shared-skills.md for Kiro.
+
+Missing files are created. Existing files are preserved and receive the shared section. Later runs replace only the section between the shared-skills markers, leaving project-specific text outside it untouched. Destination symlinks are rejected. Preview with:
+
+    ./install.sh --workspace /path/to/project --dry-run
+
+Install or refresh both user-level skills and workspace instructions:
+
+    ./install.sh --all /path/to/project
+
+The workspace files tell agents to load shared skills and read selected skills in full. They cannot guarantee compliance if an agent ignores project instructions. Check the active agent's loaded-instructions view or context to confirm discovery.
 
 ## Repository workflow
 

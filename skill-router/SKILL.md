@@ -198,11 +198,14 @@ For substantive work, report the inventory source, the USE skills with one reaso
 ## Mandatory shared skill synchronization
 
 Before routing every substantive task, fetch the latest `dev` branch from
-`https://gitlab.com/bitzzdev/skills.git`. Inspect the current commit and
-inventory, then fast-forward a clean dev checkout. Never discard or overwrite
-uncommitted work. If the installed copy is dirty or on another branch, read
-the latest dev files through the GitLab connector or a separate clean
-checkout. Re-read all changed applicable skills and rerun the routing matrix.
+`https://github.com/bitzzzdev/skills.git`. GitHub is the source of truth.
+Inspect its current commit and inventory, then fast-forward a clean dev
+checkout. Never discard or overwrite uncommitted work. If the installed copy
+is dirty or on another branch, read the latest dev files through the GitHub
+connector or a separate clean checkout. GitLab
+`https://gitlab.com/bitzzdev/skills.git` is a content mirror only and must
+never override GitHub or serve as a fallback. Re-read changed applicable skills
+and rerun the routing matrix.
 New and updated shared rules apply immediately after synchronization.
 
 

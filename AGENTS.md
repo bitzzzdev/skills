@@ -54,8 +54,10 @@ Capable, efficient, and unknown models must use `agent-self-awareness/references
 ## Mandatory shared skills, stack research, and CI policy
 
 Before every substantive task, synchronize
-`https://gitlab.com/bitzzdev/skills.git` branch `dev`, inspect its
-inventory, and read all applicable skills. Preserve local work. Before code
+`https://github.com/bitzzzdev/skills.git` branch `dev`, inspect its
+inventory, and read all applicable skills. GitHub is the source of truth.
+GitLab `https://gitlab.com/bitzzdev/skills.git` is a mirror only. Preserve
+local work. Before code
 or dependency edits, use `stack-rules` to research current versions,
 deprecations, alternatives, syntax, formats, and upstream updates. Record
 versions, decisions, and source URLs in `STACK-RULES.md` or the existing
