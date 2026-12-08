@@ -65,6 +65,22 @@ class AgentInstructionInstallerTests(unittest.TestCase):
         self.assertIn("project rule", merged)
         self.assertNotIn("old managed", merged)
 
+    def test_real_templates_keep_imports_and_frontmatter_when_appending(self):
+        source = Path(__file__).resolve().parents[1] / "agent-instructions"
+        for relative in FILES:
+            incoming = (source / relative).read_text(encoding="utf-8")
+            merged, action = merge_content("existing project rules\n", incoming, relative)
+            self.assertEqual(action, "appended")
+            self.assertIn("existing project rules", merged)
+            if relative in {"CLAUDE.md", ".github/copilot-instructions.md"}:
+                self.assertIn("@AGENTS.md", merged)
+            if relative == ".cursor/rules/shared-skills.mdc":
+                self.assertTrue(merged.startswith("---\n"))
+                self.assertIn("alwaysApply: true", merged)
+            if relative == ".kiro/steering/shared-skills.md":
+                self.assertTrue(merged.startswith("---\n"))
+                self.assertIn("inclusion: always", merged)
+
     def test_dry_run_does_not_write(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

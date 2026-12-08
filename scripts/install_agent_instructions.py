@@ -55,7 +55,7 @@ def apply_frontmatter(existing: str, prefix: str, relative: str) -> str:
             header_lines.append(required_line)
 
     header = "---\n" + "\n".join(header_lines) + "\n---\n"
-    return header + body.lstrip("\n")
+    return header + body
 
 
 def merge_content(existing: str | None, incoming: str, relative: str) -> tuple[str, str]:
@@ -78,7 +78,7 @@ def merge_content(existing: str | None, incoming: str, relative: str) -> tuple[s
 
     updated = apply_frontmatter(existing, prefix, relative)
     separator = "" if not updated or updated.endswith("\n\n") else "\n" if updated.endswith("\n") else "\n\n"
-    return updated + separator + prefix[len(prefix):] + section + suffix, "appended"
+    return updated + separator + section + suffix, "appended"
 
 
 def install(source: Path, target: Path, dry_run: bool = False) -> list[tuple[str, str]]:
