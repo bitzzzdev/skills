@@ -1,7 +1,6 @@
 ---
 inclusion: always
 ---
-
 <!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
 Read the root AGENTS.md before substantive work. Synchronize shared skills from GitHub bitzzzdev/skills branch dev, preserving local changes. GitHub is the source of truth; GitLab bitzzdev/skills is a mirror.
 

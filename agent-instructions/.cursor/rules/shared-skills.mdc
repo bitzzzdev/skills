@@ -2,7 +2,6 @@
 description: Mandatory shared skills bootstrap and workspace workflow
 alwaysApply: true
 ---
-
 <!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
 Read the root AGENTS.md before substantive work. Identify the active model and harness, synchronize shared skills from GitHub bitzzzdev/skills branch dev without discarding local changes, and read agent-self-awareness/SKILL.md and skill-router/SKILL.md in full.
 

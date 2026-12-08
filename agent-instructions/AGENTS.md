@@ -1,6 +1,6 @@
+<!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
 # Shared agent workflow
 
-<!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
 ## Mandatory startup
 
 Before substantive work, read the project's existing instructions, including this file and applicable nested instruction files. Preserve project-specific requirements unless they conflict with the user's current explicit request.

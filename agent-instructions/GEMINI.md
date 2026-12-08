@@ -1,7 +1,7 @@
+<!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
 # Gemini CLI workspace instructions
 
-<!-- BEGIN SHARED SKILLS INSTRUCTIONS -->
-Read the complete root AGENTS.md before substantive work. This file repeats the mandatory bootstrap because Gemini CLI context files do not expand AGENTS.md imports.
+Read the complete root AGENTS.md before substantive work. Gemini CLI context files do not expand AGENTS.md imports, so follow the bootstrap here as well.
 
 Synchronize shared skills from GitHub bitzzzdev/skills branch dev without discarding local changes. GitHub is authoritative; GitLab bitzzdev/skills is a mirror. Read agent-self-awareness/SKILL.md and skill-router/SKILL.md in full. Inventory every skill and tag it USE or SKIP with a task-specific reason. Read every selected SKILL.md and mandatory reference in full.
 
