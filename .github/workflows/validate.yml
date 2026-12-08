@@ -69,7 +69,7 @@ jobs:
         run: bun install --no-save
       - name: Test plugin logic
         working-directory: opencode-plugin
-        run: bun test
+        run: bun run test
       - name: Type check plugin
         working-directory: opencode-plugin
         run: bun run typecheck

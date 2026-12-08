@@ -85,7 +85,7 @@ clone's configured origin, not as the update source.
 
 ```sh
 bun install --no-save
-bun test
+bun run test
 bun run typecheck
 ```
 
