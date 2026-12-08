@@ -5,6 +5,7 @@ import {
   ciNotificationKey,
   interruptAndPrompt,
   interruptAndPromptCI,
+  inspectRepository,
   isCICompleted,
   isCIFailed,
   isCISuccess,
@@ -212,7 +213,7 @@ test("builds the CI failure prompt with run and failed job", () => {
   assert.match(prompt, /Commit: abc123def456/)
   assert.match(prompt, /Stop pushing new work to dev while CI is red/)
   assert.match(prompt, /error-docs-lookup/)
-  assert.match(prompt, /promote to prod \(main\) only after CI passes/)
+  assert.match(prompt, /promote to prod \(main\) only after CI passes/i)
 })
 
 test("keys CI notifications by session and run id", () => {

@@ -123,21 +123,34 @@ export async function fetchCIJobs(
   const data = await fetchJSON(`${GITHUB_API}/repos/${owner}/${repo}/actions/runs/${runId}/jobs`)
   const jobs = (data as { jobs?: unknown[] }).jobs
   if (!Array.isArray(jobs)) return []
-  return jobs.map((job) => ({
+  return jobs.map((job: unknown) => ({
     name: String((job as Record<string, unknown>).name ?? ""),
-    conclusion: job.conclusion === null || job.conclusion === undefined ? null : String(job.conclusion),
+    conclusion:
+      (job as Record<string, unknown>).conclusion === null ||
+      (job as Record<string, unknown>).conclusion === undefined
+        ? null
+        : String((job as Record<string, unknown>).conclusion),
   }))
 }
 
-export function isCICompleted(run: Pick<CIRun, "status">): boolean {
+export interface CIRunStatus {
+  status: string
+}
+
+export interface CIRunConclusion {
+  status: string
+  conclusion: string | null
+}
+
+export function isCICompleted(run: CIRunStatus): boolean {
   return run.status === "completed"
 }
 
-export function isCIFailed(run: Pick<CIRun, "status", "conclusion">): boolean {
+export function isCIFailed(run: CIRunConclusion): boolean {
   return run.status === "completed" && run.conclusion === "failure"
 }
 
-export function isCISuccess(run: Pick<CIRun, "status", "conclusion">): boolean {
+export function isCISuccess(run: CIRunConclusion): boolean {
   return run.status === "completed" && run.conclusion === "success"
 }
 

@@ -21,6 +21,7 @@ import {
   parseIntervalSeconds,
   fetchLatestCIRun,
   fetchCIJobs,
+  repositoryOwnerRepo,
   type CIState,
   type CIFailedJob,
   type RepositoryStatus,
