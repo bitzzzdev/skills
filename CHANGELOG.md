@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Changed
+- Running `./install.sh` now refreshes the workspace instruction files for every previously registered project before updating user-level skills. Workspace paths are persisted in a user-local XDG config registry, with list and unregister commands.
+- Expanded workspace installation with dedicated root supplements for OpenCode, Codex, GitHub Copilot, Cursor, and Kiro, alongside AGENTS.md, CLAUDE.md, and GEMINI.md. Native agent instruction entry points are installed in their recognized locations.
 - Changed `install.sh` to replace and copy every repository skill into the shared, Claude Code, and Kiro skill directories on each run. Running it after `git pull` refreshes installed copies.
 
 
