@@ -97,6 +97,23 @@ untouched. Local edits inside managed skill folders are overwritten. Use
 | Kiro | ~/.kiro/skills/ |
 
 
+## Install the OpenCode live-update plugin
+
+Install the OpenCode V2 skills watcher alongside the normal shared-skill installation:
+
+    ./install.sh --opencode-plugin
+
+This copies the plugin package into OpenCode's global plugin discovery
+folder, ~/.config/opencode/plugins/agent-skills-sync/, or the matching
+$XDG_CONFIG_HOME/opencode/plugins/ location. It records the absolute path
+to this skills checkout so the plugin can monitor GitHub dev without
+manually editing opencode.json or setting AGENT_SKILLS_REPO.
+
+Use ./install.sh --dry-run --opencode-plugin to preview the operation.
+Run the flag again after pulling plugin updates to refresh the installed
+package. Restart OpenCode if it does not load the new plugin automatically.
+See opencode-plugin/README.md for behavior and manual configuration details.
+
 ## Install project instructions
 
 Register a project workspace once:
@@ -194,9 +211,11 @@ When remote commits are missing locally, it interrupts active OpenCode
 sessions and submits an update prompt. Idle sessions receive the notice with
 their next user prompt. The plugin does not modify the local repository.
 
-Install and configure it by following [opencode-plugin/README.md](opencode-plugin/README.md).
-Set `repositoryPath` to the local shared skills clone. The default polling
-interval is 120 seconds.
+Install it globally with `./install.sh --opencode-plugin`. The installer
+records this checkout's absolute path for the plugin, so no manual
+`repositoryPath` setting is needed. The default polling interval is 120
+seconds. See [opencode-plugin/README.md](opencode-plugin/README.md) for manual
+configuration and plugin behavior.
 
 ## License
 

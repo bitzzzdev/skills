@@ -17,6 +17,28 @@ the repository while preserving local work.
 - The local clone must have an `origin` pointing to the GitHub source or
   the GitLab mirror, and a local `dev` branch.
 
+## Install with the shared-skills installer
+
+From the root of the shared skills repository, run:
+
+```sh
+./install.sh --opencode-plugin
+```
+
+The installer copies this package to the OpenCode global plugin directory:
+
+- ~/.config/opencode/plugins/agent-skills-sync/
+- $XDG_CONFIG_HOME/opencode/plugins/agent-skills-sync/ when XDG_CONFIG_HOME is set to an absolute path
+
+OpenCode automatically discovers package directories in this location. The
+installer records the absolute skills repository path in a managed metadata
+file beside the plugin, so no manual opencode.json edit or environment
+variable is required. Re-run the flag after pulling plugin changes to refresh
+the installed copy. Use ./install.sh --dry-run --opencode-plugin to preview.
+
+The flag is additive: it also performs the installer's normal skill and
+registered-workspace refresh. It can be combined with --all or --workspace.
+
 ## Install from a local checkout
 
 Add the plugin directory to the OpenCode configuration file. Use the actual
@@ -106,4 +128,5 @@ is run during plugin startup.
 - OpenCode must be running for checks to occur. This is not a background
   operating-system service.
 - The plugin uses OpenCode's public V2 session, prompt, and event APIs. It does
-  not edit the user's OpenCode configuration or install itself automatically.
+  not edit OpenCode configuration. Run `./install.sh --opencode-plugin` from
+  the shared skills repository to install it globally.

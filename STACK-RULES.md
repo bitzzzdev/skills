@@ -80,3 +80,30 @@ Sources:
 - TypeScript releases: https://www.npmjs.com/package/typescript
 - Node type definitions: https://www.npmjs.com/package/@types/node
 - Bun setup action releases: https://github.com/oven-sh/setup-bun/releases
+
+
+## OpenCode global plugin installation
+
+Last checked: 2026-12-08
+
+- OpenCode V2 discovers plugin package directories under
+  `~/.config/opencode/plugins/` and under
+  `$XDG_CONFIG_HOME/opencode/plugins/` when XDG_CONFIG_HOME is set.
+- A local plugin package directory with a `package.json` name and exports
+  entry is loaded through its declared package exports. The global plugin
+  directory is discovered automatically, so the installer does not need to
+  edit `opencode.json(c)`.
+- OpenCode supplies `@opencode/plugin` at runtime for local plugin loading.
+  The package must use an SDK version compatible with the installed OpenCode
+  release. This repository currently pins SDK 2.4.6 for development and CI.
+- The installer places the package at
+  `plugins/agent-skills-sync` and writes a managed repository-path marker
+  into that package. The plugin reads this marker when explicit options and
+  `AGENT_SKILLS_REPO` are absent.
+- Re-running `./install.sh --opencode-plugin` replaces only the installer-
+  managed package. An unrelated directory or symlink at the target path is
+  never overwritten.
+- Official sources:
+  - https://opencode.ai/docs/plugins/
+  - https://opencode.ai/docs/build/plugins/
+  - https://opencode.ai/docs/config/

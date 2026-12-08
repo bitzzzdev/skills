@@ -1,6 +1,8 @@
 import { execFile } from "node:child_process"
+import { readFile } from "node:fs/promises"
 import { homedir } from "node:os"
-import { resolve } from "node:path"
+import { dirname, resolve } from "node:path"
+import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 import { Plugin } from "@opencode/plugin"
 import {
@@ -39,6 +41,16 @@ function expandPath(value: string): string {
   return resolve(value)
 }
 
+async function installedRepositoryPath(): Promise<string | undefined> {
+  try {
+    const pluginDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..")
+    const configuredPath = (await readFile(resolve(pluginDirectory, ".agent-skills-repo"), "utf8")).trim()
+    return configuredPath ? expandPath(configuredPath) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 async function findRepositoryPath(
   directory: string,
   configured: unknown,
@@ -46,6 +58,8 @@ async function findRepositoryPath(
   if (typeof configured === "string" && configured.trim()) return expandPath(configured.trim())
   const environmentPath = process.env.AGENT_SKILLS_REPO
   if (environmentPath?.trim()) return expandPath(environmentPath.trim())
+  const installedPath = await installedRepositoryPath()
+  if (installedPath) return installedPath
 
   try {
     const root = await runGit(directory, ["rev-parse", "--show-toplevel"])
