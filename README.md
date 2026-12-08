@@ -97,6 +97,23 @@ untouched. Local edits inside managed skill folders are overwritten. Use
 | Kiro | ~/.kiro/skills/ |
 
 
+## Install the OpenCode live-update plugin
+
+Install the OpenCode V2 skills watcher alongside the normal shared-skill installation:
+
+    ./install.sh --opencode-plugin
+
+This copies the plugin package into OpenCode's global plugin discovery
+folder, ~/.config/opencode/plugins/agent-skills-sync/, or the matching
+$XDG_CONFIG_HOME/opencode/plugins/ location. It records the absolute path
+to this skills checkout so the plugin can monitor GitHub dev without
+manually editing opencode.json or setting AGENT_SKILLS_REPO.
+
+Use ./install.sh --dry-run --opencode-plugin to preview the operation.
+Run the flag again after pulling plugin updates to refresh the installed
+package. Restart OpenCode if it does not load the new plugin automatically.
+See opencode-plugin/README.md for behavior and manual configuration details.
+
 ## Install project instructions
 
 Register a project workspace once:
@@ -177,12 +194,28 @@ agent's loaded-instructions view.
 - Use skill-router for USE/SKIP selection. Do not use production-ready as a universal router.
 - For defects, research issue trackers and maintainer fixes before implementing a behavior-preserving repair.
 - Keep the complete feature and its registration points. Never delete a failing component merely to make a build pass.
-- Push changes to dev and monitor GitHub Actions for the exact pushed SHA. Do not run project checks locally.
+- Routine commits and pushes to dev are pre-authorized. Push completed work without asking, then monitor GitHub Actions for the exact pushed SHA.
+- On every CI failure, read error-docs-lookup, search the web for the specific error, open official versioned documentation, fix the root cause, push the repair, and repeat the CI watch.
+- Run project checks in GitHub Actions, not locally.
 - Walk deploy-checklist, then promote to the production branch only after required CI passes and the user has explicitly authorized that target.
 
 ## Validation
 
 The GitHub Actions workflow runs skill validation, Python compilation, writing scanner tests, changed-file checks, shell syntax checks, installer tests, and sync tests on Python 3.12 and 3.15. It uses the current checkout and setup-python actions with a pinned PyYAML dependency.
+
+## OpenCode live skills update watcher
+
+The `opencode-plugin/` directory contains a V2 server plugin that checks the
+local shared skills clone against GitHub `bitzzzdev/skills` branch `dev`.
+When remote commits are missing locally, it interrupts active OpenCode
+sessions and submits an update prompt. Idle sessions receive the notice with
+their next user prompt. The plugin does not modify the local repository.
+
+Install it globally with `./install.sh --opencode-plugin`. The installer
+records this checkout's absolute path for the plugin, so no manual
+`repositoryPath` setting is needed. The default polling interval is 120
+seconds. See [opencode-plugin/README.md](opencode-plugin/README.md) for manual
+configuration and plugin behavior.
 
 ## License
 

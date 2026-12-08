@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Added
+- Added an OpenCode V2 server plugin that watches the authoritative GitHub skills branch and interrupts active sessions with a refresh prompt when the local clone falls behind. Idle sessions receive the notice with their next prompt.
+- Added `./install.sh --opencode-plugin` to install or refresh the watcher in OpenCode's global plugin discovery directory without editing OpenCode configuration. The installer stores the local skills checkout path for the plugin.
+
+### Changed
+- Expanded cli-cicd-test from CLI-focused checks into a software-wide CI and functional testing workflow covering apps, websites, services, APIs, libraries, desktop and mobile software, and CLI tools.
+- Made web research and official versioned documentation mandatory for every build, compile, syntax, type, lint, install, test, runtime, and CI failure.
+- Clarified that routine development pushes and CI repair commits are pre-authorized. Agents must push without asking, watch the exact SHA, and continue fixing failures until required checks pass or an external blocker is established.
+- Added a mid-session instruction refresh protocol so new user requirements replace stale plans at the next action boundary.
+
+# Changelog
+
+## Unreleased
+
 ### Changed
 - Running `./install.sh` now refreshes the workspace instruction files for every previously registered project before updating user-level skills. Workspace paths are persisted in a user-local XDG config registry, with list and unregister commands.
 - Expanded workspace installation with dedicated root supplements for OpenCode, Codex, GitHub Copilot, Cursor, and Kiro, alongside AGENTS.md, CLAUDE.md, and GEMINI.md. Native agent instruction entry points are installed in their recognized locations.
