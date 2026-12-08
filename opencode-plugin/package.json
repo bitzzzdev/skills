@@ -1,0 +1,30 @@
+{
+  "name": "opencode-agent-skills-sync",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks the shared agent skills repository and refreshes active OpenCode sessions when the development branch changes.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "bun src/core.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "peerDependencies": {
+    "effect": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "effect": {
+      "optional": true
+    }
+  }
+}

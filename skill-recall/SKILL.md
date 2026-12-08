@@ -97,3 +97,27 @@ repository's latest dev branch. At each phase checkpoint, check whether a
 newer dev commit exists. If it does, refresh the affected skills, rerun
 skill-router, and update the state file before continuing. Preserve local
 changes and report any synchronization blocker.
+
+
+## Immediate user instruction updates
+
+A new explicit user instruction becomes active as soon as it is received,
+including when it changes the scope or supersedes an earlier rule during an
+ongoing session. At the next turn or tool-action boundary, stop the stale
+plan, turn the new requirement into an acceptance criterion, re-read the
+affected instructions and complete relevant skills, rerun skill-router when
+scope changes, and update this state file before continuing.
+
+Repeat the refresh after compaction, resume, model or harness switch, before
+each implementation phase, before commits and pushes, and before reporting
+completion. Do not ask the user to repeat an instruction already given.
+Do not assume every host hot-reloads instructions during a running request.
+Use the host-specific mechanism and never claim a reload unless confirmed.
+
+## Development push and CI checkpoints
+
+Routine pushes and CI repairs on the configured development branch are
+pre-authorized. Do not ask for confirmation. After every push, use ci-watch
+for the exact SHA. For every failure, read error-docs-lookup, search the web
+for the exact error, open official versioned documentation, fix the root
+cause, add regression coverage, and push the repair.

@@ -6,9 +6,14 @@ DRY_RUN=0
 MODE="skills"
 WORKSPACE=""
 MANAGE_ACTION=""
+INSTALL_OPENCODE_PLUGIN=0
 
 while (($#)); do
   case "$1" in
+    --opencode-plugin)
+      INSTALL_OPENCODE_PLUGIN=1
+      shift
+      ;;
     --dry-run)
       DRY_RUN=1
       shift
@@ -38,11 +43,16 @@ while (($#)); do
       fi
       ;;
     *)
-      printf 'Usage: ./install.sh [--dry-run] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
+      printf 'Usage: ./install.sh [--dry-run] [--opencode-plugin] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
       exit 2
       ;;
   esac
 done
+
+if [[ "$MODE" == "manage" && "$INSTALL_OPENCODE_PLUGIN" == "1" ]]; then
+  echo "--opencode-plugin cannot be combined with workspace registry management commands" >&2
+  exit 2
+fi
 
 if [[ "$MODE" == "manage" ]]; then
   manage_args=(--source "$ROOT_DIR/agent-instructions" "$MANAGE_ACTION")
@@ -60,6 +70,12 @@ else
 fi
 if ((DRY_RUN)); then python_args+=(--dry-run); fi
 python3 "$ROOT_DIR/scripts/install_agent_instructions.py" "${python_args[@]}"
+
+if ((INSTALL_OPENCODE_PLUGIN)); then
+  opencode_args=(--source "$ROOT_DIR/opencode-plugin")
+  if ((DRY_RUN)); then opencode_args+=(--dry-run); fi
+  python3 "$ROOT_DIR/scripts/install_opencode_plugin.py" "${opencode_args[@]}"
+fi
 
 if [[ "$MODE" == "workspace" ]]; then
   exit 0

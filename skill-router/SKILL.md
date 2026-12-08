@@ -49,7 +49,7 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | code-review | USE | Every task that changes code or configuration. Review your own diff with it before reporting completion, and review any diff or pull request you are given. |
 | skill-recall | USE | Every substantive task. Save this routing decision to the state file and re-read it at checkpoints so skills stay in force mid session. |
 | ci-watch | USE | Every development-branch push. Watch GitHub Actions for the exact SHA. |
-| cli-cicd-test | USE | Every software change requiring build, launch, test, type-check, lint, or runtime verification. |
+| cli-cicd-test | USE | Every new or modified software project, including apps, websites, services, APIs, libraries, packages, desktop and mobile software, and CLI tools. Ensure CI exists and map every public behavior to automated functional coverage through CLI or headless harnesses. |
 | context-rich-commits | USE | Start of work in an existing Git repository, and whenever committing, pushing, checkpointing, or handing off. |
 | workspace-rules | USE | Every substantive task. Read and apply workspace-specific rules from RULES.md before making changes. |
 | stack-rules | USE | Research and track workspace stack: current dependency versions, deprecated deps and replacements, new syntax/format, upstream changes. Run before writing or editing any code. |
@@ -63,7 +63,7 @@ New top-level skills become candidates automatically. Do not rely on a fixed all
 | ponytail-debt | USE | Tracks deliberate shortcuts (shortcut: comments) as a debt ledger. |
 | ponytail-gain | USE | Displays published Ponytail benchmark results without inventing project savings. |
 | ponytail-help | USE | Quick reference for Ponytail levels and companion skills. |
-| error-docs-lookup | USE | Search current official docs, changelogs, and GitHub issues before fixing any build, compile, syntax, type, lint, install, or runtime error. Always run before fixing from memory. |
+| error-docs-lookup | USE | Every build, compile, syntax, type, lint, install, test, runtime, and CI failure. Always search the web for the exact versioned error and open official documentation before editing. |
 | issue-research | USE | Research bug reports and unexpected behavior against upstream GitHub/GitLab issues, PRs, discussions, release notes, and maintainer fixes before implementing any change. |
 | context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
 | credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
@@ -130,7 +130,9 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, and UI copy. No assistant voice, no coaching, no checklist prose.
 - Code quality and production: code-review, testing-strategy, systematic-issue-sweep, ponytail-audit, deploy-checklist, error-docs-lookup, issue-research, debug-and-fix. Apply these before any push to make sure the change is correct, tested, and safe.
 - Bug, regression, crash, or wrong behavior: issue-research, debug-and-fix, then systematic-issue-sweep after the fix.
-- Failed build, compile, lint, install, test, or CI command: error-docs-lookup before any edit, plus debug-and-fix.
+- Every failed build, compile, syntax, type, lint, install, test, runtime, or
+  CI command: error-docs-lookup and a web search for the exact versioned error
+  before editing, plus debug-and-fix and issue-research where applicable.
 - Minecraft, Fabric, mixin, or Java mod work: minecraft-fabric-mod, plus the defect skills above when something fails.
 - Shader packs: iris-shaderpack-dev. Android apps: android-app-dev. Three.js or award-style sites: threejs-awwwards-site. Copying a site layout: website-layout-replicator. Search ranking work: google-seo-skill.
 - Wide research or comparison of sources: deep-research. Independent subtasks that can run at once: parallel-agent-orchestration. Several interactive agents on one server: bento-terminal-orchestration. Long goals that must survive interruptions: persistent-goal-execution.
@@ -146,9 +148,10 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Monitor GitHub Actions after every dev push and fix failures immediately: ci-watch. Use the GitHub connector or `gh` CLI to monitor the exact commit SHA. GitLab is a synchronized mirror and does not replace GitHub Actions verification. Never run builds or tests locally.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
-- Testing a CLI or software project on CI/CD: ensure launch, run every
-  function, exercise combinations: cli-cicd-test. Run tests and builds on
-  CI/CD for `dev` branches, never locally.
+- Every new or modified software project, including apps, websites, services,
+  APIs, libraries, packages, desktop and mobile software, and CLI tools:
+  cli-cicd-test and testing-strategy. Ensure CI exists and map public behavior
+  to automated CLI or headless functional tests.
 - Release readiness or a release audit, only when the user asks: production-ready.
 
 ## Skill dependencies

@@ -40,7 +40,10 @@ Before applying this skill, check whether the skill folder has updates:
 - Read the file and line the error points at. Local context makes the search query sharper and the fix smaller.
 
 ### 2. Decide whether to search
-Search by default. The only exception is a trivial syntax slip where the error names the exact token and nothing about a library, API, config, or tool behavior is involved (a missing closing bracket, a stray comma). Fix those directly. If there's any doubt, search.
+Always search the web for the specific failure, including simple syntax and
+configuration errors. Use the exact error text, tool or library name, and
+installed version. Do not skip research because an error looks trivial or
+familiar.
 
 ### 3. Search with a clean query
 - Strip project-specific noise: absolute paths, usernames, line numbers, hashes.
@@ -98,10 +101,10 @@ Before reporting completion, run `skill-router` to confirm this task's skill set
 
 ## Mandatory online documentation reader rule
 
-For every build, syntax, compile, type, lint, install, test, or API failure,
-use the online documentation reader, browser, or page-fetch tool to open and
-read the relevant official versioned documentation. For syntax errors, read
-the official language grammar or syntax reference. For dependency and API
-errors, read the official changelog, migration guide, API reference, or
-maintainer issue. Search snippets alone are insufficient. Do not fix from
-memory.
+For every build, syntax, compile, type, lint, install, test, runtime, or API
+failure, search the web and use the online documentation reader, browser, or
+page-fetch tool to open and read the relevant official versioned documentation.
+For syntax errors, read the official language grammar or syntax reference.
+For dependency and API errors, read the official changelog, migration guide,
+API reference, or maintainer issue. Search snippets alone are insufficient.
+Do not skip lookup for simple errors and do not fix from memory.
