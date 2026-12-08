@@ -156,6 +156,19 @@ class AgentInstructionInstallerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_registry(link)
 
+    def test_refuses_symlinked_parent_directories(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, target = root / "templates", root / "workspace"
+            self.make_templates(source)
+            target.mkdir()
+            outside = root / "outside"
+            outside.mkdir()
+            (target / ".github").symlink_to(outside, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                install(source, target)
+            self.assertFalse((outside / "copilot-instructions.md").exists())
+
     def test_refuses_malformed_markers_and_symlink_destinations(self):
         with self.assertRaises(ValueError):
             merge_content(f"{BEGIN}\nno end\n", f"{BEGIN}\nnew\n{END}\n", "AGENTS.md")
