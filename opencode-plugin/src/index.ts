@@ -99,6 +99,7 @@ export default Plugin.define({
     let checkPromise: Promise<void> | undefined
     let initialCheck: Promise<void> = Promise.resolve()
     const inFlight = new Set<string>()
+    const prompting = new Set<string>()
     const notified = new Set<string>(
       storedNotificationKeys(await ctx.storage.get("notified-sessions")),
     )
@@ -123,7 +124,7 @@ export default Plugin.define({
 
     const notifySession = async (sessionID: string, status: RepositoryStatus) => {
       const key = notificationKey(sessionID, status.remoteSha)
-      if (notified.has(key) || inFlight.has(key)) return
+      if (notified.has(key) || inFlight.has(key) || prompting.has(sessionID)) return
       inFlight.add(key)
       try {
         const delivered = await interruptAndPrompt(ctx.session, sessionID, status)
@@ -169,25 +170,30 @@ export default Plugin.define({
         event.metadata?.source === "agent-skills-sync"
       ) return
 
-      await initialCheck
-      if (checkPromise) await checkPromise
-      const status = pendingUpdate
-      if (!status) return
-
-      const key = notificationKey(event.sessionID, status.remoteSha)
-      if (notified.has(key) || inFlight.has(key)) return
-
-      inFlight.add(key)
+      prompting.add(event.sessionID)
       try {
-        event.prompt.text = `${buildUpdatePrompt(status)}\n\nOriginal user request:\n${event.prompt.text}`
-        event.metadata = {
-          ...event.metadata,
-          source: "agent-skills-sync",
-          remoteSha: status.remoteSha,
+        await initialCheck
+        if (checkPromise) await checkPromise
+        const status = pendingUpdate
+        if (!status) return
+
+        const key = notificationKey(event.sessionID, status.remoteSha)
+        if (notified.has(key) || inFlight.has(key)) return
+
+        inFlight.add(key)
+        try {
+          event.prompt.text = `${buildUpdatePrompt(status)}\n\nOriginal user request:\n${event.prompt.text}`
+          event.metadata = {
+            ...event.metadata,
+            source: "agent-skills-sync",
+            remoteSha: status.remoteSha,
+          }
+          await persistNotified(key)
+        } finally {
+          inFlight.delete(key)
         }
-        await persistNotified(key)
       } finally {
-        inFlight.delete(key)
+        prompting.delete(event.sessionID)
       }
     })
 

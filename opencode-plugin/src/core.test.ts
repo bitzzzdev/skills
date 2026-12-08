@@ -108,19 +108,6 @@ test("repository inspection fetches only into the plugin-owned ref", async () =>
   assert.ok(!calls.some((call) => call.includes("reset") || call.includes("checkout")))
 })
 
-let failures = 0
-for (const item of tests) {
-  try {
-    await item.run()
-    console.log(`PASS ${item.name}`)
-  } catch (error) {
-    failures += 1
-    console.error(`FAIL ${item.name}`, error)
-  }
-}
-
-console.log(`Completed ${tests.length} test(s), ${failures} failure(s).`)
-if (failures > 0) process.exitCode = 1
 
 
 test("interrupts an active session, waits, then sends the refresh prompt", async () => {
@@ -185,3 +172,17 @@ test("does not send a refresh prompt when the session already stopped", async ()
   assert.equal(delivered, false)
   assert.deepEqual(calls, ["interrupt"])
 })
+
+let failures = 0
+for (const item of tests) {
+  try {
+    await item.run()
+    console.log(`PASS ${item.name}`)
+  } catch (error) {
+    failures += 1
+    console.error(`FAIL ${item.name}`, error)
+  }
+}
+
+console.log(`Completed ${tests.length} test(s), ${failures} failure(s).`)
+if (failures > 0) process.exitCode = 1
