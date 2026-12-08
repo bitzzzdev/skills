@@ -99,25 +99,76 @@ untouched. Local edits inside managed skill folders are overwritten. Use
 
 ## Install project instructions
 
-Run this from the skills repository to add shared agent instructions to another project:
+Register a project workspace once:
 
     ./install.sh --workspace /path/to/project
 
-Omit the path to use the current working directory:
+Omit the path to register the current working directory:
 
     ./install.sh --workspace
 
-This installs AGENTS.md for Codex and OpenCode, CLAUDE.md for Claude Code, GEMINI.md for Gemini CLI, .github/copilot-instructions.md for GitHub Copilot, .cursor/rules/shared-skills.mdc for Cursor, and .kiro/steering/shared-skills.md for Kiro.
+The installer writes a persistent registry to
+`${XDG_CONFIG_HOME:-$HOME/.config}/agent-skills/workspaces.json`.
+The registry stores canonical workspace paths, not project contents or credentials.
+On every later run of `./install.sh`, the installer refreshes the managed
+instruction sections in every registered workspace before refreshing the
+user-level skill copies. This also happens after pulling newer skills from
+GitHub. Registering another workspace refreshes all registered workspaces.
 
-Missing files are created. Existing files are preserved and receive the shared section. Later runs replace only the section between the shared-skills markers, leaving project-specific text outside it untouched. Destination symlinks are rejected. Preview with:
-
-    ./install.sh --workspace /path/to/project --dry-run
-
-Install or refresh both user-level skills and workspace instructions:
+Install or refresh workspace instructions and user-level skills in one command:
 
     ./install.sh --all /path/to/project
 
-The workspace files tell agents to load shared skills and read selected skills in full. They cannot guarantee compliance if an agent ignores project instructions. Check the active agent's loaded-instructions view or context to confirm discovery.
+Preview changes without registering new paths or writing files:
+
+    ./install.sh --workspace /path/to/project --dry-run
+    ./install.sh --dry-run
+
+List or unregister saved workspaces:
+
+    ./install.sh --list-workspaces
+    ./install.sh --forget-workspace /path/to/project
+
+Unregistering a workspace does not delete its instruction files. Missing
+registered directories are skipped and retained in the registry so a
+temporarily disconnected or mounted workspace is not silently forgotten.
+The registry is user-local and should not be committed to project repositories.
+
+### Workspace instruction files
+
+The installer copies dedicated root supplements into each project:
+
+- `AGENTS.md`: shared bootstrap for Codex, OpenCode, Kiro, and compatible agents.
+- `OPENCODE.md`, `CODEX.md`, `COPILOT.md`, `CURSOR.md`, and `KIRO.md`: agent-specific supplements.
+- `CLAUDE.md` and `GEMINI.md`: native project context files.
+
+It also installs each agent's native instruction entry point:
+
+| Agent | Native workspace instruction |
+|---|---|
+| OpenCode | `AGENTS.md` |
+| Codex | `AGENTS.md` |
+| Claude Code | `CLAUDE.md`, with `@AGENTS.md` import |
+| Gemini CLI | `GEMINI.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` and `AGENTS.md` |
+| Cursor | `.cursor/rules/shared-skills.mdc` and `AGENTS.md` |
+| Kiro | `.kiro/steering/shared-skills.md` and `AGENTS.md` |
+
+The extra root supplements are explicitly referenced by the relevant native
+instruction file or root `AGENTS.md`. Their presence alone is not treated as
+proof that an agent automatically discovers arbitrary filenames.
+
+Missing files are created. Existing files are preserved and receive a managed
+section. Later runs replace only the section between the shared-skills markers,
+leaving project-specific text outside it untouched. Required Cursor and Kiro
+frontmatter is merged without deleting unrelated keys. Symlink destinations
+and a symlinked registry are rejected.
+
+The workspace files instruct agents to synchronize the shared skills,
+inventory all skills, select USE or SKIP with reasons, and read every selected
+`SKILL.md` plus mandatory references in full. They cannot guarantee compliance
+if an agent ignores project instructions. Confirm discovery in the active
+agent's loaded-instructions view.
 
 ## Repository workflow
 
