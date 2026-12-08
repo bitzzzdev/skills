@@ -77,3 +77,28 @@ to diagnose failures. Use `error-docs-lookup` to open and read current
 official online documentation before fixing syntax, build, dependency, or API
 errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
 pipelines and local command output are not verification evidence.
+
+
+## Software-wide functional coverage
+
+Use cli-cicd-test for every new or modified software project, not only CLI
+applications. Build a feature-to-test map for applications, websites,
+services, APIs, libraries, packages, desktop software, and mobile software.
+Every public command, exported symbol, API route, major feature, and
+important state transition needs an automated test or a documented reason
+why it cannot be automated.
+
+Provide a non-interactive CLI test runner or headless harness that exercises
+real functionality. For CLI products, cover every flag, subcommand, alias,
+invalid argument, exit code, output contract, and meaningful option
+combination. Add a safe read-only self-test or doctor command when it fits
+the product. For GUI and mobile products, use headless browser, emulator,
+simulator, API, or integration tooling instead of adding meaningless CLI
+flags.
+
+Push completed changes to the development branch without routine
+confirmation. Watch CI for the exact SHA. On every failure, read
+error-docs-lookup, search the web for the specific error, and open current
+official versioned documentation before editing. Push root-cause repairs and
+repeat the CI loop. Never claim bug-free behavior; report tested coverage and
+remaining gaps.

@@ -48,3 +48,35 @@ commands run locally.
   https://github.com/actions/setup-python
 - GitHub Actions workflow syntax and permissions:
   https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+
+
+## OpenCode live skills watcher
+
+Last checked: 2026-12-08
+
+| Component | Selected version | Reason |
+|---|---:|---|
+| OpenCode plugin SDK | 2.4.6 | Current V2 Promise plugin API used by the server plugin |
+| TypeScript | 7.0.2 | Current stable compiler used for plugin type checking |
+| @types/node | 26.6.11 | Node built-in declarations for child_process, path, os, and util |
+| oven-sh/setup-bun | v2.2.0 | Current setup action release used by GitHub Actions |
+
+The plugin uses the public OpenCode V2 Promise API. It registers a prompt
+admission hook, checks active sessions through the session list API, and uses
+the public session interrupt, wait, and prompt methods. It does not use
+private OpenCode internals or edit the user's configuration.
+
+Git checks use `execFile` with argument arrays, not a shell command string.
+The remote branch is fetched into a plugin-owned reference,
+`refs/agent-skills-sync/dev`. The checked-out branch, index, and working tree
+are not modified by the watcher.
+
+Sources:
+- OpenCode plugin overview: https://opencode.ai/docs/build/plugins/
+- OpenCode server plugin API: https://opencode.ai/docs/build/plugins/server/
+- OpenCode plugin API source: https://github.com/anomalyco/opencode/tree/dev/packages/plugin
+- OpenCode session API: https://opencode.ai/docs/build/api/
+- OpenCode plugin package: https://www.npmjs.com/package/@opencode/plugin
+- TypeScript releases: https://www.npmjs.com/package/typescript
+- Node type definitions: https://www.npmjs.com/package/@types/node
+- Bun setup action releases: https://github.com/oven-sh/setup-bun/releases

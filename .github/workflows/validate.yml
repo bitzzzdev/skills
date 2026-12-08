@@ -58,3 +58,18 @@ jobs:
         run: bash shell/test_install.sh
       - name: Test skill sync
         run: bash shell/test_sync.sh
+
+  opencode-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: oven-sh/setup-bun@v2.2.0
+      - name: Install plugin dependencies
+        working-directory: opencode-plugin
+        run: bun install --no-save
+      - name: Test plugin logic
+        working-directory: opencode-plugin
+        run: bun test
+      - name: Type check plugin
+        working-directory: opencode-plugin
+        run: bun run typecheck

@@ -1,0 +1,107 @@
+# OpenCode Agent Skills Sync
+
+This OpenCode V2 server plugin watches the shared skills repository's GitHub
+development branch. When the local clone falls behind, it interrupts active
+OpenCode sessions and submits an update prompt. Idle sessions receive the
+same notice at the start of their next user prompt.
+
+The plugin does not pull, merge, rebase, reset, or overwrite the skills
+repository. It detects the update and asks the active session to synchronize
+the repository while preserving local work.
+
+## Requirements
+
+- OpenCode with the V2 plugin API and the `@opencode/plugin` 2.4.6 API.
+- Git available on PATH.
+- A local clone of `https://github.com/bitzzzdev/skills.git`.
+- The local clone must have an `origin` pointing to the GitHub source or
+  the GitLab mirror, and a local `dev` branch.
+
+## Install from a local checkout
+
+Add the plugin directory to the OpenCode configuration file. Use the actual
+absolute path to this repository and its local skills clone:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "/absolute/path/to/skills/opencode-plugin",
+      "options": {
+        "repositoryPath": "/absolute/path/to/skills",
+        "branch": "dev",
+        "intervalSeconds": 120
+      }
+    }
+  ]
+}
+```
+
+You can omit `repositoryPath` when the current OpenCode project is itself the
+skills repository. You can also set `AGENT_SKILLS_REPO` in the environment
+instead of configuring the path in OpenCode.
+
+Restart OpenCode after adding the plugin. Confirm that its startup log contains
+the `agent-skills-sync` watcher message.
+
+## Behavior
+
+- Checks GitHub `bitzzzdev/skills` branch `dev` at startup and on a timer.
+- Defaults to a 120 second interval. The configured interval is clamped to
+  30 seconds through 3600 seconds.
+- Fetches the remote branch into the plugin-owned
+  `refs/agent-skills-sync/dev` reference. It does not change the checked-out
+  branch, index, or working tree.
+- Compares the local `dev` branch with the fetched remote commit using Git
+  ancestry, so local commits ahead of the remote do not create false alerts.
+- Checks the current OpenCode location for active sessions.
+- Interrupts active sessions, waits for them to stop, then submits an
+  explicit update prompt with the local and remote commit IDs.
+- Prepends the update prompt to the next user message in idle sessions.
+- Tracks notifications by session and remote commit, avoiding repeated
+  prompts for the same update.
+- Stores pending update state in OpenCode plugin storage so it survives a
+  plugin reload.
+
+The injected prompt tells the session to stop using stale instructions,
+inspect local changes, fetch GitHub `dev`, preserve work, refresh installed
+skills, rerun skill-router, update skill-recall, and resume the original task.
+It explicitly forbids destructive synchronization and production promotion.
+
+## Options
+
+| Option | Default | Description |
+|---|---:|---|
+| `repositoryPath` | Auto-detect | Absolute or home-relative path to the local skills clone |
+| `branch` | `dev` | Local and remote branch to compare |
+| `intervalSeconds` | `120` | Poll interval, clamped to 30 through 3600 seconds |
+
+The remote source is intentionally fixed to GitHub
+`https://github.com/bitzzzdev/skills.git`. GitLab is accepted only as the
+clone's configured origin, not as the update source.
+
+## Development
+
+```sh
+bun install --no-save
+bun test
+bun run typecheck
+```
+
+The repository GitHub Actions workflow runs the same tests and type check.
+No test command is run during plugin startup.
+
+## Limitations
+
+- The plugin requires the local shared skills clone. A copied user-level
+  skills directory is not enough because it has no Git history to compare.
+- If the local `dev` branch is missing, the repository is dirty, or the
+  histories have diverged, the prompt asks the session to inspect and resolve
+  the state without discarding work. The plugin never performs that repair.
+- Active sessions are interrupted at the next poll after an update is detected.
+  Idle sessions are not awakened automatically.
+- OpenCode must be running for checks to occur. This is not a background
+  operating-system service.
+- The plugin uses OpenCode's public V2 session, prompt, and event APIs. It does
+  not edit the user's OpenCode configuration or install itself automatically.

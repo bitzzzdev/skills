@@ -73,3 +73,19 @@ history.
 
 Before reporting completion, run `skill-router` and re-check the USE/SKIP
 decision. Read any newly relevant skill's complete instructions.
+
+
+## Automatic development push and repair loop
+
+The user's standing instruction pre-authorizes routine commits and pushes
+to the configured development branch. Do not ask whether to push completed
+work or a repair.
+
+After each push, identify the workflow run for the exact full SHA, wait for
+all required jobs, and inspect their logs. On every failure, read
+error-docs-lookup, search the web for the exact error, and open official
+versioned documentation before editing. Use issue-research and debug-and-fix
+where applicable. Repair the root cause, add regression coverage, push the
+repair, and watch the new SHA. Repeat until all required checks pass or a
+genuine external blocker is proven. Never disable or weaken tests to obtain
+a green result.

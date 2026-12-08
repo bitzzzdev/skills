@@ -1,5 +1,4 @@
----
-name: skill-router
+| error-docs-lookup | USE | Every build, compile, syntax, type, lint, install, test, runtime, and CI failure. Always search the web for the specific versioned error and open official documentation before editing. |new or modified software project, including apps, websites, services, APIs, libraries, packages, desktop and mobile software, and CLI tools. Ensure CI exists and map every public behavior to automated functional coverage through CLI or headless harnesses. |name: skill-router
 description: Selects and loads the right skills for a task automatically. Run it by default at the start of every non-trivial task, whenever the user tags or mentions skill-router, and whenever scope, framework, files, or failure type changes. It inventories every available skill, marks the relevant ones USE, and loads them without the user naming any skill. This is the universal skill selector, not production-ready.
 ---
 

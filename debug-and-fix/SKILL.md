@@ -94,3 +94,14 @@ to diagnose failures. Use `error-docs-lookup` to open and read current
 official online documentation before fixing syntax, build, dependency, or API
 errors. Push root-cause repairs to dev and re-watch each new SHA. GitLab mirror
 pipelines and local command output are not verification evidence.
+
+
+## Mandatory documentation lookup for every failure
+
+For every build, compile, syntax, type, lint, install, test, runtime, or CI
+failure, read error-docs-lookup before editing. Always search the web for the
+specific error, including apparently simple syntax or configuration errors.
+Open and read the relevant official versioned documentation, language
+reference, changelog, migration guide, or maintainer issue. Search snippets
+and remembered APIs are not sufficient evidence. Preserve the broken feature
+and its registration points while fixing the root cause.
