@@ -86,6 +86,28 @@ the `agent-skills-sync` watcher message.
 - Stores pending update state in OpenCode plugin storage so it survives a
   plugin reload.
 
+## CI watcher
+
+- Watches GitHub Actions for the shared skills repository `dev` branch at each
+  poll, at most once every 5 minutes, to stay within GitHub's unauthenticated
+  API rate limit.
+- Only GitHub Actions in `bitzzzdev/skills` is the CI source; GitLab is a
+  mirror and is never consulted for CI status.
+- Detects when a completed run changes from green to red.
+- Interrupts active sessions and sends a CI failure prompt naming the run,
+  commit, branch, URL, and failing job.
+- Prepends the CI failure notice to the next user message in idle sessions.
+- Tracks notifications by session and CI run ID, avoiding repeated prompts for
+  the same failing run.
+- Stores the last seen run and conclusion in plugin storage so it survives a
+  reload and does not re-alert for an already-seen red run.
+- Clears the pending failure when a later run completes successfully.
+- The injected CI prompt tells the session to stop pushing to dev while CI is
+  red, read the failing job logs, use error-docs-lookup, debug-and-fix,
+  issue-research, systematic-issue-sweep, testing-strategy, and code-review,
+  fix on dev, push to dev, watch the exact SHA until CI passes, and promote to
+  main only after CI passes and deploy-checklist is complete.
+
 The injected prompt tells the session to stop using stale instructions,
 inspect local changes, fetch GitHub `dev`, preserve work, refresh installed
 skills, rerun skill-router, update skill-recall, and resume the original task.

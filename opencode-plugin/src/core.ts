@@ -59,6 +59,116 @@ export function parseIntervalSeconds(value: unknown): number {
   return Math.min(3600, Math.max(30, Math.floor(value)))
 }
 
+export interface CIRun {
+  id: number
+  runNumber: number
+  headSha: string
+  headBranch: string
+  status: string
+  conclusion: string | null
+  url: string
+}
+
+export interface CIState {
+  lastRunId: number | undefined
+  lastConclusion: string | null | undefined
+  failing: boolean
+}
+
+export interface CIFailedJob {
+  name: string
+  conclusion: string | null
+}
+
+const GITHUB_API = "https://api.github.com"
+
+export function repositoryOwnerRepo(remoteUrl: string): { owner: string; repo: string } | undefined {
+  const remote = normalizeRemote(remoteUrl)
+  const match = remote.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)$/)
+  if (!match) return undefined
+  return { owner: match[1], repo: match[2] }
+}
+
+export async function fetchJSON(input: string): Promise<unknown> {
+  const response = await fetch(input, {
+    headers: { "User-Agent": "opencode-agent-skills-sync" },
+  })
+  if (!response.ok) throw new Error(`GitHub API ${response.status}: ${response.statusText}`)
+  return response.json()
+}
+
+export async function fetchLatestCIRun(owner: string, repo: string, branch: string): Promise<CIRun | undefined> {
+  const data = await fetchJSON(
+    `${GITHUB_API}/repos/${owner}/${repo}/actions/runs?branch=${encodeURIComponent(branch)}&per_page=1`
+  )
+  const runs = (data as { workflow_runs?: unknown[] }).workflow_runs
+  if (!Array.isArray(runs) || runs.length === 0) return undefined
+  const run = runs[0] as Record<string, unknown>
+  return {
+    id: Number(run.id),
+    runNumber: Number(run.run_number),
+    headSha: String(run.head_sha ?? ""),
+    headBranch: String(run.head_branch ?? ""),
+    status: String(run.status ?? ""),
+    conclusion: run.conclusion === null || run.conclusion === undefined ? null : String(run.conclusion),
+    url: String(run.html_url ?? ""),
+  }
+}
+
+export async function fetchCIJobs(
+  owner: string,
+  repo: string,
+  runId: number
+): Promise<CIFailedJob[]> {
+  const data = await fetchJSON(`${GITHUB_API}/repos/${owner}/${repo}/actions/runs/${runId}/jobs`)
+  const jobs = (data as { jobs?: unknown[] }).jobs
+  if (!Array.isArray(jobs)) return []
+  return jobs.map((job) => ({
+    name: String((job as Record<string, unknown>).name ?? ""),
+    conclusion: job.conclusion === null || job.conclusion === undefined ? null : String(job.conclusion),
+  }))
+}
+
+export function isCICompleted(run: Pick<CIRun, "status">): boolean {
+  return run.status === "completed"
+}
+
+export function isCIFailed(run: Pick<CIRun, "status", "conclusion">): boolean {
+  return run.status === "completed" && run.conclusion === "failure"
+}
+
+export function isCISuccess(run: Pick<CIRun, "status", "conclusion">): boolean {
+  return run.status === "completed" && run.conclusion === "success"
+}
+
+export function ciNotificationKey(sessionID: string, runId: number): string {
+  return `${sessionID}:ci:${runId}`
+}
+
+export function buildCIFailurePrompt(run: CIRun, failedJob: CIFailedJob | undefined): string {
+  const jobLine = failedJob
+    ? `Failed job: ${failedJob.name} (conclusion: ${failedJob.conclusion ?? "unknown"})`
+    : "Failed job: could not read job details"
+  return [
+    "[SHARED SKILLS CI FAILURE]",
+    "GitHub Actions CI is failing on the shared skills repository dev branch.",
+    `Run: ${run.url}`,
+    `Commit: ${run.headSha} (run ${run.runNumber}, branch ${run.headBranch}).`,
+    jobLine,
+    "Required recovery:",
+    "1. Stop pushing new work to dev while CI is red.",
+    "2. Read the failing CI job logs using error-docs-lookup and the exact failure text.",
+    "3. Use debug-and-fix and issue-research to find the root cause.",
+    "4. Use systematic-issue-sweep to check the same defect pattern does not recur elsewhere.",
+    "5. Use testing-strategy to add regression coverage that fails before the fix and passes after.",
+    "6. Use code-review to review the fix before pushing.",
+    "7. Fix on dev, push to dev, then watch GitHub Actions for the exact SHA until CI passes.",
+    "8. Promote to prod (main) only after CI passes and deploy-checklist is complete.",
+    "Do not change production branches while CI is failing.",
+    "[/SHARED SKILLS CI FAILURE]",
+  ].join("\n")
+}
+
 export function normalizeRemote(value: string): string {
   return value
     .trim()
@@ -181,6 +291,26 @@ export async function interruptAndPrompt(
     metadata: {
       source: "agent-skills-sync",
       remoteSha: status.remoteSha,
+    },
+  })
+  return true
+}
+
+export async function interruptAndPromptCI(
+  session: SessionPromptClient,
+  sessionID: string,
+  run: CIRun,
+  failedJob: CIFailedJob | undefined,
+): Promise<boolean> {
+  const result = await session.interrupt({ sessionID, resume: false })
+  if (!result.interrupted) return false
+  await session.wait({ sessionID })
+  await session.prompt({
+    sessionID,
+    text: buildCIFailurePrompt(run, failedJob),
+    metadata: {
+      source: "agent-skills-sync",
+      remoteSha: run.headSha,
     },
   })
   return true

@@ -7,14 +7,22 @@ import { promisify } from "node:util"
 import { Plugin } from "@opencode/plugin"
 import {
   buildUpdatePrompt,
-  inspectRepository,
+  buildCIFailurePrompt,
+  ciNotificationKey,
   interruptAndPrompt,
+  interruptAndPromptCI,
+  inspectRepository,
+  isCIFailed,
   isOutdated,
   isRepositoryStatus,
   isSessionRunning,
   isSkillsRepositoryRemote,
   notificationKey,
   parseIntervalSeconds,
+  fetchLatestCIRun,
+  fetchCIJobs,
+  type CIState,
+  type CIFailedJob,
   type RepositoryStatus,
 } from "./core"
 
@@ -24,6 +32,7 @@ const execFileAsync = promisify(execFile)
 const DEFAULT_REMOTE = "https://github.com/bitzzzdev/skills.git"
 const DEFAULT_BRANCH = "dev"
 const INTERNAL_MARKER = "[SHARED SKILLS UPDATE REQUIRED]"
+const CI_INTERVAL_SECONDS = 300
 
 async function runGit(cwd: string, args: readonly string[]): Promise<string> {
   const result = await execFileAsync("git", ["-C", cwd, ...args], {
@@ -117,6 +126,36 @@ export default Plugin.define({
     const notified = new Set<string>(
       storedNotificationKeys(await ctx.storage.get("notified-sessions")),
     )
+    const ciNotified = new Set<string>(
+      storedNotificationKeys(await ctx.storage.get("ci-notified-sessions")),
+    )
+    let ciState: CIState | undefined
+    const savedCI = await ctx.storage.get("ci-state")
+    const decodedCI = typeof savedCI === "string"
+      ? (() => {
+          try { return JSON.parse(savedCI) as unknown } catch { return undefined }
+        })()
+      : savedCI
+    if (typeof decodedCI === "object" && decodedCI !== null) {
+      const item = decodedCI as Record<string, unknown>
+      const lastRunId =
+        typeof item.lastRunId === "number" ? item.lastRunId : undefined
+      const lastConclusion =
+        item.lastConclusion === null || item.lastConclusion === undefined
+          ? undefined
+          : typeof item.lastConclusion === "string"
+            ? item.lastConclusion
+            : undefined
+      ciState = {
+        lastRunId,
+        lastConclusion,
+        failing: typeof item.failing === "boolean" ? item.failing : false,
+      }
+    }
+    let ciPending: { run: import("./core").CIRun; failedJob: import("./core").CIFailedJob | undefined } | undefined
+    let lastCiCheckAt = 0
+    const savedCiCheck = await ctx.storage.get("ci-last-check-at")
+    if (typeof savedCiCheck === "number") lastCiCheckAt = savedCiCheck
 
     const savedPending = await ctx.storage.get("pending-update")
     const decodedPending = typeof savedPending === "string"
@@ -151,6 +190,67 @@ export default Plugin.define({
       }
     }
 
+    const persistCINotified = async (key: string) => {
+      ciNotified.add(key)
+      while (ciNotified.size > 1000) {
+        const oldest = ciNotified.values().next().value
+        if (oldest === undefined) break
+        ciNotified.delete(oldest)
+      }
+      await ctx.storage.set("ci-notified-sessions", [...ciNotified])
+    }
+
+    const notifyCIFailure = async (sessionID: string, run: import("./core").CIRun, failedJob: import("./core").CIFailedJob | undefined) => {
+      const key = ciNotificationKey(sessionID, run.id)
+      if (ciNotified.has(key) || inFlight.has(key) || prompting.has(sessionID)) return
+      inFlight.add(key)
+      try {
+        const delivered = await interruptAndPromptCI(ctx.session, sessionID, run, failedJob)
+        if (!delivered) return
+        await persistCINotified(key)
+      } catch (error) {
+        console.warn("[agent-skills-sync] Could not deliver the CI failure prompt:", error)
+      } finally {
+        inFlight.delete(key)
+      }
+    }
+
+    const checkCI = async (): Promise<void> => {
+      try {
+        const now = Date.now()
+        if (now - lastCiCheckAt < CI_INTERVAL_SECONDS * 1000) return
+        lastCiCheckAt = now
+        await ctx.storage.set("ci-last-check-at", lastCiCheckAt)
+        const origin = await runGit(repositoryPath, ["remote", "get-url", "origin"])
+        const parsed = repositoryOwnerRepo(origin)
+        if (!parsed) return
+        const run = await fetchLatestCIRun(parsed.owner, parsed.repo, branch)
+        if (!run) return
+
+        const previous = ciState
+        ciState = {
+          lastRunId: run.id,
+          lastConclusion: run.conclusion,
+          failing: isCIFailed(run),
+        }
+        await ctx.storage.set("ci-state", JSON.stringify(ciState))
+
+        if (run.status === "completed" && run.id !== (previous?.lastRunId ?? -1)) {
+          if (isCIFailed(run)) {
+            const jobs = await fetchCIJobs(parsed.owner, parsed.repo, run.id)
+            const failedJob = jobs.find((job) => job.conclusion === "failure") ?? jobs[0]
+            ciPending = { run, failedJob }
+            const sessions = await listActiveSessions(ctx, ctx.location.directory)
+            for (const session of sessions) await notifyCIFailure(session.id, run, failedJob)
+          } else {
+            ciPending = undefined
+          }
+        }
+      } catch (error) {
+        console.warn("[agent-skills-sync] CI watcher check failed; it will retry:", error)
+      }
+    }
+
     const refresh = async () => {
       if (checkPromise) return checkPromise
       const current = (async () => {
@@ -159,15 +259,19 @@ export default Plugin.define({
           if (!isOutdated(status)) {
             pendingUpdate = undefined
             await ctx.storage.remove("pending-update")
-            return
+          } else {
+            pendingUpdate = status
+            await ctx.storage.set("pending-update", JSON.stringify(status))
+            const sessions = await listActiveSessions(ctx, ctx.location.directory)
+            for (const session of sessions) await notifySession(session.id, status)
           }
-
-          pendingUpdate = status
-          await ctx.storage.set("pending-update", JSON.stringify(status))
-          const sessions = await listActiveSessions(ctx, ctx.location.directory)
-          for (const session of sessions) await notifySession(session.id, status)
         } catch (error) {
           console.warn("[agent-skills-sync] Update check failed; it will retry:", error)
+        }
+        try {
+          await checkCI()
+        } catch (error) {
+          console.warn("[agent-skills-sync] CI watcher check failed; it will retry:", error)
         }
       })()
       checkPromise = current
@@ -188,23 +292,43 @@ export default Plugin.define({
       try {
         await initialCheck
         if (checkPromise) await checkPromise
+
         const status = pendingUpdate
-        if (!status) return
-
-        const key = notificationKey(event.sessionID, status.remoteSha)
-        if (notified.has(key) || inFlight.has(key)) return
-
-        inFlight.add(key)
-        try {
-          event.prompt.text = `${buildUpdatePrompt(status)}\n\nOriginal user request:\n${event.prompt.text}`
-          event.metadata = {
-            ...event.metadata,
-            source: "agent-skills-sync",
-            remoteSha: status.remoteSha,
+        if (status) {
+          const key = notificationKey(event.sessionID, status.remoteSha)
+          if (!notified.has(key) && !inFlight.has(key)) {
+            inFlight.add(key)
+            try {
+              event.prompt.text = `${buildUpdatePrompt(status)}\n\nOriginal user request:\n${event.prompt.text}`
+              event.metadata = {
+                ...event.metadata,
+                source: "agent-skills-sync",
+                remoteSha: status.remoteSha,
+              }
+              await persistNotified(key)
+            } finally {
+              inFlight.delete(key)
+            }
           }
-          await persistNotified(key)
-        } finally {
-          inFlight.delete(key)
+        }
+
+        const pending = ciPending
+        if (pending) {
+          const key = ciNotificationKey(event.sessionID, pending.run.id)
+          if (!ciNotified.has(key) && !inFlight.has(key)) {
+            inFlight.add(key)
+            try {
+              event.prompt.text = `${buildCIFailurePrompt(pending.run, pending.failedJob)}\n\nOriginal user request:\n${event.prompt.text}`
+              event.metadata = {
+                ...event.metadata,
+                source: "agent-skills-sync",
+                remoteSha: pending.run.headSha,
+              }
+              await persistCINotified(key)
+            } finally {
+              inFlight.delete(key)
+            }
+          }
         }
       } finally {
         prompting.delete(event.sessionID)
@@ -219,7 +343,7 @@ export default Plugin.define({
     initialCheck = refresh()
 
     console.info(
-      `[agent-skills-sync] Watching GitHub ${branch} from ${repositoryPath} every ${parseIntervalSeconds(options.intervalSeconds)}s.`,
+      `[agent-skills-sync] Watching GitHub ${branch} from ${repositoryPath} every ${parseIntervalSeconds(options.intervalSeconds)}s (CI checks at most every ${CI_INTERVAL_SECONDS}s).`,
     )
 
     return () => clearInterval(timer)

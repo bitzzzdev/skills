@@ -1,8 +1,13 @@
 import assert from "node:assert/strict"
 import {
   buildUpdatePrompt,
-  inspectRepository,
+  buildCIFailurePrompt,
+  ciNotificationKey,
   interruptAndPrompt,
+  interruptAndPromptCI,
+  isCICompleted,
+  isCIFailed,
+  isCISuccess,
   isOutdated,
   isSessionRunning,
   isSkillsRepositoryRemote,
@@ -10,6 +15,7 @@ import {
   normalizeRemote,
   parseAheadBehind,
   parseIntervalSeconds,
+  type CIRun,
 } from "./core"
 
 type Test = { name: string; run: () => void | Promise<void> }
@@ -168,6 +174,105 @@ test("does not send a refresh prompt when the session already stopped", async ()
     behind: 1,
     dirty: false,
   })
+
+  assert.equal(delivered, false)
+  assert.deepEqual(calls, ["interrupt"])
+})
+
+test("detects CI completed, failed, and success states", () => {
+  assert.equal(isCICompleted({ status: "completed" }), true)
+  assert.equal(isCICompleted({ status: "queued" }), false)
+  assert.equal(isCIFailed({ status: "completed", conclusion: "failure" }), true)
+  assert.equal(isCIFailed({ status: "completed", conclusion: "success" }), false)
+  assert.equal(isCIFailed({ status: "in_progress", conclusion: null }), false)
+  assert.equal(isCISuccess({ status: "completed", conclusion: "success" }), true)
+  assert.equal(isCISuccess({ status: "completed", conclusion: "failure" }), false)
+})
+
+test("builds the CI failure prompt with run and failed job", () => {
+  const prompt = buildCIFailurePrompt(
+    {
+      id: 42,
+      runNumber: 7,
+      headSha: "abc123def456",
+      headBranch: "dev",
+      status: "completed",
+      conclusion: "failure",
+      url: "https://github.com/bitzzzdev/skills/actions/runs/42",
+    },
+    {
+      name: "validate (3.12)",
+      conclusion: "failure",
+    }
+  )
+  assert.match(prompt, /SHARED SKILLS CI FAILURE/)
+  assert.match(prompt, /validate \(3\.12\)/)
+  assert.match(prompt, /GitHub Actions CI is failing/)
+  assert.match(prompt, /actions\/runs\/42/)
+  assert.match(prompt, /Commit: abc123def456/)
+  assert.match(prompt, /Stop pushing new work to dev while CI is red/)
+  assert.match(prompt, /error-docs-lookup/)
+  assert.match(prompt, /promote to prod \(main\) only after CI passes/)
+})
+
+test("keys CI notifications by session and run id", () => {
+  assert.notEqual(ciNotificationKey("session-a", 1), ciNotificationKey("session-a", 2))
+  assert.notEqual(ciNotificationKey("session-a", 1), ciNotificationKey("session-b", 1))
+})
+
+test("interrupts an active session for CI failure, waits, then sends the CI prompt", async () => {
+  const calls: string[] = []
+  let promptText = ""
+  const run: CIRun = {
+    id: 9,
+    runNumber: 3,
+    headSha: "remote-sha",
+    headBranch: "dev",
+    status: "completed",
+    conclusion: "failure",
+    url: "https://github.com/bitzzzdev/skills/actions/runs/9",
+  }
+  const delivered = await interruptAndPromptCI({
+    interrupt: async (input) => {
+      calls.push(`interrupt:${input.resume}`)
+      return { interrupted: true }
+    },
+    wait: async () => {
+      calls.push("wait")
+    },
+    prompt: async (input) => {
+      calls.push("prompt")
+      promptText = input.text
+    },
+  }, "session-a", run, { name: "validate", conclusion: "failure" })
+
+  assert.equal(delivered, true)
+  assert.deepEqual(calls, ["interrupt:false", "wait", "prompt"])
+  assert.match(promptText, /SHARED SKILLS CI FAILURE/)
+})
+
+test("does not send CI prompt when the session already stopped", async () => {
+  const calls: string[] = []
+  const delivered = await interruptAndPromptCI({
+    interrupt: async () => {
+      calls.push("interrupt")
+      return { interrupted: false }
+    },
+    wait: async () => {
+      calls.push("wait")
+    },
+    prompt: async () => {
+      calls.push("prompt")
+    },
+  }, "session-a", {
+    id: 9,
+    runNumber: 3,
+    headSha: "remote-sha",
+    headBranch: "dev",
+    status: "completed",
+    conclusion: "failure",
+    url: "https://github.com/bitzzzdev/skills/actions/runs/9",
+  }, undefined)
 
   assert.equal(delivered, false)
   assert.deepEqual(calls, ["interrupt"])
