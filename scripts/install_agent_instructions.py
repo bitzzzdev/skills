@@ -21,8 +21,11 @@ FILES = (
 
 
 def default_registry() -> Path:
-    base = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))).expanduser()
-    return base / "agent-skills" / "workspaces.json"
+    configured = os.environ.get("XDG_CONFIG_HOME", "").strip()
+    candidate = Path(configured).expanduser() if configured else Path.home() / ".config"
+    if not candidate.is_absolute():
+        candidate = Path.home() / ".config"
+    return candidate / "agent-skills" / "workspaces.json"
 
 
 def template_parts(content: str, relative: str) -> tuple[str, str, str]:

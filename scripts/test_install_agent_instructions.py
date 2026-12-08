@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from install_agent_instructions import BEGIN, END, FILES, install, load_registry, merge_content
+from install_agent_instructions import BEGIN, END, FILES, default_registry, install, load_registry, merge_content
 
 
 class AgentInstructionInstallerTests(unittest.TestCase):
@@ -127,6 +129,18 @@ class AgentInstructionInstallerTests(unittest.TestCase):
             self.assertFalse(target.exists())
             self.assertFalse(registry.exists())
             self.assertIn("would-register:", result.stdout)
+
+    def test_registry_respects_xdg_config_home_and_falls_back_when_invalid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            custom = home / "custom-config"
+            with patch("install_agent_instructions.Path.home", return_value=home):
+                with patch.dict(os.environ, {"XDG_CONFIG_HOME": str(custom)}):
+                    self.assertEqual(default_registry(), custom / "agent-skills/workspaces.json")
+                with patch.dict(os.environ, {"XDG_CONFIG_HOME": ""}):
+                    self.assertEqual(default_registry(), home / ".config/agent-skills/workspaces.json")
+                with patch.dict(os.environ, {"XDG_CONFIG_HOME": "relative-config"}):
+                    self.assertEqual(default_registry(), home / ".config/agent-skills/workspaces.json")
 
     def test_registry_rejects_invalid_data_and_symlinks(self):
         with tempfile.TemporaryDirectory() as tmp:
