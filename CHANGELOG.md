@@ -4,6 +4,7 @@
 
 ### Added
 - Added an OpenCode V2 server plugin that watches the authoritative GitHub skills branch and interrupts active sessions with a refresh prompt when the local clone falls behind. Idle sessions receive the notice with their next prompt.
+- Added `./install.sh --opencode-plugin` to install or refresh the watcher in OpenCode's global plugin discovery directory without editing OpenCode configuration. The installer stores the local skills checkout path for the plugin.
 
 ### Changed
 - Expanded cli-cicd-test from CLI-focused checks into a software-wide CI and functional testing workflow covering apps, websites, services, APIs, libraries, desktop and mobile software, and CLI tools.

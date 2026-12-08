@@ -39,6 +39,8 @@ jobs:
           scripts/audit.py
           scripts/install_agent_instructions.py
           scripts/test_install_agent_instructions.py
+          scripts/install_opencode_plugin.py
+          scripts/test_install_opencode_plugin.py
           agent-self-awareness/scripts/detect_model.py
           context-search/scripts/find_agent_sessions.py
           human-writing/scripts/scan.py
@@ -46,7 +48,7 @@ jobs:
       - name: Test writing scanner
         run: python -m unittest discover -s human-writing/scripts -p 'test_*.py' -v
       - name: Test workspace instruction installer
-        run: python -m unittest discover -s scripts -p 'test_install_agent_instructions.py' -v
+        run: python -m unittest discover -s scripts -p 'test_install_*.py' -v
       - name: Check changed writing
         run: python scripts/check_changed_writing.py
       - name: Check shell syntax
