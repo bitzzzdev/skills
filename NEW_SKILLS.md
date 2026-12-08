@@ -67,3 +67,13 @@ ci-watch and cli-cicd-test are mandatory for software changes. Run all builds,
 installs, tests, type checks, lint checks, and runtime checks in GitHub Actions
 on dev, never locally. Watch the exact SHA and repair failures through new dev
 commits. GitLab mirrors do not replace GitHub Actions validation.
+
+
+## Expanded software CI and functional testing
+
+I expanded `cli-cicd-test` to cover every software project, not only CLI
+programs. It now requires a feature-to-test map, CI on development pushes,
+automated tests for every public behavior, and a non-interactive CLI or
+headless test harness. CLI products must exercise all commands and flags.
+GUI and mobile products use headless browser, emulator, API, or integration
+tooling instead of meaningless flags.

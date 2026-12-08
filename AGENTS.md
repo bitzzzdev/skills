@@ -44,7 +44,7 @@ Do not force a todo file for trivial work. For substantial work, maintain the re
 
 ## Universal build-failure documentation gate
 
-Whenever a build, compile, type-check, lint, install, test, or CI command fails, every model tier must load and follow `error-docs-lookup/SKILL.md` before applying a fix. This rule overrides the lighter frontier execution mode. Use `debug-and-fix/SKILL.md` as well when root-cause debugging is needed. A trivial syntax typo may not need an external web search, but the mandatory skill must still be read and its failure-capture and verification steps followed. Never fix a build failure from model memory alone.
+Whenever a build, compile, syntax, type-check, lint, install, test, runtime, or CI command fails, every model tier must load and follow `error-docs-lookup/SKILL.md` before applying a fix. Always search the web for the specific error, including simple syntax and configuration errors, and open the relevant official versioned documentation, language reference, changelog, migration guide, or maintainer issue. Use `debug-and-fix/SKILL.md` and `issue-research/SKILL.md` where applicable. Never fix a failure from model memory or search snippets alone.
 
 ## Non-frontier code search
 
@@ -71,3 +71,39 @@ issue, load `error-docs-lookup` and use an online documentation reader to
 open and read actual official versioned docs, syntax references, changelogs,
 or migration guides before fixing. Search snippets and model memory alone are
 not sufficient.
+
+
+## Automatic development pushes and CI repair
+
+The user's standing instruction pre-authorizes routine commits and pushes of
+completed work to the configured development branch. Do not ask whether to
+push. For this repository, GitHub `bitzzzdev/skills` branch `dev` is the
+source of truth and GitLab is a content mirror.
+
+After every push, identify the workflow run for the exact commit SHA, wait
+for every required job, and inspect failures and logs. If any check fails,
+read `error-docs-lookup/SKILL.md`, search the web for the exact error, and
+open official versioned documentation before editing. Fix the root cause,
+add regression coverage, push the repair to dev, and repeat the CI watch for
+the new SHA until all required checks pass or an external blocker is proven.
+Never stop to ask permission for routine development pushes or CI repairs.
+Never disable tests, remove features, or weaken assertions to make CI green.
+
+Production promotion, destructive changes, force pushes, history rewrites,
+and protected infrastructure operations remain separately authorized.
+
+## Mid-session user instruction changes
+
+A new explicit user instruction takes effect as soon as it is received,
+including when it changes the scope or supersedes an earlier rule during an
+active session. At the next turn or tool-action boundary, stop the superseded
+plan, convert the instruction into an acceptance criterion, re-read the
+affected root and agent-specific instructions, rerun skill-router when scope
+changes, read every newly relevant skill and required reference, and update
+the skill-recall state before continuing.
+
+Repeat the refresh after compaction, resume, model or harness switch, and
+before each new implementation phase, commit, push, or completion report.
+Never ask the user to repeat a requirement already given. Do not claim that a
+host hot-reloaded a file unless the host confirms it. Apply new instructions
+at the first boundary after they arrive.
