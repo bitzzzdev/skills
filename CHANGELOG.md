@@ -7,6 +7,7 @@
 
 
 ### Added
+- Added workspace instruction templates and an installer mode for AGENTS.md, Claude Code, Gemini CLI, GitHub Copilot, Cursor, and Kiro. Existing project-specific text is preserved during refresh.
 - Added modrinth-rules, a skill that guides an agent to check a Minecraft mod
   project against Modrinth's Content Rules and Terms of Use before publishing,
   with a focus on generative AI usage (Section 6 disclosure and prohibited

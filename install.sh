@@ -1,62 +1,56 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-ROOT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TARGETS=(
-    "$HOME/.agents/skills"
-    "$HOME/.claude/skills"
-    "$HOME/.kiro/skills"
-)
+ROOT_DIR="$(cd -P "$(dirname "$0")" && pwd)"
 DRY_RUN=0
-
-if [[ "${1:-}" == "--dry-run" && $# -eq 1 ]]; then
-    DRY_RUN=1
-elif (($#)); then
-    echo "Usage: ./install.sh [--dry-run]" >&2
-    exit 2
+WORKSPACE=""
+MODE="skills"
+while (($#)); do
+  case "$1" in
+    --dry-run) DRY_RUN=1; shift ;;
+    --workspace)
+      MODE="workspace"; shift
+      if (($#)) && [[ "$1" != --* ]]; then WORKSPACE="$1"; shift; else WORKSPACE="$PWD"; fi
+      ;;
+    --all)
+      MODE="all"; shift
+      if (($#)) && [[ "$1" != --* ]]; then WORKSPACE="$1"; shift; else WORKSPACE="$PWD"; fi
+      ;;
+    *) printf 'Usage: ./install.sh [--dry-run] [--workspace [PATH] | --all [PATH]]\n' >&2; exit 2 ;;
+  esac
+done
+if [[ "$MODE" == "workspace" || "$MODE" == "all" ]]; then
+  if [[ -z "$WORKSPACE" ]]; then WORKSPACE="$PWD"; fi
+  if ((DRY_RUN)); then
+    python3 "$ROOT_DIR/scripts/install_agent_instructions.py" --source "$ROOT_DIR/agent-instructions" --target "$WORKSPACE" --dry-run
+  else
+    python3 "$ROOT_DIR/scripts/install_agent_instructions.py" --source "$ROOT_DIR/agent-instructions" --target "$WORKSPACE"
+  fi
 fi
-
+if [[ "$MODE" == "workspace" ]]; then exit 0; fi
 shopt -s nullglob
-SKILL_FILES=("$ROOT_DIR"/*/SKILL.md)
-
-if (("${#SKILL_FILES[@]}" == 0)); then
-    echo "No skill directories containing SKILL.md found in $ROOT_DIR" >&2
-    exit 1
-fi
-
 copied=0
 replaced=0
-
-for target in "${TARGETS[@]}"; do
-    if ((DRY_RUN)); then
-        printf 'Target: %s\n' "$target"
-    else
-        mkdir -p "$target"
-    fi
-
-    for skill_file in "${SKILL_FILES[@]}"; do
-        skill_dir="$(dirname "$skill_file")"
-        skill_name="$(basename "$skill_dir")"
-        destination="$target/$skill_name"
-
-        if ((DRY_RUN)); then
-            if [[ -e "$destination" || -L "$destination" ]]; then
-                printf 'Would remove existing skill: %s\n' "$destination"
-            fi
-            printf 'Would copy %s to %s\n' "$skill_dir" "$target/"
-            continue
-        fi
-
-        if [[ -e "$destination" || -L "$destination" ]]; then
-            rm -rf -- "$destination"
-            ((replaced += 1))
-        fi
-
-        cp -R -- "$skill_dir" "$target/"
-        ((copied += 1))
-    done
+skill_count=0
+for skill_file in "$ROOT_DIR"/*/SKILL.md; do
+  [[ -f "$skill_file" ]] || continue
+  skill_count=$((skill_count + 1))
 done
-
-printf '\nSkills found: %d\n' "${#SKILL_FILES[@]}"
-printf 'Skill copies installed: %d\n' "$copied"
-printf 'Existing skill folders replaced: %d\n' "$replaced"
+if ((skill_count == 0)); then echo "No skill directories containing SKILL.md found in $ROOT_DIR" >&2; exit 1; fi
+for target in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.kiro/skills"; do
+  if ((DRY_RUN)); then printf 'Target: %s\n' "$target"; else mkdir -p "$target"; fi
+  for skill_file in "$ROOT_DIR"/*/SKILL.md; do
+    [[ -f "$skill_file" ]] || continue
+    skill_dir="$(dirname "$skill_file")"
+    skill_name="$(basename "$skill_dir")"
+    destination="$target/$skill_name"
+    if ((DRY_RUN)); then
+      if [[ -e "$destination" || -L "$destination" ]]; then printf 'Would remove existing skill: %s\n' "$destination"; fi
+      printf 'Would copy %s to %s\n' "$skill_dir" "$target/"
+      continue
+    fi
+    if [[ -e "$destination" || -L "$destination" ]]; then rm -rf -- "$destination"; replaced=$((replaced + 1)); fi
+    cp -R -- "$skill_dir" "$target/"
+    copied=$((copied + 1))
+  done
+done
+printf '\nSkills found: %d\nSkill copies installed: %d\nExisting skill folders replaced: %d\n' "$skill_count" "$copied" "$replaced"

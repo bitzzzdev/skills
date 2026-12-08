@@ -97,6 +97,28 @@ untouched. Local edits inside managed skill folders are overwritten. Use
 | Kiro | ~/.kiro/skills/ |
 
 
+## Install project instructions
+
+Run this from the skills repository to add shared agent instructions to another project:
+
+    ./install.sh --workspace /path/to/project
+
+Omit the path to use the current working directory:
+
+    ./install.sh --workspace
+
+This installs AGENTS.md for Codex and OpenCode, CLAUDE.md for Claude Code, GEMINI.md for Gemini CLI, .github/copilot-instructions.md for GitHub Copilot, .cursor/rules/shared-skills.mdc for Cursor, and .kiro/steering/shared-skills.md for Kiro.
+
+Missing files are created. Existing files are preserved and receive the shared section. Later runs replace only the section between the shared-skills markers, leaving project-specific text outside it untouched. Destination symlinks are rejected. Preview with:
+
+    ./install.sh --workspace /path/to/project --dry-run
+
+Install or refresh both user-level skills and workspace instructions:
+
+    ./install.sh --all /path/to/project
+
+The workspace files tell agents to load shared skills and read selected skills in full. They cannot guarantee compliance if an agent ignores project instructions. Check the active agent's loaded-instructions view or context to confirm discovery.
+
 ## Repository workflow
 
 - Work on dev or a feature branch.
