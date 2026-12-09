@@ -43,6 +43,8 @@ Model reasoning and provider settings are not modified by the skills.
 | stack-rules | Researches current dependency versions, deprecated packages, alternatives, syntax, formats, and upstream changes. |
 | ci-watch | Monitors GitHub Actions for the exact development commit after every push. |
 | cli-cicd-test | Tests launch behavior, public functions, commands, flags, and combinations in GitHub Actions. |
+| ci-cd-build-only | Efficient CI/CD build validation and artifact generation without comprehensive testing. |
+| ci-cd-maximum-testing | Comprehensive automated CI/CD testing, debugging, optimization, and integration validation. |
 | google-seo-skill | Applies Google's official SEO guidance to public websites intended to rank. |
 | human-writing | Keeps communication and project writing factual and natural. |
 | iris-shaderpack-dev | Develops and debugs Iris and OptiFine-compatible Minecraft shaderpacks. |
@@ -83,12 +85,21 @@ Clone the development branch and run the installer:
     cd skills
     ./install.sh
 
-The installer copies every top-level directory containing a `SKILL.md` into
-the supported agent skill directories. On each run, it removes the existing
-installed copy of each repository skill and copies the current version again.
-This refreshes installed skills after a `git pull`. Unrelated skills are left
-untouched. Local edits inside managed skill folders are overwritten. Use
-`./install.sh --dry-run` to preview the replacements and copies.
+Include personal skills (such as bitzzdev) with:
+
+    ./install.sh --personal
+
+The installer copies every standard skill into the supported agent skill
+directories. Personal skills are excluded unless `--personal` is given:
+
+    ./install.sh            # standard skills only
+    ./install.sh --personal # standard skills plus personal skills
+
+On each run, it removes the existing installed copy of each repository skill
+and copies the current version again. This refreshes installed skills after a
+`git pull`. Unrelated skills are left untouched. Local edits inside managed
+skill folders are overwritten. Use `./install.sh --dry-run` to preview the
+replacements and copies.
 
 | Agents | User skill directory |
 |---|---|
@@ -198,6 +209,19 @@ agent's loaded-instructions view.
 - On every CI failure, read error-docs-lookup, search the web for the specific error, open official versioned documentation, fix the root cause, push the repair, and repeat the CI watch.
 - Run project checks in GitHub Actions, not locally.
 - Walk deploy-checklist, then promote to the production branch only after required CI passes and the user has explicitly authorized that target.
+## Personal skills
+
+The bitzzdev skill records the maintainer's personal Git identities,
+authentication preferences, repository conventions, and development workflow.
+It is a personal skill: it is never installed by default and is excluded from
+the standard skill distribution. Install it explicitly:
+
+    ./install.sh --personal
+
+This installs every standard skill plus bitzzdev. Personal skills are never
+installed implicitly, and the --personal flag controls installation only; it
+never changes repository visibility. No credentials, tokens, or SSH private
+keys are stored in personal skill files.
 
 ## Validation
 

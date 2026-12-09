@@ -7,6 +7,7 @@ MODE="skills"
 WORKSPACE=""
 MANAGE_ACTION=""
 INSTALL_OPENCODE_PLUGIN=0
+PERSONAL=0
 
 while (($#)); do
   case "$1" in
@@ -28,6 +29,10 @@ while (($#)); do
       shift
       if (($#)) && [[ "$1" != --* ]]; then WORKSPACE="$1"; shift; else WORKSPACE="$PWD"; fi
       ;;
+    --personal)
+      PERSONAL=1
+      shift
+      ;;
     --list-workspaces)
       MODE="manage"
       MANAGE_ACTION="--list"
@@ -43,7 +48,7 @@ while (($#)); do
       fi
       ;;
     *)
-      printf 'Usage: ./install.sh [--dry-run] [--opencode-plugin] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
+      printf 'Usage: ./install.sh [--dry-run] [--opencode-plugin] [--personal] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
       exit 2
       ;;
   esac
@@ -81,6 +86,27 @@ if [[ "$MODE" == "workspace" ]]; then
   exit 0
 fi
 
+# A skill is personal when its SKILL.md frontmatter declares personal: true.
+# This keeps the installer free of any hardcoded personal-skill list so new
+# personal skills can be added later by dropping in a marked skill folder.
+is_personal_skill() {
+  python3 - "$1" <<'PYEOF'
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+if not text.startswith("---\n"):
+    sys.exit(1)
+parts = text.split("---", 2)
+if len(parts) < 3:
+    sys.exit(1)
+for line in parts[1].splitlines():
+    stripped = line.strip()
+    if stripped == "personal: true" or stripped.startswith("personal: true "):
+        sys.exit(0)
+sys.exit(1)
+PYEOF
+}
+
 shopt -s nullglob
 copied=0
 replaced=0
@@ -100,6 +126,9 @@ for target in "$HOME/.agents/skills" "$HOME/.claude/skills" "$HOME/.kiro/skills"
     [[ -f "$skill_file" ]] || continue
     skill_dir="$(dirname "$skill_file")"
     skill_name="$(basename "$skill_dir")"
+    if [[ "$PERSONAL" == "0" ]] && is_personal_skill "$skill_file"; then
+      continue
+    fi
     destination="$target/$skill_name"
     if ((DRY_RUN)); then
       if [[ -e "$destination" || -L "$destination" ]]; then printf 'Would remove existing skill: %s\n' "$destination"; fi

@@ -6,12 +6,51 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 fail() { echo "FAIL: $1" >&2; exit 1; }
 shopt -s nullglob
-EXPECTED="$(find "$ROOT_DIR" -mindepth 2 -maxdepth 2 -name SKILL.md -type f | wc -l)"
-((EXPECTED > 0)) || fail "no skills found"
+
+# A skill is personal when its SKILL.md frontmatter declares personal: true.
+# The installer must never hardcode personal skills, so the test detects them
+# the same way the installer does.
+is_personal_skill() {
+  python3 - "$1" <<'PYEOF'
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+if not text.startswith("---\n"):
+    sys.exit(1)
+parts = text.split("---", 2)
+if len(parts) < 3:
+    sys.exit(1)
+for line in parts[1].splitlines():
+    stripped = line.strip()
+    if stripped == "personal: true" or stripped.startswith("personal: true "):
+        sys.exit(0)
+sys.exit(1)
+PYEOF
+}
+
+all_skills=()
+personal_skills=()
+standard_skills=()
+for skill_file in "$ROOT_DIR"/*/SKILL.md; do
+  [[ -f "$skill_file" ]] || continue
+  skill_dir="$(dirname "$skill_file")"
+  skill_name="$(basename "$skill_dir")"
+  all_skills+=("$skill_name")
+  if is_personal_skill "$skill_file"; then
+    personal_skills+=("$skill_name")
+  else
+    standard_skills+=("$skill_name")
+  fi
+done
+(( ${#all_skills[@]} > 0 )) || fail "no skills found"
 
 HOME="$TMP/dry" "$INSTALL" --dry-run > "$TMP/dry.log"
 [[ ! -e "$TMP/dry/.agents/skills" ]] || fail "dry run created a directory"
 grep -q 'Would copy' "$TMP/dry.log" || fail "dry run did not list copies"
+# Default dry run must not list personal skills.
+for name in "${personal_skills[@]}"; do
+  ! grep -Eq "Would copy .*/${name}" "$TMP/dry.log" || fail "dry run listed personal skill: $name"
+done
 
 first_skill=""
 for skill_file in "$ROOT_DIR"/*/SKILL.md; do first_skill="$(basename "$(dirname "$skill_file")")"; break; done
@@ -23,14 +62,15 @@ mkdir -p "$TMP/install/.kiro/skills/$first_skill"
 printf 'old content\n' > "$TMP/install/.kiro/skills/$first_skill/old-marker"
 HOME="$TMP/install" "$INSTALL" > "$TMP/install.log"
 for target in "$TMP/install/.agents/skills" "$TMP/install/.claude/skills" "$TMP/install/.kiro/skills"; do
-  for skill_file in "$ROOT_DIR"/*/SKILL.md; do
-    [[ -f "$skill_file" ]] || continue
-    skill_dir="$(dirname "$skill_file")"
-    skill_name="$(basename "$skill_dir")"
-    destination="$target/$skill_name"
-    [[ -d "$destination" && ! -L "$destination" ]] || fail "skill was not copied as a directory: $destination"
+  for name in "${standard_skills[@]}"; do
+    destination="$target/$name"
+    [[ -d "$destination" && ! -L "$destination" ]] || fail "standard skill was not copied as a directory: $destination"
     [[ -f "$destination/SKILL.md" ]] || fail "SKILL.md missing from $destination"
-    cmp -s "$skill_dir/SKILL.md" "$destination/SKILL.md" || fail "SKILL.md differs in $destination"
+    cmp -s "$ROOT_DIR/$name/SKILL.md" "$destination/SKILL.md" || fail "SKILL.md differs in $destination"
+  done
+  for name in "${personal_skills[@]}"; do
+    destination="$target/$name"
+    [[ ! -e "$destination" && ! -L "$destination" ]] || fail "personal skill was copied without --personal: $destination"
   done
 done
 [[ ! -e "$TMP/install/.agents/skills/$first_skill/stale-marker" ]] || fail "stale content was not removed"
@@ -39,6 +79,22 @@ printf 'local edit\n' > "$TMP/install/.agents/skills/$first_skill/local-edit"
 HOME="$TMP/install" "$INSTALL" > "$TMP/repeat.log"
 [[ ! -e "$TMP/install/.agents/skills/$first_skill/local-edit" ]] || fail "repeat install did not replace the installed copy"
 grep -q 'Existing skill folders replaced: ' "$TMP/repeat.log" || fail "repeat install did not report replacements"
+
+# --personal installs personal skills too, alongside standard skills.
+HOME="$TMP/personal" "$INSTALL" --personal > "$TMP/personal.log"
+for target in "$TMP/personal/.agents/skills" "$TMP/personal/.claude/skills" "$TMP/personal/.kiro/skills"; do
+  for name in "${standard_skills[@]}"; do
+    destination="$target/$name"
+    [[ -d "$destination" && ! -L "$destination" ]] || fail "standard skill was not copied with --personal: $destination"
+    [[ -f "$destination/SKILL.md" ]] || fail "SKILL.md missing from $destination"
+  done
+  for name in "${personal_skills[@]}"; do
+    destination="$target/$name"
+    [[ -d "$destination" && ! -L "$destination" ]] || fail "personal skill was not copied with --personal: $destination"
+    [[ -f "$destination/SKILL.md" ]] || fail "SKILL.md missing from $destination"
+    cmp -s "$ROOT_DIR/$name/SKILL.md" "$destination/SKILL.md" || fail "SKILL.md differs with --personal: $destination"
+  done
+done
 
 workspace="$TMP/workspace"
 workspace_home="$TMP/workspace-home"
@@ -88,4 +144,8 @@ XDG_CONFIG_HOME="$dry_opencode_config" HOME="$dry_opencode_home" "$INSTALL" --dr
 [[ ! -e "$dry_opencode_config/opencode/plugins/agent-skills-sync" ]] || fail "OpenCode plugin dry run created files"
 grep -q 'Would install OpenCode plugin:' "$TMP/opencode-plugin-dry.log" || fail "OpenCode plugin dry run did not preview installation"
 
-echo "all installer tests passed ($EXPECTED skills)"
+# Invalid argument handling.
+! "$INSTALL" --bogus > "$TMP/invalid.log" 2>&1 || fail "invalid argument was accepted"
+grep -q 'Usage:' "$TMP/invalid.log" || fail "invalid argument did not show usage"
+
+echo "all installer tests passed (${#all_skills[@]} skills, ${#personal_skills[@]} personal)"

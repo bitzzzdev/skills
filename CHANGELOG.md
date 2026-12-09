@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Added
+- Added bitzzdev, a personal skill covering Git identities, authentication preferences, repository conventions, and the dev/pre-prod/prod development workflow. It is installed only with `./install.sh --personal` and excluded from default installs.
+- Added `./install.sh --personal` to install standard skills plus personal skills. Personal skills are detected by a `personal: true` frontmatter flag rather than a hardcoded installer list, so more personal skills can be added later.
+- Added ci-cd-build-only, a skill for efficient CI/CD build validation and artifact generation without comprehensive testing.
+- Added ci-cd-maximum-testing, a skill for comprehensive automated CI/CD testing, debugging, optimization, integration validation, and real artifact testing.
+- Added installer coverage for default installation, `--personal` installation, repeated installation, and invalid argument handling.
+
 - Added an OpenCode V2 server plugin that watches the authoritative GitHub skills branch and interrupts active sessions with a refresh prompt when the local clone falls behind. Idle sessions receive the notice with their next prompt.
 - Added `./install.sh --opencode-plugin` to install or refresh the watcher in OpenCode's global plugin discovery directory without editing OpenCode configuration. The installer stores the local skills checkout path for the plugin.
 
