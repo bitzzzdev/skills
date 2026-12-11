@@ -26,6 +26,9 @@ usage() {
 Usage: $SELF_NAME init [PATH] [--repo PATH] [--dry-run]
        $SELF_NAME seed [PATH]
        $SELF_NAME --repo PATH init [WORKSPACE]
+       $SELF_NAME mcp <same-model|custom> <always-on|on-demand> <codex|claude|opencode|aider|kilo|pi|all> [--provider X] [--model Y] [--api-base Z]
+       $SELF_NAME status
+       $SELF_NAME skill-followup
 
 init   Install every skill (standard and personal), shared rules, MCP server
        and client configs, shell helpers, OpenCode plugin and prompt hooks
@@ -34,6 +37,13 @@ init   Install every skill (standard and personal), shared rules, MCP server
 seed   Copy the skills repository from the current directory (or PATH) into
        DEVSK_REPO so devsk can run from any workspace without the skills
        checkout being present.
+mcp    Install and configure the shared-skills MCP server for a client.
+       same-model  Use the same model as the main agent.
+       custom      Use a custom provider/model/api-base (requires --provider, --model).
+       always-on   Run the watcher as a background subagent (detects difficulties, sends followups).
+       on-demand   Watcher is disabled (manual skill followup only).
+       client      codex, claude, opencode, aider, kilo, pi, or all.
+skill-followup   Show recent skill followup notifications from the watcher.
 
 Options:
   --repo PATH   Use PATH as the skills repository checkout (default: \$DEVSK_REPO
@@ -149,6 +159,252 @@ case "$cmd" in
       echo "skills repository already present at $repo" >&2
       exit 0
     fi
+    ;;
+  mcp)
+    mode="${1:-same-model}"
+    shift || true
+    watch="${1:-always-on}"
+    shift || true
+    client="${1:-all}"
+    shift || true
+
+    # Parse remaining options
+    provider=""
+    model=""
+    api_base=""
+    while (($#)); do
+      case "$1" in
+        --provider) provider="$2"; shift 2 ;;
+        --model) model="$2"; shift 2 ;;
+        --api-base) api_base="$2"; shift 2 ;;
+        -h|--help)
+          echo "Usage: $SELF_NAME mcp <same-model|custom> <always-on|on-demand> <codex|claude|opencode|aider|kilo|pi|all> [--provider X] [--model Y] [--api-base Z]"
+          exit 0
+          ;;
+        *) shift ;;
+      esac
+    done
+
+    DEVSK_REPO_OVERRIDE="$repo_override"
+    repo="$(resolve_repo)"
+    if [[ -z "$repo" ]]; then
+      echo "error: no skills repository found" >&2
+      echo "Set DEVSK_REPO to a skills checkout, or run:" >&2
+      echo "  cd /path/to/skills && ./devsk seed" >&2
+      echo "then run:" >&2
+      echo "  devsk mcp same-model always-on codex" >&2
+      exit 1
+    fi
+
+    # Determine model selection
+    if [[ "$mode" == "same-model" ]]; then
+      model_selection="same_as_main"
+      provider=""
+      model=""
+      api_base=""
+    elif [[ "$mode" == "custom" ]]; then
+      model_selection="custom"
+    else
+      echo "error: mode must be 'same-model' or 'custom'" >&2
+      exit 2
+    fi
+
+    # Determine watcher state
+    if [[ "$watch" == "always-on" ]]; then
+      enabled="true"
+    elif [[ "$watch" == "on-demand" ]]; then
+      enabled="false"
+    else
+      echo "error: watch must be 'always-on' or 'on-demand'" >&2
+      exit 2
+    fi
+
+    # Install MCP server files and Python deps
+    mcp_root="${DEVSK_HOME}/mcp"
+    mkdir -p "$mcp_root"
+    if [[ ! -f "$mcp_root/mcp-server/server.py" ]]; then
+      (
+        cd "$repo"
+        tar cf - --exclude='.git' --exclude='node_modules' --exclude='__pycache__'             --exclude='.pytest_cache' --exclude='*.pyc' mcp-server agent-instructions | tar xf - -C "$mcp_root"
+      )
+    fi
+    python3 -m pip install --disable-pip-version-check -r "$mcp_root/mcp-server/requirements.txt" >/dev/null 2>&1 || true
+
+    # Write watcher config
+    python3 - "$mcp_root" "$enabled" "$model_selection" "$provider" "$model" "$api_base" "$watch" << 'PYEOF2'
+import json, sys, os
+from pathlib import Path
+
+mcp_root = Path(sys.argv[1])
+enabled = sys.argv[2] == "true"
+model_selection = sys.argv[3]
+provider = sys.argv[4]
+model = sys.argv[5]
+api_base = sys.argv[6]
+watch = sys.argv[7]
+
+config_dir = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "agent-skills"
+config_file = config_dir / "mcp-config.json"
+config_dir.mkdir(parents=True, exist_ok=True)
+
+config = {
+    "enabled": enabled,
+    "watch_interval": 30,
+    "model_selection": model_selection,
+    "provider": provider,
+    "model": model,
+    "api_base": api_base,
+    "watch_paths": [str(mcp_root)],
+}
+config_file.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+print(f"Watcher config written: {config_file}")
+print(f"  enabled={enabled} model_selection={model_selection}")
+PYEOF2
+
+    # Install client config for specified client(s)
+    python3 - "$repo" "$mcp_root" "$client" "$model_selection" "$provider" "$model" "$api_base" "$enabled" << 'PYEOF2'
+import json, os, sys
+from pathlib import Path
+
+repo = Path(sys.argv[1])
+mcp_root = Path(sys.argv[2])
+client = sys.argv[3]
+model_selection = sys.argv[4]
+provider = sys.argv[5]
+model = sys.argv[6]
+api_base = sys.argv[7]
+enabled = sys.argv[8] == "true"
+
+server_cmd = [str(mcp_root / "mcp-server" / "server.py")]
+mcp_entry = {
+    "command": "python3",
+    "args": server_cmd,
+}
+
+def write_codex():
+    xdg = os.environ.get("CODEX_HOME") or str(Path.home() / ".codex")
+    path = Path(xdg) / "config.toml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    entry = '''
+# Shared skills MCP server (installed by devsk mcp)
+[mcpServers.shared-skills]
+command = "python3"
+args = ["''' + str(mcp_root / "mcp-server" / "server.py") + '''"]
+'''
+    if "mcpServers.shared-skills" in existing:
+        print(f"Codex MCP config already present in {path}")
+    else:
+        path.write_text((existing.rstrip() + "\n" if existing else "") + entry, encoding="utf-8")
+        print(f"Wrote Codex MCP config: {path}")
+
+def write_claude():
+    xdg = os.environ.get("CLAUDE_CONFIG_DIR") or str(Path.home() / ".claude")
+    path = Path(xdg) / "settings.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if not isinstance(settings, dict):
+        settings = {}
+    settings.setdefault("mcpServers", {})["shared-skills"] = mcp_entry
+    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote Claude Code MCP config: {path}")
+
+def write_opencode():
+    xdg = os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config"))
+    path = Path(xdg) / "opencode" / "config.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if not isinstance(settings, dict):
+        settings = {}
+    settings.setdefault("mcpServers", {})["shared-skills"] = mcp_entry
+    path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote OpenCode MCP config: {path}")
+
+def write_aider():
+    path = Path.home() / ".aider.conf.yml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    entry = (
+        "# Shared skills MCP server (installed by devsk mcp)\n"
+        "mcp_servers:\n"
+        "  shared-skills:\n"
+        f"    command: python3\n"
+        f"    args:\n"
+        f"      - {mcp_root / 'mcp-server' / 'server.py'}\n"
+    )
+    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    path.write_text((existing.rstrip() + "\n\n" if existing else "") + entry, encoding="utf-8")
+    print(f"Wrote Aider MCP config: {path}")
+
+def write_kilo():
+    path = Path.home() / ".config" / "kilo" / "config.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    snippet = json.dumps({"mcpServers": {"shared-skills": mcp_entry}}, indent=2)
+    path.write_text(snippet + "\n", encoding="utf-8")
+    print(f"Wrote Kilo Code MCP config snippet: {path}")
+    print("Add the shared-skills entry above to your Kilo Code MCP client configuration manually.")
+
+def write_pi():
+    path = Path.home() / ".config" / "pi" / "config.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    snippet = json.dumps({"mcpServers": {"shared-skills": mcp_entry}}, indent=2)
+    path.write_text(snippet + "\n", encoding="utf-8")
+    print(f"Wrote Pi CLI MCP config snippet: {path}")
+    print("Add the shared-skills entry above to your Pi CLI MCP client configuration manually.")
+
+clients = ["codex", "claude", "opencode", "aider", "kilo", "pi"] if client == "all" else [client]
+for c in clients:
+    if c == "codex": write_codex()
+    elif c == "claude": write_claude()
+    elif c == "opencode": write_opencode()
+    elif c == "aider": write_aider()
+    elif c == "kilo": write_kilo()
+    elif c == "pi": write_pi()
+
+print(f"\nMCP server root: {mcp_root / 'mcp-server' / 'server.py'}")
+print(f"Model selection: {model_selection}")
+if enabled:
+    print("Watcher: always-on (background subagent active)")
+else:
+    print("Watcher: on-demand (disabled)")
+PYEOF2
+
+    echo ""
+    echo "To check watcher status: devsk mcp status"
+    echo "To turn off: devsk mcp same-model on-demand all"
+    ;;
+  status)
+    python3 - << 'PYEOF2'
+import json, os
+from pathlib import Path
+config_dir = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "agent-skills"
+config_file = config_dir / "mcp-config.json"
+if config_file.is_file():
+    print(config_file.read_text(encoding="utf-8"))
+else:
+    print("No MCP watcher config found. Run 'devsk mcp same-model always-on codex' to set it up.")
+PYEOF2
+    ;;
+  skill-followup)
+    python3 - << 'PYEOF2'
+import json, os
+from pathlib import Path
+notify_dir = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "agent-skills" / "mcp-notifications"
+if not notify_dir.is_dir():
+    print("No skill followup notifications found.")
+else:
+    files = sorted(notify_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not files:
+        print("No skill followup notifications found.")
+    else:
+        for path in files[:10]:
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                print(f"[{data.get('timestamp', 0)}] {data.get('skill', 'unknown')}: {data.get('message', '')}")
+                print(f"  Reason: {data.get('reason', '')}")
+                print()
+            except (OSError, json.JSONDecodeError):
+                continue
+PYEOF2
     ;;
   *)
     usage

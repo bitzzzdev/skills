@@ -16,7 +16,11 @@ class SkillsMCPTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(info.server_info.name, "shared-skills")
                 self.assertIn("load_task_context", info.instructions)
                 tools = await session.list_tools()
-                self.assertEqual({tool.name for tool in tools.tools}, {"load_task_context", "read_skill"})
+                self.assertEqual(
+            {tool.name for tool in tools.tools},
+            {"load_task_context", "read_skill", "get_config", "set_config",
+             "watcher_status", "skill_followup"},
+        )
                 resources = await session.list_resources()
                 self.assertEqual(
                     {str(resource.uri) for resource in resources.resources},

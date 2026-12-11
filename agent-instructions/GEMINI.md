@@ -56,6 +56,59 @@ work and apply its account and mirror rules.
 - Never force-push or rewrite shared history. Promote only the exact verified commit after explicit user authorization.
 - Update the progress or handoff file with verified changes, tests, full commit SHA, CI result, unresolved issues, and next steps.
 
+### Skills inventory and default tags
+
+| Skill | Tag | Reason |
+|---|---|---|
+| agent-self-awareness | USE | Every substantive task. Identify the active harness and model from direct evidence. |
+| skill-router | USE | Every substantive task. This router runs inline through AGENTS.md. |
+| human-writing | USE | Every substantive task and all project-facing text. |
+| documentation | USE | Every substantive task. Keep docs, changelog, and handoff accurate. |
+| code-review | USE | Every task that changes code or configuration. Review your own diff. |
+| skill-recall | USE | Every substantive task. Save routing to state file and re-read at checkpoints. |
+| context-rich-commits | USE | Start of work in a Git repo; committing, pushing, checkpointing, handoffs. |
+| workspace-rules | MUST USE | Every substantive task. Read and apply RULES.md before making changes. |
+| stack-rules | USE | Every code or dependency change. Research current versions and deprecations first. |
+| andrej-karpathy-guidelines | USE | Every coding task. Simplicity, surgical changes, behavior preservation. |
+| debug-and-fix | USE | Debug any error or unexpected behavior. Diagnose root cause and fix. |
+| systematic-issue-sweep | USE | After fixing a defect, sweep the workspace so it cannot recur. |
+| testing-strategy | USE | Writing or changing tests and planning coverage. |
+| ponytail | USE | Every coding task. Keep implementation simple without dropping verification. |
+| ponytail-audit | USE | Audit the repository for bugs, security, scaling, tests, performance. |
+| ponytail-debt | USE | Track deliberate shortcuts as a debt ledger. |
+| error-docs-lookup | USE | Every build, compile, syntax, lint, install, test, runtime, or CI failure. |
+| issue-research | USE | Research bug reports and unexpected behavior against upstream trackers before changing. |
+| ci-watch | USE | Every development-branch push. Watch GitHub Actions for the exact SHA. |
+| cli-cicd-test | USE | Every new or modified software project. Map public behavior to automated coverage. |
+| bitzzdev | Conditional | USE only when gh/gitlab CLI is signed in as bitzzdev or bitzzzdev on GitHub, or bitzzdev on GitLab. Otherwise SKIP. |
+| context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
+| credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
+| architecture | Conditional | Choosing between technologies or recording a design decision as an ADR. |
+| deploy-checklist | Conditional | Before any deploy, release, or promotion from dev to production. |
+| incident-response | Conditional | Production outage, urgent alerts, incident status updates, postmortems. |
+| skill-creator | Conditional | Creating, editing, testing, or packaging a skill. |
+| production-ready | Conditional | Only when the user asks for release readiness or a release audit. |
+
+### MCP watcher subagent
+
+The shared-skills MCP server can run as a background subagent that watches the
+workspace for difficulties (build failures, stack issues, test failures) and
+sends skill followup notifications explaining why the main agent should use a
+specific skill.
+
+Use `devsk mcp` to configure it:
+
+- `devsk mcp same-model always-on codex` - watcher always-on, same model as
+  main agent, configured for Codex CLI.
+- `devsk mcp custom always-on claude --provider anthropic --model claude-3-5-sonnet` -
+  custom provider/model, always-on, configured for Claude Code.
+- `devsk mcp same-model on-demand all` - turn the watcher off.
+- `devsk status` - show current watcher configuration.
+- `devsk skill-followup` - show recent skill followup notifications.
+
+The watcher runs independently and writes notifications to
+`~/.local/share/agent-skills/mcp-notifications/`.
+
 ## Skill loading is a required action
 
 A router recommendation is not proof that a skill was read. Open each selected SKILL.md in full and follow its prerequisites. Read every mandatory reference, script, checklist, and guide. Never claim a skill was read unless its complete instructions were inspected.
