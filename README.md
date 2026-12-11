@@ -125,6 +125,30 @@ Run the flag again after pulling plugin updates to refresh the installed
 package. Restart OpenCode if it does not load the new plugin automatically.
 See opencode-plugin/README.md for behavior and manual configuration details.
 
+## Rules on every prompt
+
+Workspace installation writes `AGENTS.md` and native instruction files
+such as `CLAUDE.md`. The rules discover every available skill from its
+`SKILL.md` description and load only the relevant bodies and references.
+`CLOUD.md` covers provider access, CI selection, and exact-commit checks.
+
+For local Codex and Claude Code on macOS or Linux, register the workspace,
+install the personal skill if desired, and enable the native prompt hooks:
+
+    ./install.sh --all /path/to/project --personal --prompt-hooks
+
+The flag adds a `UserPromptSubmit` entry to Codex's `hooks.json` and Claude
+Code's `settings.json`, preserving other settings and hooks. It respects
+`CODEX_HOME` and `CLAUDE_CONFIG_DIR`. Start a new session and review and trust
+the hook in Codex with `/hooks`. The hook reads the shared prompt context from
+this checkout, so keep the checkout at the installed path. To remove it,
+delete the entry whose command reads `agent-instructions/prompt-context.json`.
+
+OpenCode uses the same context with `--opencode-plugin`. Other clients use
+their normal workspace instruction discovery. MCP servers can expose prompts
+and resources to clients. The native hooks run at prompt submission without
+waiting for the client to choose an MCP tool.
+
 ## Install project instructions
 
 Register a project workspace once:
@@ -167,6 +191,7 @@ The registry is user-local and should not be committed to project repositories.
 The installer copies dedicated root supplements into each project:
 
 - `AGENTS.md`: shared bootstrap for Codex, OpenCode, Kiro, and compatible agents.
+- `CLOUD.md`: CLI and connector preflight, project CI routing, and verification.
 - `OPENCODE.md`, `CODEX.md`, `COPILOT.md`, `CURSOR.md`, and `KIRO.md`: agent-specific supplements.
 - `CLAUDE.md` and `GEMINI.md`: native project context files.
 
@@ -221,7 +246,10 @@ the standard skill distribution. Install it explicitly:
 This installs every standard skill plus bitzzdev. Personal skills are never
 installed implicitly, and the --personal flag controls installation only; it
 never changes repository visibility. No credentials, tokens, or SSH private
-keys are stored in personal skill files.
+keys are stored in personal skill files. The router loads `bitzzdev` for
+repository work once installed. It checks both personal namespaces for a
+verified counterpart and synchronizes the authorized development commit to
+each writable mirror. It uses the repository's own CI and branch rules.
 
 ## Validation
 

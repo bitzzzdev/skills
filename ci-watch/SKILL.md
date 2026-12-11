@@ -2,10 +2,9 @@
 name: ci-watch
 description: >
   Mandatory CI/CD verification after every development-branch push and before
-  production promotion. Uses GitHub Actions on dev as the authoritative build
-  and test environment, watches the exact commit SHA, diagnoses failures from
-  CI logs and current official documentation, and follows repair commits until
-  required checks pass. Never runs builds or tests locally.
+  production promotion. Watches the project's configured CI for the exact
+  commit SHA, diagnoses failures from logs and current documentation, and
+  follows repair commits until required checks pass.
 ---
 
 ## Check for skill folder updates
@@ -18,22 +17,20 @@ proceeding. Preserve local changes.
 
 # CI/CD Watch
 
-All builds, installs, tests, type checks, lint checks, and runtime checks must
-execute in GitHub Actions on a development branch. Never execute these checks
-locally, even when the toolchain is available. Local work is limited to reading
-files, inspecting diffs, researching documentation, and editing source or
-workflow files.
+Read the workspace `CLOUD.md` for CLI authentication and target checks.
+Use CI configured for the project's development branch. This shared skills
+repository validates only in GitHub Actions on GitHub `dev`.
 
 ## Workflow
 
 1. Inspect the repository branch, worktree, recent commits, remote state, and
-   existing GitHub Actions workflows.
+   the configured CI workflows.
 2. Confirm the workflow triggers on pushes to `dev` or the designated
    development branch. Add missing build and test jobs before relying on CI.
 3. Push the change to the development branch and record its full commit SHA.
-4. Find the GitHub Actions run for that exact SHA using the GitHub connector or
-   documented `gh` commands: `gh run list --branch dev --commit <sha>`,
-   `gh run view <run-id>`, and `gh run watch <run-id>`.
+4. Find the configured CI run for that exact SHA. Use the corresponding CLI
+   or connector. For GitHub Actions, use `gh run list --branch dev --commit
+   <sha>`, `gh run view <run-id>`, and `gh run watch <run-id>`.
 5. Inspect every required job and its logs. A green summary is insufficient
    when a required job is skipped, omitted, or missing.
 6. Treat only a completed successful run for the exact SHA, with all required
@@ -52,13 +49,13 @@ workflow files.
 10. Before promotion, verify the passing SHA equals the development branch
     head and follow `deploy-checklist/SKILL.md`.
 
-GitLab may synchronize repository content, but its pipeline is not validation
-evidence. GitHub Actions is authoritative. If GitHub Actions cannot be queried
-or no run is created, report the exact blocker and do not claim success.
+For the skills repository, GitLab mirrors GitHub and does not run CI.
+If the configured provider cannot be queried or no run is created, report
+the exact blocker.
 
 ## Output
 
-Report the development branch, exact SHA, GitHub Actions run URL, required job
+Report the development branch, exact SHA, CI run URL, required job
 results, failures and repair SHA, and whether the commit is verified for
 promotion.
 

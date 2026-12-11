@@ -3,6 +3,24 @@
 
 This file is the workspace-wide bootstrap for agents that discover AGENTS.md. Read it before substantive work. Read the dedicated root guide for the active harness when one is listed below.
 
+## Rules and skills on each request
+
+Before acting on a new request, apply the active harness instructions, the
+root and applicable nested `AGENTS.md` files, and any project `RULES.md`.
+Use the native project instructions or prompt hook when the harness supports
+one. Rerun skill routing when the request adds or changes work.
+
+Discover every skill from the active harness inventory and its configured
+workspace, user, and plugin skill locations. In the shared checkout, each
+top-level `*/SKILL.md` is a route. Use its full description to select it,
+then read its body and required references before acting. Autoloading the
+workspace rules does not load the skill bodies. Personal skill routes activate
+only when that skill is explicitly installed for the active harness.
+
+Read [CLOUD.md](CLOUD.md) before remote repository, CI, or cloud work.
+If the personal `bitzzdev` skill is installed, load it for remote and
+repository work, including read-only account and mirror discovery.
+
 ## Mandatory startup
 
 1. Read the project's existing instructions, including applicable nested instruction files and RULES.md. Preserve project-specific requirements unless they conflict with the user's current explicit request.
@@ -35,7 +53,7 @@ Native discovery locations are installed separately where each agent expects the
 - Run builds, installs, tests, type checks, lint checks, and runtime checks through the project's configured CI. For this skills repository, GitHub Actions on dev is authoritative; never use GitLab pipeline status as validation evidence.
 - Before remote writes, inspect the full diff and commit range for credentials and private data.
 - Routine commits and pushes to the configured development branch are pre-authorized. Do not ask for confirmation before pushing completed work. For the shared skills repository, push GitHub dev first and mirror to GitLab after GitHub Actions passes.
-- After every push, monitor GitHub Actions for the exact SHA, inspect every required job, and repair failures until checks pass or a genuine external blocker is established. Before every repair, read error-docs-lookup and search the web for the exact error, then open official versioned documentation.
+- After every push, monitor the configured CI for the exact SHA, inspect every required job, and repair failures until checks pass or a genuine external blocker is established. Before every repair, read error-docs-lookup and search the web for the exact error, then open official versioned documentation.
 - Never force-push or rewrite shared history. Promote only the exact verified commit after explicit user authorization.
 - Update the progress or handoff file with verified changes, tests, full commit SHA, CI result, unresolved issues, and next steps.
 

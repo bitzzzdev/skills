@@ -107,3 +107,18 @@ Last checked: 2026-12-08
   - https://opencode.ai/docs/plugins/
   - https://opencode.ai/docs/build/plugins/
   - https://opencode.ai/docs/config/
+
+
+## Prompt hook interfaces
+
+Codex and Claude Code both accept `hookSpecificOutput.additionalContext` on
+`UserPromptSubmit`. I kept the OpenCode 2.4.6 session prompt hook and used
+the same JSON context for each client. The new installer uses the Python
+standard library and keeps the Python 3.12 baseline.
+
+- Codex hooks: https://developers.openai.com/codex/hooks/
+- Claude Code hooks: https://code.claude.com/docs/en/hooks
+- OpenCode plugins: https://opencode.ai/docs/plugins/
+- GitHub CLI auth: https://cli.github.com/manual/gh_auth_status
+- GitLab CLI auth: https://docs.gitlab.com/cli/auth/status/
+- Vercel CLI auth: https://vercel.com/docs/cli/whoami

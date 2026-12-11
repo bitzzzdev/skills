@@ -35,6 +35,8 @@ Fast path: for a trivial request such as a one-line factual question or a small 
 1. Identify the active agent harness and its skill discovery mechanism.
 2. Inspect the shared skills repository and installed skill directories when accessible.
 3. Read the name and full frontmatter description of every available skill.
+   Treat a personal skill as available only if installed in the active
+   harness. Its presence in the shared source checkout does not activate it.
 4. Include skills supplied by the active harness, project, and user.
 5. Read the complete SKILL.md for every skill tagged USE, plus all references and scripts those skills require. Do not load every skill body by default.
 
@@ -125,6 +127,16 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 
 ## Routing hints
 
+- Remote repository, CI, deployment, and cloud work: read the workspace
+  `CLOUD.md` for authentication and target discovery. Select CI and provider
+  skills from their installed descriptions. Include the relevant Watson,
+  Vercel, GitHub, GitLab, or other provider skill when available and configured.
+- Repository and remote work: use `bitzzdev` when installed. Load its account
+  and mirror rules before choosing the account, remote, or push target.
+- CI scope: use `ci-cd-build-only` for a build or artifact check, or
+  `ci-cd-maximum-testing` for comprehensive validation. Use `ci-watch` for
+  exact-SHA follow-through. The project's required jobs govern either path.
+
 Use these signals to shortlist skills quickly, then confirm against the inventory. They are hints, not an allowlist. A skill that is not listed here still becomes a candidate when its description matches the task.
 
 - Writing of any kind: human-writing always. It applies to every task's communication and artifacts, including commits, docs, comments, logs, and UI copy. No assistant voice, no coaching, no checklist prose.
@@ -144,8 +156,8 @@ Use these signals to shortlist skills quickly, then confirm against the inventor
 - Production outage, urgent alert, or postmortem: incident-response, with debug-and-fix for the root cause. Stand-up or progress summary: standup.
 - Creating, changing, testing, or packaging a skill, or tuning a skill description: skill-creator, then update skill-router, skill-recall, the README catalog, and the changelog when behavior changes.
 - Dependency or package release impact: base-package-tracker.
-- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch. Push to `dev` first. Run all builds, installs, tests, type checks, lint checks, and runtime checks in GitHub Actions on dev, never locally. Monitor the exact SHA with ci-watch.
-- Monitor GitHub Actions after every dev push and fix failures immediately: ci-watch. Use the GitHub connector or `gh` CLI to monitor the exact commit SHA. GitLab is a synchronized mirror and does not replace GitHub Actions verification. Never run builds or tests locally.
+- Commit, push, checkpoint, CI watch, or handoff: context-rich-commits, plus credential-safety before pushing, and deploy-checklist before promoting to a production branch. Push to the configured development branch first. Run required validation in the project CI and monitor the exact SHA with ci-watch.
+- Use ci-watch after each development push. Follow the configured provider for the project. For this skills repository, use the GitHub connector or `gh` to monitor GitHub Actions.
 - Checking a Minecraft mod project against Modrinth's Content Rules and Terms of
   Use before publishing: modrinth-rules.
 - Every new or modified software project, including apps, websites, services,
@@ -161,7 +173,7 @@ Some skills depend on other skills and route to them first. When a skill is tagg
 - **issue-research → debug-and-fix**: Debug any error or unexpected behavior first researches the issue in upstream trackers before fixing. Tagging `debug` or `fix` routes to `issue-research`, then `debug-and-fix`.
 - **debug-and-fix → error-docs-lookup**: Every build, compile, lint, install, test, or CI failure reads current official docs before editing.
 - **debug-and-fix → systematic-issue-sweep**: After fixing a defect, sweep the workspace for the same pattern so it cannot recur.
-- **ci-watch → cli-cicd-test**: Every software change and CI failure uses GitHub Actions on dev for build and behavior verification. Monitor the exact SHA with GitHub Actions tools. Never run checks locally.
+- **ci-watch → cli-cicd-test**: Every software change and CI failure uses the project CI for build and behavior verification. Monitor the exact SHA with the configured provider. Never run checks locally.
 - **ci-cicd-test → testing-strategy**: Testing functions and combinations uses the project's test strategy and coverage plan.
 - **ci-cicd-test → debug-and-fix**: If CI/CD tests fail, diagnose and fix the root cause.
 - **code-review → testing-strategy**: Reviewing tests checks coverage and regression guards.
@@ -218,6 +230,5 @@ Load `stack-rules` before every code or dependency change. Load
 `error-docs-lookup` whenever an error, syntax issue, build failure, or API
 problem occurs, and read the actual official online documentation. Load
 `ci-watch` after every dev push and `cli-cicd-test` for software changes.
-All builds, installs, tests, type checks, lint checks, and runtime checks run
-in GitHub Actions on dev, never locally. GitLab is a synchronized mirror,
-not validation evidence.
+All required validation for this skills repository runs in GitHub Actions on
+GitHub `dev`. Other projects use the CI provider set in their project rules.

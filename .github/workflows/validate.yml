@@ -38,6 +38,7 @@ jobs:
           scripts/sync_skills.py
           scripts/audit.py
           scripts/install_agent_instructions.py
+          scripts/install_prompt_hooks.py
           scripts/test_install_agent_instructions.py
           scripts/install_opencode_plugin.py
           scripts/test_install_opencode_plugin.py

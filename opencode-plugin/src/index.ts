@@ -32,7 +32,6 @@ type PluginContext = import("@opencode/plugin").Plugin.Context
 const execFileAsync = promisify(execFile)
 const DEFAULT_REMOTE = "https://github.com/bitzzzdev/skills.git"
 const DEFAULT_BRANCH = "dev"
-const INTERNAL_MARKER = "[SHARED SKILLS UPDATE REQUIRED]"
 const CI_INTERVAL_SECONDS = 300
 
 async function runGit(cwd: string, args: readonly string[]): Promise<string> {
@@ -283,11 +282,18 @@ export default Plugin.define({
       }
     }
 
+    const contextPath = resolve(repositoryPath, "agent-instructions", "prompt-context.json")
     await ctx.session.hook("prompt", async (event) => {
-      if (
-        event.prompt.text.includes(INTERNAL_MARKER) ||
-        event.metadata?.source === "agent-skills-sync"
-      ) return
+      if (event.metadata?.source === "agent-skills-sync") return
+
+      try {
+        const context = JSON.parse(await readFile(contextPath, "utf8")).hookSpecificOutput.additionalContext
+        if (typeof context === "string" && context.trim()) {
+          event.prompt.text = `${context}\n\nOriginal user request:\n${event.prompt.text}`
+        }
+      } catch (error) {
+        console.warn("[agent-skills-sync] Could not read the shared prompt context:", error)
+      }
 
       prompting.add(event.sessionID)
       try {
