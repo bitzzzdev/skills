@@ -59,6 +59,8 @@ jobs:
 
       - name: Mirror to GitLab
         if: steps.check-ci.outputs.promote == 'true'
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           git remote add gitlab https://gitlab.com/bitzzdev/skills.git 2>/dev/null || true
           git push gitlab main:main
