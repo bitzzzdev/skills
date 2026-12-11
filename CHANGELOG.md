@@ -14,6 +14,10 @@
 
 - Added an OpenCode V2 server plugin that watches the authoritative GitHub skills branch and interrupts active sessions with a refresh prompt when the local clone falls behind. Idle sessions receive the notice with their next prompt.
 - Added `./install.sh --opencode-plugin` to install or refresh the watcher in OpenCode's global plugin discovery directory without editing OpenCode configuration. The installer stores the local skills checkout path for the plugin.
+- Added `./install.sh --mcp` to install the shared-skills MCP server into `~/.local/share/devsk/mcp` and write per-agent MCP client configs for Codex, OpenCode, Claude Code, and Aider, with snippets for Kilo Code and Pi CLI.
+- Added `./install.sh --shell` to install the bash/zsh/fish skills sync helpers.
+- Added `./install.sh --everything` to install skills (including personal), workspace rules, MCP server and client configs, shell helpers, OpenCode plugin, and prompt hooks in one command.
+- Added the `devsk` binary (`~/.local/bin/devsk`) with `devsk init [PATH]`, which seeds a skills checkout once with `devsk seed` then installs everything into any workspace directory and registers it persistently.
 
 ### Changed
 - Routed repository work through the installed bitzzdev skill to verify account, mirror identity, write access, and matching branch SHAs.

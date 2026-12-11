@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# devsk - shared skills workspace initializer.
+#
+# Usage:
+#   devsk init [PATH]     initialize PATH (default: current directory) as a
+#                         skills workspace: installs every skill (including
+#                         personal), the shared agent rules, the MCP server and
+#                         client configs, shell helpers, OpenCode plugin and
+#                         prompt hooks.
+#
+# The skills checkout used by devsk lives at DEVSK_REPO (default
+# ~/.local/share/devsk/skills). Seed it once from a skills repository checkout
+# by running `./devsk seed` from inside that checkout, or set DEVSK_REPO to a
+# existing checkout before running init.
+set -euo pipefail
+
+SELF_NAME="devsk"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+DEVSK_HOME="${DATA_HOME}/devsk"
+DEVSK_REPO="${DEVSK_REPO:-${DEVSK_HOME}/skills}"
+DEVSK_MCP_ROOT="${DEVSK_HOME}/mcp"
+DEVSK_BIN_DIR="${DATA_HOME}/bin"
+
+usage() {
+  cat <<EOF
+Usage: $SELF_NAME init [PATH] [--repo PATH] [--dry-run]
+       $SELF_NAME seed [PATH]
+       $SELF_NAME --repo PATH init [WORKSPACE]
+
+init   Install every skill (standard and personal), shared rules, MCP server
+       and client configs, shell helpers, OpenCode plugin and prompt hooks
+       into PATH (default: current directory). The current directory becomes a
+       registered workspace.
+seed   Copy the skills repository from the current directory (or PATH) into
+       DEVSK_REPO so devsk can run from any workspace without the skills
+       checkout being present.
+
+Options:
+  --repo PATH   Use PATH as the skills repository checkout (default: \$DEVSK_REPO
+                or ${DEVSK_REPO}).
+  --dry-run     Show what would be installed without writing files.
+  -h, --help    Show this help.
+
+Environment:
+  DEVSK_REPO      Path to the skills repository checkout.
+  XDG_DATA_HOME   Base data directory (default ~/.local/share).
+
+Examples:
+  # Seed devsk once from this skills checkout.
+  cd /path/to/skills && ./devsk seed
+  # From any workspace, install everything.
+  cd /path/to/my/project && devsk init
+  # Install into a specific directory with a custom repo location.
+  devsk --repo /opt/skills init ~/my-project
+EOF
+}
+
+# Resolve the skills repository checkout.
+# Priority: explicit --repo, DEVSK_REPO, then DEVSK_HOME/skills.
+resolve_repo() {
+  if [[ -n "${DEVSK_REPO_OVERRIDE:-}" ]]; then
+    echo "${DEVSK_REPO_OVERRIDE}"
+    return
+  fi
+  if [[ -n "${DEVSK_REPO:-}" && -f "${DEVSK_REPO}/install.sh" ]]; then
+    echo "${DEVSK_REPO}"
+    return
+  fi
+  if [[ -f "${DEVSK_HOME}/skills/install.sh" ]]; then
+    echo "${DEVSK_HOME}/skills"
+    return
+  fi
+  echo ""
+}
+
+copy_skills_repo() {
+  local source="$1" target="$2"
+  if [[ ! -f "${source}/install.sh" || ! -d "${source}/agent-instructions" ]]; then
+    echo "error: ${source} is not a skills repository checkout" >&2
+    return 1
+  fi
+  if [[ -e "$target" ]]; then
+    echo "error: ${target} already exists; remove it or use a different DEVSK_REPO" >&2
+    return 1
+  fi
+  mkdir -p "$target"
+  # Copy the checkout without version control or dependency clutter.
+  (
+    cd "$source"
+    tar cf - --exclude='.git' --exclude='node_modules' --exclude='__pycache__' \
+        --exclude='.pytest_cache' --exclude='*.pyc' . | tar xf - -C "$target"
+  )
+  echo "Seeded skills repository at $target"
+}
+
+run_install() {
+  local repo="$1" workspace="$2" dry_run="$3"
+  local args=(--everything)
+  if [[ -n "$workspace" ]]; then args+=(--workspace "$workspace"); fi
+  if [[ "$dry_run" == "1" ]]; then args+=(--dry-run); fi
+  (cd "$repo" && bash ./install.sh "${args[@]}")
+}
+
+dry_run=0
+workspace=""
+repo_override=""
+
+# Parse options that may appear before or after the subcommand.
+remaining=()
+while (($#)); do
+  case "$1" in
+    --repo) repo_override="$2"; shift 2 ;;
+    --dry-run) dry_run=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    --) shift; remaining+=("$@"); break ;;
+    *) remaining+=("$1"); shift ;;
+  esac
+done
+set -- "${remaining[@]:-}"
+
+cmd="${1:-}"
+shift || true
+
+case "$cmd" in
+  init)
+    workspace="${1:-$PWD}"
+    DEVSK_REPO_OVERRIDE="$repo_override"
+    repo="$(resolve_repo)"
+    if [[ -z "$repo" ]]; then
+      echo "error: no skills repository found" >&2
+      echo "Set DEVSK_REPO to a skills checkout, or run:" >&2
+      echo "  cd /path/to/skills && ./devsk seed" >&2
+      echo "then run:" >&2
+      echo "  devsk init" >&2
+      exit 1
+    fi
+    mkdir -p "$workspace"
+    run_install "$repo" "$workspace" "$dry_run"
+    ;;
+  seed)
+    source="${1:-$PWD}"
+    DEVSK_REPO_OVERRIDE="$repo_override"
+    repo="$(resolve_repo)"
+    target="${DEVSK_REPO_OVERRIDE:-$DEVSK_REPO}"
+    # If no repo is already resolvable, seed from the source directory.
+    if [[ -z "$repo" || "$target" == "$DEVSK_REPO" && ! -f "$target/install.sh" ]]; then
+      copy_skills_repo "$source" "$target"
+    else
+      echo "skills repository already present at $repo" >&2
+      exit 0
+    fi
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac

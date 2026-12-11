@@ -94,6 +94,7 @@ directories. Personal skills are excluded unless `--personal` is given:
 
     ./install.sh            # standard skills only
     ./install.sh --personal # standard skills plus personal skills
+    ./install.sh --everything /path/to/project   # skills + personal + rules + MCP + shell + plugins
 
 On each run, it removes the existing installed copy of each repository skill
 and copies the current version again. This refreshes installed skills after a
@@ -107,6 +108,33 @@ replacements and copies.
 | Claude Code | ~/.claude/skills/ |
 | Kiro | ~/.kiro/skills/ |
 
+## Install from any workspace with `devsk`
+
+The `devsk` binary initializes any directory as a skills workspace without
+running `install.sh` from the skills checkout. Seed it once from a skills
+repository checkout, then run `devsk init` from any project directory:
+
+    cd /path/to/skills && ./devsk seed
+    cd /path/to/my/project && devsk init
+
+`devsk init` installs every skill (standard and personal), the shared agent
+rules, the MCP server and per-agent client configs, the shell helpers, the
+OpenCode plugin, and the native prompt hooks into the current directory (or
+the path you pass as an argument). It also registers the directory as a
+persistent workspace so future `./install.sh` runs refresh its instructions.
+
+    devsk init               # current directory
+    devsk init /other/project
+    devsk --repo /opt/skills init ~/my-project   # custom skills checkout
+
+Seed once:
+
+    ./devsk seed             # copy this checkout to ~/.local/share/devsk/skills
+
+The skills checkout used by devsk lives at `DEVSK_REPO` (default
+`~/.local/share/devsk/skills`). Set `DEVSK_REPO` to a different checkout if
+needed. `devsk` is installed to `~/.local/bin/devsk`; add that directory to
+`PATH` if it is not already.
 
 ## Install the OpenCode live-update plugin
 
@@ -151,6 +179,10 @@ instructions and hooks ask the client to load the current rules and catalog
 before substantive work. Each client decides when to call its MCP tools.
 
 ### Connect the shared skills MCP server
+
+Run `devsk init` (or `./install.sh --mcp`) to install the MCP server and write
+per-agent client configs for Codex, OpenCode, Claude Code, and Aider, plus
+snippets for Kilo Code and Pi CLI. To wire it up manually instead, use `uv`:
 
 With `uv` installed, run these commands from the shared skills checkout.
 Register the server once for each client you use:
