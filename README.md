@@ -180,10 +180,12 @@ before substantive work. Each client decides when to call its MCP tools.
 
 ### Connect the shared skills MCP server
 
-Run `devsk init` (or `./install.sh --mcp`) to install the MCP server and write
-per-agent client configs for Codex, OpenCode, Claude Code, and Aider, plus
-snippets for Kilo Code and Pi CLI. To wire it up manually instead, use `uv`:
-
+  Run `devsk init` (or `./install.sh --mcp`) to install the MCP server and write
+  per-agent client configs for Codex, OpenCode, Claude Code, and Aider, plus
+  snippets for Kilo Code and Pi CLI. To wire it up manually instead, use `uv`:
+  
+  With `uv` installed, run these commands from the shared skills checkout.
+  Register the server once for each client you use:
 With `uv` installed, run these commands from the shared skills checkout.
 Register the server once for each client you use:
 
