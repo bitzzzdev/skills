@@ -67,8 +67,8 @@ full-suite validation requests.
 - Never expose credentials, tokens, or SSH private keys in workflow files or
   logs.
 - Use repository secrets for any authenticated step; do not inline secrets.
-- Do not run builds or tests locally; use GitHub Actions on the development
-  branch.
+- Run required builds and tests through the project CI. Read `CLOUD.md` to
+  verify access to the configured provider and target.
 
 ## Completion and reporting
 

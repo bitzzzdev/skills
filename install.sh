@@ -7,10 +7,15 @@ MODE="skills"
 WORKSPACE=""
 MANAGE_ACTION=""
 INSTALL_OPENCODE_PLUGIN=0
+INSTALL_PROMPT_HOOKS=0
 PERSONAL=0
 
 while (($#)); do
   case "$1" in
+    --prompt-hooks)
+      INSTALL_PROMPT_HOOKS=1
+      shift
+      ;;
     --opencode-plugin)
       INSTALL_OPENCODE_PLUGIN=1
       shift
@@ -48,14 +53,14 @@ while (($#)); do
       fi
       ;;
     *)
-      printf 'Usage: ./install.sh [--dry-run] [--opencode-plugin] [--personal] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
+      printf 'Usage: ./install.sh [--dry-run] [--opencode-plugin] [--prompt-hooks] [--personal] [--workspace [PATH] | --all [PATH] | --list-workspaces | --forget-workspace PATH]\n' >&2
       exit 2
       ;;
   esac
 done
 
-if [[ "$MODE" == "manage" && "$INSTALL_OPENCODE_PLUGIN" == "1" ]]; then
-  echo "--opencode-plugin cannot be combined with workspace registry management commands" >&2
+if [[ "$MODE" == "manage" ]] && ((INSTALL_OPENCODE_PLUGIN || INSTALL_PROMPT_HOOKS)); then
+  echo "Plugin and prompt hook installation cannot be combined with workspace registry management commands" >&2
   exit 2
 fi
 
@@ -80,6 +85,12 @@ if ((INSTALL_OPENCODE_PLUGIN)); then
   opencode_args=(--source "$ROOT_DIR/opencode-plugin")
   if ((DRY_RUN)); then opencode_args+=(--dry-run); fi
   python3 "$ROOT_DIR/scripts/install_opencode_plugin.py" "${opencode_args[@]}"
+fi
+
+if ((INSTALL_PROMPT_HOOKS)); then
+  hook_args=(--source "$ROOT_DIR/agent-instructions/prompt-context.json")
+  if ((DRY_RUN)); then hook_args+=(--dry-run); fi
+  python3 "$ROOT_DIR/scripts/install_prompt_hooks.py" "${hook_args[@]}"
 fi
 
 if [[ "$MODE" == "workspace" ]]; then

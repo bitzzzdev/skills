@@ -1,5 +1,11 @@
 # OpenCode Agent Skills Sync
 
+Every user prompt receives the shared rules and skills reminder from
+`agent-instructions/prompt-context.json` in the configured skills checkout.
+The reminder routes task-specific reading through `AGENTS.md` and
+`CLOUD.md`. Update and CI notifications also retain their existing behavior.
+
+
 This OpenCode V2 server plugin watches the shared skills repository's GitHub
 development branch. When the local clone falls behind, it interrupts active
 OpenCode sessions and submits an update prompt. Idle sessions receive the

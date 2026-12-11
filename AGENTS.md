@@ -22,6 +22,24 @@ Before calling a project production-ready, apply `production-ready/SKILL.md` and
 
 Document real behavior only. Verify commands, links, integrations, data collection, dependencies, licenses, and known issues against the repository. Never invent legal facts, support channels, bug reports, or integration details. Link the documentation from the README.
 
+## Rules and skills on each request
+
+Before acting on a new request, apply the active harness instructions, the
+root and applicable nested `AGENTS.md` files, and any project `RULES.md`.
+Use the native project instructions or prompt hook when the harness supports
+one. Rerun skill routing when the request adds or changes work.
+
+Discover every skill from the active harness inventory and its configured
+workspace, user, and plugin skill locations. In the shared checkout, each
+top-level `*/SKILL.md` is a route. Use its full description to select it,
+then read its body and required references before acting. Autoloading the
+workspace rules does not load the skill bodies. Personal skill routes activate
+only when that skill is explicitly installed for the active harness.
+
+Read [CLOUD.md](CLOUD.md) before remote repository, CI, or cloud work.
+If the personal `bitzzdev` skill is installed, load it for remote and
+repository work, including read-only account and mirror discovery.
+
 ## Universal task startup
 
 Every substantive task must begin with agent-self-awareness and skill-router.

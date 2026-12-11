@@ -148,4 +148,40 @@ grep -q 'Would install OpenCode plugin:' "$TMP/opencode-plugin-dry.log" || fail 
 ! "$INSTALL" --bogus > "$TMP/invalid.log" 2>&1 || fail "invalid argument was accepted"
 grep -q 'Usage:' "$TMP/invalid.log" || fail "invalid argument did not show usage"
 
+
+hook_home="$TMP/prompt-home"
+hook_workspace="$TMP/prompt-project"
+hook_codex="$hook_home/codex config"
+hook_claude="$hook_home/claude config"
+mkdir -p "$hook_codex" "$hook_claude"
+printf '%s\n' '{"hooks":{"UserPromptSubmit":[{"hooks":[{"type":"command","command":"existing-hook"}]}]}}' > "$hook_codex/hooks.json"
+printf '%s\n' '{"keepSetting":true}' > "$hook_claude/settings.json"
+hook_env=(env "HOME=$hook_home" "CODEX_HOME=$hook_codex" "CLAUDE_CONFIG_DIR=$hook_claude")
+"${hook_env[@]}" "$INSTALL" --workspace "$hook_workspace" --prompt-hooks --dry-run > "$TMP/prompt-dry.log"
+grep -q 'Would install prompt hook' "$TMP/prompt-dry.log" || fail "prompt hook dry run did not report installation"
+[[ ! -e "$hook_workspace" ]] || fail "prompt hook dry run registered workspace"
+for _ in 1 2; do
+  "${hook_env[@]}" "$INSTALL" --workspace "$hook_workspace" --prompt-hooks > "$TMP/prompt.log"
+done
+[[ -f "$hook_workspace/CLOUD.md" ]] || fail "cloud instructions missing"
+python3 - "$hook_codex/hooks.json" "$hook_claude/settings.json" <<'PYEOF'
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+codex, claude = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+assert claude["keepSetting"] is True
+codex_hooks, claude_hooks = (settings["hooks"]["UserPromptSubmit"] for settings in (codex, claude))
+assert len(codex_hooks) == 2 and len(claude_hooks) == 1
+assert codex_hooks[0]["hooks"][0]["command"] == "existing-hook"
+assert codex_hooks[1] == claude_hooks[0]
+command = claude_hooks[0]["hooks"][0]["command"]
+payload = subprocess.check_output(command, shell=True, text=True, input='{"prompt":"Unrelated user text"}')
+result = json.loads(payload)["hookSpecificOutput"]
+assert result["hookEventName"] == "UserPromptSubmit"
+assert "skill-router" in result["additionalContext"]
+assert "Unrelated user text" not in payload
+PYEOF
+
 echo "all installer tests passed (${#all_skills[@]} skills, ${#personal_skills[@]} personal)"

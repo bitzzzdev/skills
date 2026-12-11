@@ -1,0 +1,6 @@
+{
+  "hookSpecificOutput": {
+    "hookEventName": "UserPromptSubmit",
+    "additionalContext": "Before acting on this request, apply the workspace AGENTS.md and the active client's project instructions. Read applicable nested instructions and RULES.md. For substantive work, run skill-router automatically, then open the selected SKILL.md files and required references. Refresh the selection when the request changes. For remote or CI work, read CLOUD.md, verify the account and target, and apply bitzzdev mirror rules when that personal skill is installed."
+  }
+}

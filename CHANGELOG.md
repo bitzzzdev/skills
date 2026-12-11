@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Added CLOUD.md to workspace installs for authenticated GitHub, GitLab, Vercel, and project-specific CI.
+- Added `--prompt-hooks` for Codex and Claude Code. OpenCode now uses the same shared context on each user prompt.
 - Added bitzzdev, a personal skill covering Git identities, authentication preferences, repository conventions, and the dev/pre-prod/prod development workflow. It is installed only with `./install.sh --personal` and excluded from default installs.
 - Added `./install.sh --personal` to install standard skills plus personal skills. Personal skills are detected by a `personal: true` frontmatter flag rather than a hardcoded installer list, so more personal skills can be added later.
 - Added ci-cd-build-only, a skill for efficient CI/CD build validation and artifact generation without comprehensive testing.
@@ -13,6 +15,7 @@
 - Added `./install.sh --opencode-plugin` to install or refresh the watcher in OpenCode's global plugin discovery directory without editing OpenCode configuration. The installer stores the local skills checkout path for the plugin.
 
 ### Changed
+- Routed repository work through the installed bitzzdev skill to verify account, mirror identity, write access, and matching branch SHAs.
 - Expanded cli-cicd-test from CLI-focused checks into a software-wide CI and functional testing workflow covering apps, websites, services, APIs, libraries, desktop and mobile software, and CLI tools.
 - Made web research and official versioned documentation mandatory for every build, compile, syntax, type, lint, install, test, runtime, and CI failure.
 - Clarified that routine development pushes and CI repair commits are pre-authorized. Agents must push without asking, watch the exact SHA, and continue fixing failures until required checks pass or an external blocker is established.
