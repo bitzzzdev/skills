@@ -148,7 +148,6 @@ grep -q 'Would install OpenCode plugin:' "$TMP/opencode-plugin-dry.log" || fail 
 ! "$INSTALL" --bogus > "$TMP/invalid.log" 2>&1 || fail "invalid argument was accepted"
 grep -q 'Usage:' "$TMP/invalid.log" || fail "invalid argument did not show usage"
 
-echo "all installer tests passed (${#all_skills[@]} skills, ${#personal_skills[@]} personal)"
 
 hook_home="$TMP/prompt-home"
 hook_workspace="$TMP/prompt-project"
@@ -184,3 +183,5 @@ assert result["hookEventName"] == "UserPromptSubmit"
 assert "skill-router" in result["additionalContext"]
 assert "Unrelated user text" not in payload
 PYEOF
+
+echo "all installer tests passed (${#all_skills[@]} skills, ${#personal_skills[@]} personal)"

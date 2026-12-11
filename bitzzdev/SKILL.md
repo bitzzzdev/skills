@@ -25,6 +25,15 @@ branch lifecycle, use `dev` for development, `pre-prod` for the release
 candidate, and `prod` for production. Promotion or a release requires
 authorization for its destination.
 
+## Check for skill folder updates
+
+Find the installed copy and its shared skills checkout. Run
+`git status --short --branch` in the checkout, and use
+`git fetch --dry-run origin dev` when the network is available. Read the
+current GitHub dev copy without overwriting local edits. If the installed
+copy has no Git checkout and the shared source is unavailable, use the
+installed files and record that the update check was unavailable.
+
 ## Find and verify mirrors
 
 1. Read the workspace's `CLOUD.md`. Check CLI availability and verify the
