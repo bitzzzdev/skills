@@ -43,7 +43,7 @@ work and apply its account and mirror rules.
 1. Read the project's existing instructions, including applicable nested instruction files and RULES.md. Preserve project-specific requirements unless they conflict with the user's current explicit request.
 2. Identify the active harness and model from direct evidence. Never guess.
 3. Synchronize the shared skills repository from GitHub https://github.com/bitzzzdev/skills, branch dev. GitLab https://gitlab.com/bitzzdev/skills is a mirror only. Preserve local changes and never reset or force-pull.
-4. Read agent-self-awareness/SKILL.md and skill-router/SKILL.md completely. Inventory every available skill, mark each USE or SKIP with a task-specific reason, then read every selected SKILL.md and its mandatory references in full.
+4. Route every task inline using these instructions as the skill router. Read the name and full frontmatter description of every available skill, tag each one USE or SKIP with a task-specific reason, and read the complete SKILL.md for every USE skill plus its required references. Treat a personal skill as available only if installed in the active harness. Do not load every skill body by default.
 5. Inspect repository status, branch, remotes, recent commits, progress notes, TODOs, and prior-agent handoffs before editing.
 6. Load the task-specific skills and follow their prerequisites. Re-run routing when task scope, technology, files, or failure type changes.
 
