@@ -48,6 +48,8 @@ jobs:
           human-writing/scripts/test_scan.py
       - name: Test writing scanner
         run: python -m unittest discover -s human-writing/scripts -p 'test_*.py' -v
+      - name: Check shared agent rules
+        run: python scripts/sync_agent_rules.py --check
       - name: Test workspace instruction installer
         run: python -m unittest discover -s scripts -p 'test_install_*.py' -v
       - name: Check changed writing
@@ -61,6 +63,18 @@ jobs:
         run: bash shell/test_install.sh
       - name: Test skill sync
         run: bash shell/test_sync.sh
+
+  skills-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install MCP dependencies
+        run: python -m pip install --disable-pip-version-check -r mcp-server/requirements.txt
+      - name: Test the MCP server over stdio
+        run: python -m unittest discover -s mcp-server -v
 
   opencode-plugin:
     runs-on: ubuntu-latest

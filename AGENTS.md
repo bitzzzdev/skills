@@ -36,7 +36,7 @@ then read its body and required references before acting. Autoloading the
 workspace rules does not load the skill bodies. Personal skill routes activate
 only when that skill is explicitly installed for the active harness.
 
-Read [CLOUD.md](CLOUD.md) before remote repository, CI, or cloud work.
+Read the [shared cloud and CI instructions](agent-instructions/AGENTS.md) before remote repository, CI, or cloud work.
 If the personal `bitzzdev` skill is installed, load it for remote and
 repository work, including read-only account and mirror discovery.
 

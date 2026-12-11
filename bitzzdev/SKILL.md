@@ -36,7 +36,7 @@ installed files and record that the update check was unavailable.
 
 ## Find and verify mirrors
 
-1. Read the workspace's `CLOUD.md`. Check CLI availability and verify the
+1. Read the cloud and CI section of the active workspace instructions. Check CLI availability and verify the
    active account for each Git provider in scope. For GitHub and GitLab, use
    the documented `gh` and `glab` auth and identity checks against the
    actual host. Check the scoped repository and write permission separately.

@@ -12,7 +12,7 @@ from pathlib import Path
 BEGIN = "<!-- BEGIN SHARED SKILLS INSTRUCTIONS -->"
 END = "<!-- END SHARED SKILLS INSTRUCTIONS -->"
 FILES = (
-    "AGENTS.md", "CLOUD.md", "OPENCODE.md", "CODEX.md", "COPILOT.md", "CURSOR.md",
+    "AGENTS.md", "OPENCODE.md", "CODEX.md", "COPILOT.md", "CURSOR.md",
     "CLAUDE.md", "GEMINI.md", "KIRO.md",
     ".github/copilot-instructions.md",
     ".cursor/rules/shared-skills.mdc",

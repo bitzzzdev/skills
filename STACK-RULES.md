@@ -122,3 +122,16 @@ standard library and keeps the Python 3.12 baseline.
 - GitHub CLI auth: https://cli.github.com/manual/gh_auth_status
 - GitLab CLI auth: https://docs.gitlab.com/cli/auth/status/
 - Vercel CLI auth: https://vercel.com/docs/cli/whoami
+
+
+## Shared skills MCP server
+
+The local stdio server uses the official Python MCP SDK 2.3.0 and the
+existing PyYAML 6.0.4 pin. The dependencies are isolated from installation
+of the Markdown instructions. Python 3.12 runs the wire-level CI check.
+
+- SDK tag: https://github.com/modelcontextprotocol/python-sdk/tree/v2.3.0
+- Package version: https://pypi.org/project/mcp/2.3.0/
+- Protocol transport: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
+- Codex MCP configuration: https://developers.openai.com/codex/mcp/
+- Claude Code MCP configuration: https://code.claude.com/docs/en/mcp

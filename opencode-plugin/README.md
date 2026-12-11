@@ -2,8 +2,7 @@
 
 Every user prompt receives the shared rules and skills reminder from
 `agent-instructions/prompt-context.json` in the configured skills checkout.
-The reminder routes task-specific reading through `AGENTS.md` and
-`CLOUD.md`. Update and CI notifications also retain their existing behavior.
+The reminder routes task-specific reading through the active workspace instructions and the shared-skills MCP server, when connected. Update and CI notifications also retain their existing behavior.
 
 
 This OpenCode V2 server plugin watches the shared skills repository's GitHub

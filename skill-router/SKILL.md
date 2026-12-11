@@ -127,8 +127,8 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 
 ## Routing hints
 
-- Remote repository, CI, deployment, and cloud work: read the workspace
-  `CLOUD.md` for authentication and target discovery. Select CI and provider
+- Remote repository, CI, deployment, and cloud work: use the cloud and CI section of the active
+  workspace instructions for authentication and target discovery. Select CI and provider
   skills from their installed descriptions. Include the relevant Watson,
   Vercel, GitHub, GitLab, or other provider skill when available and configured.
 - Repository and remote work: use `bitzzdev` when installed. Load its account

@@ -163,7 +163,9 @@ grep -q 'Would install prompt hook' "$TMP/prompt-dry.log" || fail "prompt hook d
 for _ in 1 2; do
   "${hook_env[@]}" "$INSTALL" --workspace "$hook_workspace" --prompt-hooks > "$TMP/prompt.log"
 done
-[[ -f "$hook_workspace/CLOUD.md" ]] || fail "cloud instructions missing"
+grep -q 'Cloud tools and CI' "$hook_workspace/CLAUDE.md" || fail "Claude Code provider rules missing"
+grep -q 'load_task_context' "$hook_workspace/CODEX.md" || fail "Codex MCP routing rules missing"
+[[ ! -e "$hook_workspace/CLOUD.md" ]] || fail "installer created the retired CLOUD.md"
 python3 - "$hook_codex/hooks.json" "$hook_claude/settings.json" <<'PYEOF'
 import json
 import subprocess
@@ -181,6 +183,7 @@ payload = subprocess.check_output(command, shell=True, text=True, input='{"promp
 result = json.loads(payload)["hookSpecificOutput"]
 assert result["hookEventName"] == "UserPromptSubmit"
 assert "skill-router" in result["additionalContext"]
+assert "load_task_context" in result["additionalContext"]
 assert "Unrelated user text" not in payload
 PYEOF
 

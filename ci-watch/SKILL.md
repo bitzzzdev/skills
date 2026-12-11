@@ -17,7 +17,7 @@ proceeding. Preserve local changes.
 
 # CI/CD Watch
 
-Read the workspace `CLOUD.md` for CLI authentication and target checks.
+Read the cloud and CI section of the active workspace instructions for CLI authentication and target checks.
 Use CI configured for the project's development branch. This shared skills
 repository validates only in GitHub Actions on GitHub `dev`.
 
