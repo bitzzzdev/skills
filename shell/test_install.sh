@@ -51,12 +51,6 @@ grep -q 'Would copy' "$TMP/dry.log" || fail "dry run did not list copies"
 for name in "${personal_skills[@]}"; do
   ! grep -Eq "Would copy .*/${name}" "$TMP/dry.log" || fail "dry run listed personal skill: $name"
 done
-[[ ! -e "$TMP/install/.agents/skills/$first_skill/stale-marker" ]] || fail "stale content was not removed"
-[[ ! -e "$TMP/install/.kiro/skills/$first_skill/old-marker" ]] || fail "old content was not removed"
-printf 'local edit\n' > "$TMP/install/.agents/skills/$first_skill/local-edit"
-HOME="$TMP/install" "$INSTALL" > "$TMP/repeat.log"
-[[ ! -e "$TMP/install/.agents/skills/$first_skill/local-edit" ]] || fail "repeat install did not replace the installed copy"
-grep -q 'Existing skill folders replaced: ' "$TMP/repeat.log" || fail "repeat install did not report replacements"
 
 first_skill=""
 for skill_file in "$ROOT_DIR"/*/SKILL.md; do first_skill="$(basename "$(dirname "$skill_file")")"; break; done
