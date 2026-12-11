@@ -63,5 +63,6 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           git remote add gitlab https://gitlab.com/bitzzdev/skills.git 2>/dev/null || true
-          git push gitlab main:main
-          git push gitlab prod:prod
+          GITLAB_PUSH_URL="https://oauth2:${GITLAB_TOKEN}@gitlab.com/bitzzdev/skills.git"
+          git push "$GITLAB_PUSH_URL" main:main
+          git push "$GITLAB_PUSH_URL" prod:prod
