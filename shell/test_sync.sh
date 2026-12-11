@@ -12,6 +12,7 @@ GITLAB="$TMP/gitlab.git"
 WORK="$TMP/work"
 CLONE="$TMP/clone"
 
+export SKILLS_GITHUB_URL="$GITHUB"
 export SKILLS_GITLAB_URL="$GITLAB"
 export SKILLS_TRUST_FILE="$TMP/no-trust"
 # Deliberately equalize commit times to verify ancestry beats timestamp ties.
