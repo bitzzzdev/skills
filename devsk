@@ -228,7 +228,17 @@ case "$cmd" in
         tar cf - --exclude='.git' --exclude='node_modules' --exclude='__pycache__'             --exclude='.pytest_cache' --exclude='*.pyc' mcp-server agent-instructions | tar xf - -C "$mcp_root"
       )
     fi
-    python3 -m pip install --disable-pip-version-check -r "$mcp_root/mcp-server/requirements.txt" >/dev/null 2>&1 || true
+    python3 -m pip install --disable-pip-version-check -r "$mcp_root/mcp-server/requirements.txt" >/dev/null 2>&1 || {
+      if python3 -m pip install --disable-pip-version-check -r "$mcp_root/mcp-server/requirements.txt" 2>&1 | grep -q "externally-managed-environment"; then
+        echo "Python environment is externally managed." >&2
+        read -p "Install dependencies with --break-system-packages? [y/N]: " answer || true
+        if [[ "$answer" == "y" || "$answer" == "Y" ]]; then
+          python3 -m pip install --disable-pip-version-check --break-system-packages -r "$mcp_root/mcp-server/requirements.txt" >/dev/null 2>&1 || true
+        else
+          echo "Skipping Python dependency installation; MCP server may lack required packages."
+        fi
+      fi
+    }
 
     # Write watcher config
     python3 - "$mcp_root" "$enabled" "$model_selection" "$provider" "$model" "$api_base" "$watch" << 'PYEOF2'

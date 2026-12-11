@@ -38,6 +38,34 @@ def skills_repo() -> Path:
     return data_home() / "devsk" / "skills"
 
 
+def install_python_requirements(requirements: Path, dry_run: bool = False) -> None:
+    """Install Python requirements, prompting to break system packages if needed."""
+    base_cmd = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+                "-r", str(requirements)]
+    if dry_run:
+        print(f"Would install Python dependencies: {' '.join(base_cmd[4:])}")
+        return
+    try:
+        subprocess.run(base_cmd, check=True)
+        return
+    except subprocess.CalledProcessError:
+        output = subprocess.run(base_cmd, capture_output=True, text=True).stderr
+        if "externally-managed-environment" not in output:
+            raise
+    # Prompt the user before breaking system packages.
+    try:
+        answer = input(
+            f"Python environment is externally managed. Install dependencies with "
+            f"--break-system-packages? [y/N]: "
+        )
+    except EOFError:
+        answer = "n"
+    if answer.strip().lower() == "y":
+        subprocess.run(base_cmd + ["--break-system-packages"], check=True)
+    else:
+        print("Skipping Python dependency installation; MCP server may lack required packages.")
+
+
 def copy_tree(source: Path, destination: Path) -> None:
     if destination.exists():
         shutil.rmtree(destination)
@@ -56,11 +84,7 @@ def install_mcp_server(source: Path, dry_run: bool = False) -> Path:
         return root
     requirements = source / MCP_DIR_NAME / "requirements.txt"
     if requirements.is_file():
-        subprocess.run(
-            [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-             "-r", str(requirements)],
-            check=True,
-        )
+        install_python_requirements(requirements)
     print(f"Installed MCP server at {root / MCP_DIR_NAME / 'server.py'}")
     return root
 
