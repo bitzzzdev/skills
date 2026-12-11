@@ -127,10 +127,11 @@ See opencode-plugin/README.md for behavior and manual configuration details.
 
 ## Rules on every prompt
 
-Workspace installation writes `AGENTS.md` and native instruction files
-such as `CLAUDE.md`. The rules discover every available skill from its
-`SKILL.md` description and load only the relevant bodies and references.
-`CLOUD.md` covers provider access, CI selection, and exact-commit checks.
+Workspace installation writes the same common rules directly into
+`AGENTS.md`, Claude Code's `CLAUDE.md`, and every other client instruction
+file. The common rules cover skill selection, provider access, CI, and
+mirror verification. Client-specific instructions stay in their own files.
+Claude Code loads `CLAUDE.md` as project memory.
 
 For local Codex and Claude Code on macOS or Linux, register the workspace,
 install the personal skill if desired, and enable the native prompt hooks:
@@ -145,9 +146,38 @@ this checkout, so keep the checkout at the installed path. To remove it,
 delete the entry whose command reads `agent-instructions/prompt-context.json`.
 
 OpenCode uses the same context with `--opencode-plugin`. Other clients use
-their normal workspace instruction discovery. MCP servers can expose prompts
-and resources to clients. The native hooks run at prompt submission without
-waiting for the client to choose an MCP tool.
+their normal workspace instruction discovery. When MCP is connected, the
+instructions and hooks ask the client to load the current rules and catalog
+before substantive work. Each client decides when to call its MCP tools.
+
+### Connect the shared skills MCP server
+
+With `uv` installed, run these commands from the shared skills checkout.
+Register the server once for each client you use:
+
+```bash
+repo="$(pwd -P)"
+codex mcp add shared-skills -- uv run --with-requirements "$repo/mcp-server/requirements.txt" python "$repo/mcp-server/server.py"
+claude mcp add --transport stdio --scope user shared-skills -- uv run --with-requirements "$repo/mcp-server/requirements.txt" python "$repo/mcp-server/server.py"
+```
+
+For other MCP clients, use a local stdio server with the same command and
+arguments. Add `--personal` after `server.py` to expose personal skills
+such as `bitzzdev` to that client. The default catalog contains standard
+skills. Verify the connection with `codex mcp list` or `claude mcp list`,
+then start a new session.
+
+The server offers `load_task_context` for automatic routing, `read_skill`
+for a selected `SKILL.md` or its text references, and the `apply_skills`
+prompt for clients that offer a prompt picker. It reads the current checkout
+on request. Its resources are `skills://shared/rules`,
+`skills://shared/catalog`, and `skills://shared/library/{name}`. The server
+runs locally over stdio and reads instruction files. Remote access and CI
+continue to use the project's authenticated CLI or connector.
+
+Edit the common rules in `agent-instructions/AGENTS.md`, then run
+`python3 scripts/sync_agent_rules.py` before committing. The installer
+refreshes the updated rules in each registered workspace.
 
 ## Install project instructions
 
@@ -191,7 +221,6 @@ The registry is user-local and should not be committed to project repositories.
 The installer copies dedicated root supplements into each project:
 
 - `AGENTS.md`: shared bootstrap for Codex, OpenCode, Kiro, and compatible agents.
-- `CLOUD.md`: CLI and connector preflight, project CI routing, and verification.
 - `OPENCODE.md`, `CODEX.md`, `COPILOT.md`, `CURSOR.md`, and `KIRO.md`: agent-specific supplements.
 - `CLAUDE.md` and `GEMINI.md`: native project context files.
 
@@ -207,9 +236,8 @@ It also installs each agent's native instruction entry point:
 | Cursor | `.cursor/rules/shared-skills.mdc` and `AGENTS.md` |
 | Kiro | `.kiro/steering/shared-skills.md` and `AGENTS.md` |
 
-The extra root supplements are explicitly referenced by the relevant native
-instruction file or root `AGENTS.md`. Their presence alone is not treated as
-proof that an agent automatically discovers arbitrary filenames.
+The native entry points contain the shared rules in full. The optional root
+supplements carry the same rules and additional client-specific notes.
 
 Missing files are created. Existing files are preserved and receive a managed
 section. Later runs replace only the section between the shared-skills markers,

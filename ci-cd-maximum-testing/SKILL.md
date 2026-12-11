@@ -130,7 +130,7 @@ verification.
 - Use repository secrets for authenticated steps; do not inline secrets.
 - Secret scanning results are findings to investigate, not credentials to
   commit.
-- Run required builds and tests through the project CI. Read `CLOUD.md` to
+- Run required builds and tests through the project CI. Use the cloud and CI rules in the active instructions to
   verify access to the configured provider and target.
 
 ## Completion and reporting

@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Added
-- Added CLOUD.md to workspace installs for authenticated GitHub, GitLab, Vercel, and project-specific CI.
+- Added a local MCP server with shared rules, a skill catalog, skill references, and an apply_skills prompt.
+- Put the common rules directly in CLAUDE.md and every other client instruction template, including GitHub, GitLab, and Vercel access checks.
 - Added `--prompt-hooks` for Codex and Claude Code. OpenCode now uses the same shared context on each user prompt.
 - Added bitzzdev, a personal skill covering Git identities, authentication preferences, repository conventions, and the dev/pre-prod/prod development workflow. It is installed only with `./install.sh --personal` and excluded from default installs.
 - Added `./install.sh --personal` to install standard skills plus personal skills. Personal skills are detected by a `personal: true` frontmatter flag rather than a hardcoded installer list, so more personal skills can be added later.
