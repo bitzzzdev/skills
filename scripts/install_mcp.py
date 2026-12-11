@@ -124,7 +124,7 @@ def write_codex(root: Path, dry_run: bool) -> None:
     lines = [
         "",
         "# Shared skills MCP server (installed by devsk).",
-        '[mcpServers.shared-skills]',
+        '[mcp_servers.shared-skills]',
         f'command = "python3"',
         f'args = ["{root / MCP_DIR_NAME / "server.py"}"]',
     ]
@@ -135,7 +135,7 @@ def write_codex(root: Path, dry_run: bool) -> None:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
-    if "mcpServers.shared-skills" in existing:
+    if "mcp_servers.shared-skills" in existing:
         print(f"Codex MCP config already present in {path}")
     else:
         path.write_text((existing.rstrip() + "\n" if existing else "") + block, encoding="utf-8")

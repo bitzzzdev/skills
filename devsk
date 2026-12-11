@@ -298,11 +298,11 @@ def write_codex():
     existing = path.read_text(encoding="utf-8") if path.exists() else ""
     entry = '''
 # Shared skills MCP server (installed by devsk mcp)
-[mcpServers.shared-skills]
+[mcp_servers.shared-skills]
 command = "python3"
 args = ["''' + str(mcp_root / "mcp-server" / "server.py") + '''"]
 '''
-    if "mcpServers.shared-skills" in existing:
+    if "mcp_servers.shared-skills" in existing:
         print(f"Codex MCP config already present in {path}")
     else:
         path.write_text((existing.rstrip() + "\n" if existing else "") + entry, encoding="utf-8")

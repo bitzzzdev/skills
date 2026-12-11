@@ -27,12 +27,12 @@ from pathlib import Path
 
 HOME = Path.home()
 
-GITHUB_REPO = os.environ.get("SKILLS_GITHUB_REPO", "bitzzdev/skills")
+GITHUB_REPO = os.environ.get("SKILLS_GITHUB_REPO", "bitzzzdev/skills")
 GITLAB_PROJECT = os.environ.get("SKILLS_GITLAB_PROJECT", "bitzzdev/skills")
 GITLAB_URL = os.environ.get("SKILLS_GITLAB_URL", "git@gitlab.com:bitzzdev/skills.git")
 GITLAB_API = os.environ.get("SKILLS_GITLAB_API", "https://gitlab.com/api/v4")
 GITHUB_CLONE_URL = os.environ.get(
-    "SKILLS_GITHUB_URL", "https://github.com/bitzzdev/skills"
+    "SKILLS_GITHUB_URL", "https://github.com/bitzzzdev/skills"
 )
 
 DEFAULT_FOLDERS = [
@@ -86,6 +86,20 @@ def is_dirty(folder):
 
 
 def ensure_remote(folder, dry_run):
+    # Ensure origin points to the correct GitHub repo (3 z's).
+    code, out, _ = git(folder, "remote", "get-url", "origin")
+    if code != 0:
+        if dry_run:
+            return True, "would add origin remote"
+        code, _, err = git(folder, "remote", "add", "origin", GITHUB_CLONE_URL)
+        return code == 0, err or "added origin remote"
+    if out != GITHUB_CLONE_URL:
+        if dry_run:
+            return True, "would update origin remote URL"
+        code, _, err = git(folder, "remote", "set-url", "origin", GITHUB_CLONE_URL)
+        return code == 0, err or "updated origin remote URL"
+
+    # Ensure gitlab remote exists.
     code, out, _ = git(folder, "remote", "get-url", "gitlab")
     if code != 0:
         if dry_run:
@@ -136,7 +150,10 @@ def github_ci(sha):
         return "unavailable", "no GitHub dev commit"
     if not shutil.which("gh"):
         return "unavailable", "gh CLI not installed"
-    query = "repos/%s/actions/runs?head_sha=%s" % (GITHUB_REPO, sha)
+    # List recent workflow runs on the dev branch and match by head_sha.
+    # The head_sha filter alone sometimes returns empty due to API caching,
+    # so list the branch runs and find our commit.
+    query = "repos/%s/actions/runs?branch=dev&per_page=50" % GITHUB_REPO
     code, out, err = run(["gh", "api", query, "--jq", ".workflow_runs"])
     if code != 0:
         return "unavailable", err or "gh api failed"
@@ -144,13 +161,14 @@ def github_ci(sha):
         runs = json.loads(out or "[]")
     except json.JSONDecodeError:
         return "unavailable", "invalid gh output"
-    if not runs:
+    matches = [item for item in runs if item.get("head_sha") == sha]
+    if not matches:
         return "unavailable", "no workflow run for this commit"
-    if any(item.get("conclusion") == "success" for item in runs):
+    if any(item.get("conclusion") == "success" for item in matches):
         return "passed", "GitHub Actions success"
-    if any(item.get("status") in {"queued", "in_progress", "waiting", "requested"} for item in runs):
+    if any(item.get("status") in {"queued", "in_progress", "waiting", "requested"} for item in matches):
         return "pending", "GitHub Actions still running"
-    conclusions = {item.get("conclusion") for item in runs if item.get("conclusion")}
+    conclusions = {item.get("conclusion") for item in matches if item.get("conclusion")}
     if conclusions and conclusions <= {"failure", "cancelled", "timed_out", "action_required"}:
         return "failed", "GitHub Actions failed"
     return "unavailable", "no conclusive GitHub run"
