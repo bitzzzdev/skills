@@ -351,9 +351,14 @@ def sync_folder(folder, args, log):
     log["folder"] = str(folder)
     if not (folder / ".git").is_dir():
         if folder.exists():
-            log["status"] = "skipped"
-            log["detail"] = "not a git repository"
-            return False
+            # Folder exists but is not a git repo: replace it with a fresh clone.
+            print("Replacing non-git skills folder %s..." % folder)
+            if args.dry_run:
+                log["status"] = "skipped"
+                log["detail"] = "would replace and clone from GitHub dev"
+                return False
+            import shutil
+            shutil.rmtree(folder)
         # Clone missing skills folder from GitHub dev.
         print("Cloning skills to %s..." % folder)
         if args.dry_run:
