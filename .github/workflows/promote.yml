@@ -90,7 +90,12 @@ jobs:
         run: |
           git remote add gitlab https://gitlab.com/bitzzdev/skills.git 2>/dev/null || true
           GITLAB_PUSH_URL="https://oauth2:${GITLAB_TOKEN}@gitlab.com/bitzzdev/skills.git"
-          git push "$GITLAB_PUSH_URL" dev:dev
-          git push "$GITLAB_PUSH_URL" pre-prod:pre-prod
-          git push "$GITLAB_PUSH_URL" prod:prod
-          echo "Mirrored dev, pre-prod, and prod to GitLab."
+          for branch in dev pre-prod prod; do
+            if git rev-parse --verify --quiet "refs/heads/$branch" >/dev/null 2>&1; then
+              echo "Mirroring $branch to GitLab..."
+              git push "$GITLAB_PUSH_URL" "$branch:$branch"
+            else
+              echo "Skipping $branch (does not exist locally)"
+            fi
+          done
+          echo "GitLab mirror complete."
