@@ -28,6 +28,16 @@ gh CLI, glab CLI, and any other Git provider CLI are authorized only when
 signed in as `bitzzdev` or `bitzzzdev`. Verify the active account with
 `gh auth status` / `glab auth status` before any remote operation.
 
+## Check for skill folder updates
+
+Find the installed copy and its shared skills checkout. Run
+`git status --short --branch` from that directory, or run
+`git -C <skill-folder> status --short --branch` from elsewhere. When
+network access is available, run `git fetch --dry-run origin dev`.
+Read the current GitHub dev copy without overwriting local edits. If the
+installed copy has no Git checkout and the shared source is unavailable,
+use the installed files and record that the update check was unavailable.
+
 ## Branch lifecycle
 
 Every project/repo maintains three branches:
