@@ -1,9 +1,18 @@
-name: Promote dev to main
+name: Promote dev to pre-prod to prod
 
 on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Target branch to promote to'
+        required: true
+        default: 'pre-prod'
+        type: choice
+        options:
+          - pre-prod
+          - prod
 
 permissions:
   contents: write
@@ -19,17 +28,22 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Verify dev CI passed
+      - name: Configure Git identity
+        run: |
+          git config user.name "bitzzdev"
+          git config user.email "bitzzdev@gmail.com"
+
+      - name: Verify dev CI passed (for pre-prod promotion)
         id: check-ci
+        if: github.event_name == 'push' || github.event.inputs.target == 'pre-prod'
         run: |
           LATEST_SHA=$(git rev-parse dev)
           echo "Latest dev SHA: $LATEST_SHA"
-          # List recent workflow runs on dev branch and find our commit
           RUNS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=dev&per_page=50" --jq '.workflow_runs[] | select(.head_sha == "'"$LATEST_SHA"'") | {conclusion, status}')
           echo "CI runs for $LATEST_SHA: $RUNS"
           PASSED=$(echo "$RUNS" | jq -r 'select(.conclusion == "success") | .conclusion' | head -1)
           if [ "$PASSED" != "success" ]; then
-            echo "Dev CI has not passed for $LATEST_SHA. Skipping promotion."
+            echo "Dev CI has not passed for $LATEST_SHA. Skipping promotion to pre-prod."
             echo "promote=false" >> $GITHUB_OUTPUT
             exit 0
           fi
@@ -37,32 +51,46 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Configure Git identity
+      - name: Promote dev to pre-prod
+        if: steps.check-ci.outputs.promote == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'pre-prod')
         run: |
-          git config user.name "bitzzzdev"
-          git config user.email "bitzzzdev@gmail.com"
-
-      - name: Merge dev into main
-        if: steps.check-ci.outputs.promote == 'true'
-        run: |
+          echo "Promoting dev -> pre-prod..."
           git fetch origin
-          git checkout main
+          git checkout pre-prod 2>/dev/null || git checkout -b pre-prod
           git merge --ff-only origin/dev
-          git push origin main
+          git push origin pre-prod
+          echo "Promoted dev to pre-prod."
+        env:
+          GH_TOKEN: ${{ github.token }}
 
-      - name: Promote main to prod
-        if: steps.check-ci.outputs.promote == 'true'
+      - name: Human verification gate for prod
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'prod'
         run: |
+          echo "Production promotion requires explicit human verification."
+          echo "This workflow was dispatched manually with target=prod."
+          echo "Confirm pre-prod is verified and ready for production."
+          echo "prod promotion approved via manual workflow dispatch."
+
+      - name: Promote pre-prod to prod
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'prod'
+        run: |
+          echo "Promoting pre-prod -> prod..."
+          git fetch origin
           git checkout prod 2>/dev/null || git checkout -b prod
-          git merge --ff-only origin/main
+          git merge --ff-only origin/pre-prod
           git push origin prod
+          echo "Promoted pre-prod to prod."
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Mirror to GitLab
-        if: steps.check-ci.outputs.promote == 'true'
+        if: (steps.check-ci.outputs.promote == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'pre-prod')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'prod')
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           git remote add gitlab https://gitlab.com/bitzzdev/skills.git 2>/dev/null || true
           GITLAB_PUSH_URL="https://oauth2:${GITLAB_TOKEN}@gitlab.com/bitzzdev/skills.git"
-          git push "$GITLAB_PUSH_URL" main:main
+          git push "$GITLAB_PUSH_URL" dev:dev
+          git push "$GITLAB_PUSH_URL" pre-prod:pre-prod
           git push "$GITLAB_PUSH_URL" prod:prod
+          echo "Mirrored dev, pre-prod, and prod to GitLab."

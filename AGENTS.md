@@ -82,7 +82,7 @@ Decide USE or SKIP for every skill, then show a concise table of the USE skills 
 | issue-research | USE | Research bug reports and unexpected behavior against upstream trackers before changing. |
 | ci-watch | USE | Every development-branch push. Watch GitHub Actions for the exact SHA. |
 | cli-cicd-test | USE | Every new or modified software project. Map public behavior to automated coverage. |
-| bitzzdev | Conditional | USE only when gh/gitlab CLI is signed in as bitzzdev or bitzzzdev on GitHub, or bitzzdev on GitLab. Otherwise SKIP. |
+| bitzzdev | MUST USE | Mandatory when the user is bitzzdev or bitzzzdev; load it for all repository and remote work. Skip for any other account. |
 | context-search | Conditional | New sessions, resumed work, or possible prior agent work. |
 | credential-safety | Conditional | Before commits, pushes, releases, or credential changes. |
 | architecture | Conditional | Choosing between technologies or recording a design decision as an ADR. |
@@ -114,7 +114,7 @@ Before every substantive task:
 - Read `agent-self-awareness/SKILL.md` and identify the active harness and model from direct evidence.
 - Run this skill router inline: inventory all skills, tag each USE/SKIP, read the complete SKILL.md for every USE skill.
 - Read `workspace-rules/SKILL.md` and check for `RULES.md` at the repository root. Apply any rules found.
-- If `gh` or `glab` CLI is signed in as `bitzzdev` or `bitzzzdev` on GitHub, or `bitzzdev` on GitLab, load `bitzzdev/SKILL.md` and follow its account and mirror rules for repository and remote work. If signed in as any other account, skip `bitzzdev`.
+- If the user is `bitzzdev` or `bitzzzdev`, `bitzzdev` is MUST USE: load `bitzzdev/SKILL.md` and follow its account, identity, mirror, branch lifecycle, and CI/CD rules for all repository and remote work. Verify the active account with `gh auth status` / `glab auth status`. If signed in as any other account, skip `bitzzdev`.
 - Re-run routing whenever scope, technology, files, or failure type changes.
 
 ### MCP watcher subagent
