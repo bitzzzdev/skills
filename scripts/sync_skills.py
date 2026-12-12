@@ -85,6 +85,19 @@ def is_dirty(folder):
     return code != 0 or bool(out)
 
 
+def discard_local_changes(folder, dry_run):
+    """Discard all local changes (tracked and untracked) in a skills folder."""
+    if dry_run:
+        return True, "would discard local changes"
+    code, _, err = git(folder, "reset", "--hard", "HEAD")
+    if code != 0:
+        return False, "reset failed: %s" % err
+    code, _, err = git(folder, "clean", "-fd")
+    if code != 0:
+        return False, "clean failed: %s" % err
+    return True, "discarded local changes"
+
+
 def ensure_remote(folder, dry_run):
     # Ensure origin points to the correct GitHub repo (3 z's).
     code, out, _ = git(folder, "remote", "get-url", "origin")
@@ -297,7 +310,11 @@ def apply_target(folder, current, target, dry_run, allow_branch_switch, log):
         if current not in {"main", "dev"} or target_branch not in {"main", "dev"}:
             return False, "refusing to switch from %s to %s" % (current, target_branch)
         if is_dirty(folder):
-            return False, "local changes present; not switching to %s" % target_branch
+            if not args.force:
+                return False, "local changes present; not switching to %s" % target_branch
+            ok, detail = discard_local_changes(folder, dry_run)
+            if not ok:
+                return False, detail
         if dry_run:
             log["would_switch"] = target_branch
             return True, "would switch to %s" % target_branch
@@ -338,9 +355,16 @@ def sync_folder(folder, args, log):
         return False
 
     if is_dirty(folder):
-        log["status"] = "skipped"
-        log["detail"] = "local changes present"
-        return False
+        if not args.force:
+            log["status"] = "skipped"
+            log["detail"] = "local changes present"
+            return False
+        ok, detail = discard_local_changes(folder, args.dry_run)
+        if not ok:
+            log["status"] = "failed"
+            log["detail"] = detail
+            return False
+        log["detail"] = "local changes discarded; syncing"
 
     branch = current_branch(folder)
     if not branch:
@@ -420,6 +444,11 @@ def main():
         "--assume-gitlab-dev-passed",
         action="store_true",
         help="treat GitLab dev as CI verified (use only after checking the pipeline)",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="discard local changes and force-sync when a skills folder is dirty",
     )
     args = parser.parse_args()
 
