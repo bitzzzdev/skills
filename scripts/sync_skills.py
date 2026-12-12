@@ -350,9 +350,27 @@ def sync_folder(folder, args, log):
     folder = Path(folder).expanduser()
     log["folder"] = str(folder)
     if not (folder / ".git").is_dir():
-        log["status"] = "skipped"
-        log["detail"] = "not a git repository"
-        return False
+        if folder.exists():
+            log["status"] = "skipped"
+            log["detail"] = "not a git repository"
+            return False
+        # Clone missing skills folder from GitHub dev.
+        print("Cloning skills to %s..." % folder)
+        if args.dry_run:
+            log["status"] = "skipped"
+            log["detail"] = "would clone from GitHub dev"
+            return False
+        folder.parent.mkdir(parents=True, exist_ok=True)
+        code, _, err = run(
+            ["git", "clone", "--branch", "dev", GITHUB_CLONE_URL, str(folder)],
+            timeout=300,
+        )
+        if code != 0:
+            log["status"] = "failed"
+            log["detail"] = "clone failed: %s" % err
+            return False
+        git(folder, "remote", "add", "gitlab", GITLAB_URL)
+        log["detail"] = "cloned from GitHub dev"
 
     if is_dirty(folder):
         if not args.force:
