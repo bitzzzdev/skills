@@ -1,25 +1,25 @@
 # Owner voice
 
-Write as the person responsible for the project. Do not make the reader feel that an outside writer is describing the maintainer or that a template is explaining how the document was produced.
+Write in passive, impersonal voice. Do not make the reader feel that an outside writer is describing the developer or that a template is explaining how the document was produced.
 
 ## Point of view
 
-For a solo-maintained project, use "I" when describing the maintainer's work:
-- "I built the CLI to keep setup reproducible."
-- "I chose SQLite because the app needs local storage."
-- "I checked the migration against the current schema."
-- "I could not run the integration tests because staging credentials are unavailable."
+Use passive voice when describing the developer's work. The agent is omitted so the focus stays on the change, not the person:
+- "The CLI was built to keep setup reproducible."
+- "SQLite was chosen because the app needs local storage."
+- "The migration was checked against the current schema."
+- "The integration tests could not be run because staging credentials are unavailable."
 
-Use "we" only when the statement genuinely represents a team. Do not invent a team or claim another contributor's work.
+Do not invent a team or claim another contributor's work.
 
 Avoid outside-observer phrasing:
-- "The developer created this tool..." becomes "I built this tool..." when true.
-- "The maintainer chose SQLite..." becomes "I chose SQLite..." when true.
-- "The author recommends..." becomes "I recommend..." when true.
+- "The developer created this tool..." becomes "The tool was created..." when true.
+- "The maintainer chose SQLite..." becomes "SQLite was chosen..." when true.
+- "The author recommends..." becomes "It is recommended..." when true.
 - "The next agent should run..." becomes "Next, run..."
-- "The assistant could not verify..." becomes "I could not verify..."
+- "The assistant could not verify..." becomes "Verification could not be completed..."
 
-Use direct wording for product behavior, commands, API facts, legal notices, and third-party work. For example, "The CLI reads config.toml" is better than forcing "I" into a neutral technical statement.
+Use direct wording for product behavior, commands, API facts, legal notices, and third-party work. For example, "The CLI reads config.toml" is stated directly without forcing the developer into the sentence.
 
 ## Do not narrate the writing rules
 
@@ -55,19 +55,19 @@ A paper should report the actual system, experiment, or research question. Do no
 
 ## Progress notes and handoffs
 
-Every .progress.md, progress report, session note, and handoff must use first person for the current author's actions.
+Every .progress.md, progress report, session note, and handoff must use passive voice for the developer's actions.
 
-- "I changed", not "Changes were made".
-- "I verified", not "It was verified". Name the check.
-- "I could not verify", not "Verification was not possible". State why.
-- "I still need to", not "The next agent should".
+- "The change was made", not "Changes were made".
+- "The work was verified", not "It was verified". Name the check.
+- "The check could not be completed", not "Verification was not possible". State why.
+- "The work still needs to be done", not "The next agent should".
 - If another contributor did the work, identify them and keep that distinction.
 - Never turn an unverified action into a completed claim.
 - Keep historical notes accurate. Do not rewrite an old failure as a success.
 
 ## Commits and pull requests
 
-Write commit and PR descriptions as the maintainer explaining the change. Keep the repository's required section labels, but make the content under them sound like a person describing actual work.
+Write commit and PR descriptions explaining the change. Keep the repository's required section labels, but make the content under them sound like passive, impersonal technical writing.
 
 ## Third-party attribution
 
@@ -78,7 +78,7 @@ Keep a clear distinction between my work, another contributor's work, upstream b
 Before saving, ask:
 1. Does this sound like the main maintainer speaking about their work?
 2. Does any paragraph announce writing or engineering standards instead of giving useful information?
-3. Did I use first person for my own work and decisions?
+3. Did I use passive voice for the developer's work and decisions?
 4. Did I force first person into neutral technical facts?
 5. Did I mention an AI or assistant when the reader does not need to know?
 6. Did I claim work or verification I cannot prove?
